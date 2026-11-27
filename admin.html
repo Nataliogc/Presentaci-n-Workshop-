@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.7.0">
+<html lang="es" data-version="v1.8.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Administración · Workshop v1.7.0</title>
+<title>Administración · Workshop v1.8.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 
@@ -155,6 +155,7 @@ textarea{min-height:92px;resize:vertical}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------- administración ---------- */
+[hidden]{display:none!important}
 .tabs{display:flex;gap:6px;margin:22px 0 0}
 .tab{font:inherit;font-weight:600;padding:10px 16px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;background:transparent;color:var(--muted);cursor:pointer}
 .tab[aria-selected=true]{background:var(--paper);border-color:var(--line);color:var(--ink)}
@@ -206,6 +207,21 @@ textarea{min-height:92px;resize:vertical}
 .bar .lbl2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .v{text-align:right;font-weight:700}
 .denied{max-width:520px;margin:60px auto;text-align:center}
+.evlist{display:grid;gap:14px}
+.evcard{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.evcard.off{opacity:.6}
+.evcard .eh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.evcard .eh .nm{font-weight:700;font-size:1.05rem}
+.evcard .eh .meta{font-size:.84rem;color:var(--muted)}
+.evcard .eh .cnt{margin-left:auto;text-align:right;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.evcard .eh .cnt b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--ink);letter-spacing:0;text-transform:none;line-height:1}
+.evcard .eb{padding:14px 16px;display:grid;gap:12px}
+.linkrow{display:flex;gap:8px;align-items:center}
+.linkrow input{flex:1;font-size:.84rem;padding:9px 12px;background:#faf8f3;color:#3b3d40}
+.evcard .lbl{margin-bottom:6px}
+.evcard .chips label{padding:7px 12px;font-size:.86rem}
+.evcard .foot{display:flex;gap:10px;align-items:center;font-size:.86rem;color:var(--muted)}
+.evcard .foot .btn{margin-left:auto}
 .modal{position:fixed;inset:0;background:rgba(20,24,20,.45);display:grid;place-items:center;z-index:150;padding:20px}
 .modal[hidden]{display:none}
 .modal .box{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
@@ -228,7 +244,7 @@ textarea{min-height:92px;resize:vertical}
     </div>
     <div class="titlebox">
       <div class="t">
-        <div class="eyebrow">Administración · v1.7.0</div>
+        <div class="eyebrow">Administración · v1.8.0</div>
         <h1>Equipo y contactos</h1>
         <p>Crea cuentas, asigna roles y revisa la captación del workshop.</p>
       </div>
@@ -238,11 +254,29 @@ textarea{min-height:92px;resize:vertical}
 
 <main class="wrap" id="app" hidden>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" aria-controls="tEquipo" id="tabEquipo">Equipo</button>
+    <button class="tab" role="tab" aria-selected="true" aria-controls="tEventos" id="tabEventos">Eventos</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="tEquipo" id="tabEquipo">Equipo</button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="tResumen" id="tabResumen">Resumen</button>
   </div>
 
-  <section class="tabpanel" id="tEquipo" role="tabpanel">
+  <section class="tabpanel" id="tEventos" role="tabpanel">
+    <div class="grid2">
+      <div class="evlist" id="evList"><div class="small">Cargando…</div></div>
+      <aside class="side">
+        <h3>Nuevo evento</h3>
+        <p>Cada evento tiene su propio enlace de captación. Ábrelo en la tablet del stand: no pide contraseña.</p>
+        <form id="evForm" novalidate autocomplete="off">
+          <div class="row"><div><label for="evNombre">Nombre <span class="req">*</span></label><input type="text" id="evNombre" placeholder="Ej.: Workshop Madrid" /></div></div>
+          <div class="row c2"><div><label for="evFecha">Fecha</label><input type="text" id="evFecha" placeholder="dd/mm/aaaa" inputmode="numeric" /></div><div><label for="evLugar">Lugar</label><input type="text" id="evLugar" placeholder="Ej.: IFEMA" /></div></div>
+          <div class="error" id="evErr" role="alert"></div>
+          <button class="btn primary" type="submit" id="evBtn" style="width:100%">Crear evento</button>
+        </form>
+        <div class="roles">Asigna a cada evento sus <b>azafatas</b>: solo verán los contactos de los eventos que tengan asignados. <b>Oficina</b> y <b>Admin</b> ven todos.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tEquipo" role="tabpanel" hidden>
     <div class="grid2">
       <div>
         <div class="tblwrap">
@@ -275,8 +309,9 @@ textarea{min-height:92px;resize:vertical}
         </form>
         <div class="newpw" id="newpw" role="status"></div>
         <div class="roles">
-          <b>Azafata</b> y <b>Oficina</b>: captan, ven, editan y exportan contactos.<br />
-          <b>Admin</b>: además gestiona el equipo y puede borrar contactos.
+          <b>Azafata</b>: ve y edita solo los contactos de sus eventos.<br />
+          <b>Oficina</b>: ve, edita y exporta los contactos de todos los eventos.<br />
+          <b>Admin</b>: además gestiona eventos y equipo, y puede borrar contactos.
         </div>
       </aside>
     </div>
@@ -344,7 +379,7 @@ textarea{min-height:92px;resize:vertical}
   if(!window.supabase){ document.body.innerHTML = '<p style="padding:30px;font:16px system-ui">No se ha podido cargar la conexión. Revisa internet y recarga.</p>'; return; }
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true } });
 
-  var user = null, equipo = [], yo = '';
+  var user = null, equipo = [], yo = '', eventos = [], asignaciones = [], contactosStats = [];
   var rolLabel = {admin:'Admin', oficina:'Oficina', azafata:'Azafata'};
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -393,9 +428,10 @@ textarea{min-height:92px;resize:vertical}
   async function refresh(){
     try{
       var data = await call({ action:'listar' });
-      yo = data.yo; equipo = data.equipo || [];
+      yo = data.yo; equipo = data.equipo || []; contactosStats = data.contactos || [];
       $('denied').hidden = true; $('app').hidden = false;
-      renderEquipo(); renderResumen(data.contactos || []);
+      await loadEventos();
+      renderEquipo(); renderResumen(contactosStats); renderEventos();
     }catch(e){
       if(/administración/i.test(e.message)){ $('app').hidden = true; $('denied').hidden = false; }
       else toast(e.message);
@@ -404,10 +440,11 @@ textarea{min-height:92px;resize:vertical}
 
   // ---------- pestañas ----------
   function selectTab(which){
-    [['tabEquipo','tEquipo'],['tabResumen','tResumen']].forEach(function(p){
+    [['tabEventos','tEventos'],['tabEquipo','tEquipo'],['tabResumen','tResumen']].forEach(function(p){
       var on = p[0] === which; $(p[0]).setAttribute('aria-selected', on); $(p[1]).hidden = !on;
     });
   }
+  $('tabEventos').addEventListener('click', function(){ selectTab('tabEventos'); });
   $('tabEquipo').addEventListener('click', function(){ selectTab('tabEquipo'); });
   $('tabResumen').addEventListener('click', function(){ selectTab('tabResumen'); refresh(); });
 
@@ -511,6 +548,95 @@ textarea{min-height:92px;resize:vertical}
     $('addBtn').disabled = false; $('addBtn').textContent = 'Crear cuenta';
   });
 
+  // ---------- eventos ----------
+  function evName(id){ var e = eventos.find(function(x){ return x.id === id; }); return e ? e.nombre : ''; }
+  function fmtDay(s){ if(!s) return ''; var p = String(s).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : s; }
+  function parseDay(s){
+    s = String(s||'').trim(); if(!s) return null;
+    var m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/); if(!m) return undefined;
+    var y = m[3].length === 2 ? '20' + m[3] : m[3];
+    var d = new Date(+y, +m[2]-1, +m[1]); if(d.getMonth() !== +m[2]-1) return undefined;
+    return y + '-' + pad(+m[2]) + '-' + pad(+m[1]);
+  }
+  function captureLink(code){
+    var base = location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '');
+    return base + 'contactos.html?e=' + encodeURIComponent(code);
+  }
+  async function loadEventos(){
+    var r1 = await sb.from('eventos').select('*').order('creado', { ascending:false });
+    var r2 = await sb.from('equipo_eventos').select('*');
+    if(r1.error || r2.error){ toast('No se pudieron cargar los eventos'); return; }
+    eventos = r1.data || []; asignaciones = r2.data || [];
+  }
+  function renderEventos(){
+    var box = $('evList');
+    if(!eventos.length){ box.innerHTML = '<div class="empty"><div class="big">Aún no hay eventos</div>Crea el primero con el formulario.</div>'; return; }
+    var azafatas = equipo.filter(function(p){ return p.rol === 'azafata'; });
+    box.innerHTML = eventos.map(function(e){
+      var n = contactosStats.filter(function(c){ return c.evento_id === e.id; }).length;
+      var link = captureLink(e.codigo);
+      var chips = azafatas.length ? azafatas.map(function(p){
+        var on = asignaciones.some(function(a){ return a.evento_id === e.id && a.email === p.email; });
+        var id = 'as_' + e.id.slice(0,8) + '_' + p.email.replace(/[^a-z0-9]/gi,'');
+        return '<input type="checkbox" id="' + id + '" data-act="asignar" data-email="' + esc(p.email) + '"' + (on ? ' checked' : '') + (p.activo ? '' : ' disabled') + '><label for="' + id + '">' + esc(p.nombre || p.email) + '</label>';
+      }).join('') : '<span class="small">No hay azafatas en el equipo. Añádelas en la pestaña Equipo.</span>';
+      return '<article class="evcard' + (e.activo ? '' : ' off') + '" data-id="' + esc(e.id) + '">' +
+        '<div class="eh"><div><div class="nm">' + esc(e.nombre) + '</div><div class="meta">' + esc([fmtDay(e.fecha), e.lugar].filter(Boolean).join(' · ') || 'Sin fecha') + '</div></div>' +
+        '<div class="cnt"><b>' + n + '</b>contactos</div></div>' +
+        '<div class="eb">' +
+          '<div><span class="lbl">Enlace de captación (sin contraseña)</span><div class="linkrow"><input type="text" readonly value="' + esc(link) + '" aria-label="Enlace de captación" />' +
+            '<button class="btn sm" type="button" data-act="copiar" data-link="' + esc(link) + '">Copiar</button><a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir</a></div></div>' +
+          '<div><span class="lbl">Azafatas asignadas</span><div class="chips">' + chips + '</div></div>' +
+          '<div class="foot"><label class="switch"><input type="checkbox" data-act="activo"' + (e.activo ? ' checked' : '') + ' aria-label="Evento activo" /><span></span></label>' +
+            '<span>' + (e.activo ? 'Activo: se pueden captar contactos' : 'Cerrado: el enlace ya no admite contactos') + '</span>' +
+            (n ? '' : '<button class="btn sm icon danger" type="button" data-act="borrar" title="Eliminar evento" aria-label="Eliminar evento">🗑</button>') +
+          '</div>' +
+        '</div></article>';
+    }).join('');
+  }
+  $('evList').addEventListener('click', async function(e){
+    var btn = e.target.closest('button[data-act]'); if(!btn) return;
+    var card = btn.closest('.evcard'), id = card.getAttribute('data-id');
+    if(btn.getAttribute('data-act') === 'copiar'){
+      var link = btn.getAttribute('data-link');
+      if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast('Enlace copiado'); }, function(){ toast('No se pudo copiar'); });
+    } else if(btn.getAttribute('data-act') === 'borrar'){
+      var ev = eventos.find(function(x){ return x.id === id; });
+      if(!confirm('¿Eliminar el evento "' + (ev ? ev.nombre : '') + '"? Su enlace dejará de funcionar.')) return;
+      var r = await sb.from('eventos').delete().eq('id', id);
+      if(r.error){ toast('No se pudo eliminar'); return; }
+      toast('Evento eliminado'); await loadEventos(); renderEventos();
+    }
+  });
+  $('evList').addEventListener('change', async function(e){
+    var el = e.target, card = el.closest('.evcard'); if(!card) return;
+    var id = card.getAttribute('data-id'), act = el.getAttribute('data-act'), r;
+    el.disabled = true;
+    if(act === 'activo'){
+      r = await sb.from('eventos').update({ activo: el.checked }).eq('id', id);
+      if(!r.error) toast(el.checked ? 'Evento activado' : 'Evento cerrado');
+    } else if(act === 'asignar'){
+      var email = el.getAttribute('data-email');
+      r = el.checked ? await sb.from('equipo_eventos').insert({ email: email, evento_id: id })
+                     : await sb.from('equipo_eventos').delete().eq('email', email).eq('evento_id', id);
+      if(!r.error) toast(el.checked ? 'Azafata asignada' : 'Azafata quitada');
+    }
+    if(r && r.error) toast('No se pudo guardar el cambio');
+    await loadEventos(); renderEventos();
+  });
+  $('evForm').addEventListener('submit', async function(e){
+    e.preventDefault(); $('evErr').textContent = '';
+    var nombre = $('evNombre').value.trim(), fecha = parseDay($('evFecha').value);
+    if(!nombre){ $('evErr').textContent = 'Pon un nombre al evento.'; $('evNombre').focus(); return; }
+    if(fecha === undefined){ $('evErr').textContent = 'La fecha debe tener el formato dd/mm/aaaa.'; $('evFecha').focus(); return; }
+    $('evBtn').disabled = true;
+    var r = await sb.from('eventos').insert({ nombre: nombre, fecha: fecha, lugar: $('evLugar').value.trim() || null });
+    $('evBtn').disabled = false;
+    if(r.error){ $('evErr').textContent = 'No se pudo crear el evento.'; return; }
+    $('evNombre').value = ''; $('evFecha').value = ''; $('evLugar').value = '';
+    toast('Evento creado'); await loadEventos(); renderEventos();
+  });
+
   // ---------- resumen ----------
   function bars(el, counts){
     var arr = Object.keys(counts).map(function(k){ return [k, counts[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
@@ -528,7 +654,7 @@ textarea{min-height:92px;resize:vertical}
     $('kCont').textContent = cs.filter(function(c){ return c.estado === 'contactado'; }).length;
     $('kCerr').textContent = cs.filter(function(c){ return c.estado === 'cerrado'; }).length;
     var w = {}, ev = {};
-    cs.forEach(function(c){ var a = c.atendido || 'Sin indicar'; w[a] = (w[a]||0) + 1; var e = c.evento || 'Sin evento'; ev[e] = (ev[e]||0) + 1; });
+    cs.forEach(function(c){ var a = c.atendido || 'Sin indicar'; w[a] = (w[a]||0) + 1; var e = evName(c.evento_id) || 'Sin evento'; ev[e] = (ev[e]||0) + 1; });
     bars($('byWho'), w); bars($('byEvent'), ev);
   }
 })();

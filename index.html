@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.7.0">
+<html lang="es" data-version="v1.8.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Presentación Workshop v1.7.0 · Hoteles de Calidad en Ciudad Real</title>
+<title>Presentación Workshop v1.8.0 · Hoteles de Calidad en Ciudad Real</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 :root{
@@ -200,6 +200,24 @@ td.max{color:var(--c);font-weight:800}
 .hotelbtn .arrow{margin-left:auto}
 .small{font-size:.86rem;color:var(--muted)}
 
+/* ---------- vistas por hotel ---------- */
+[data-view]{display:none}
+body[data-current=inicio] [data-view~=inicio],
+body[data-current=guadiana] [data-view~=guadiana],
+body[data-current=cumbria] [data-view~=cumbria]{display:block}
+body[data-current=inicio] header[data-view~=inicio]{display:grid}
+.nav .links a[aria-current=page]{background:var(--gold-soft)}
+.nav .links a.g[aria-current=page]{background:var(--gua);color:#fff}
+.nav .links a.c[aria-current=page]{background:var(--cum);color:#fff}
+body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .brand .bg{display:none}
+.hotelcta{background:var(--c);color:#fff;margin-top:48px;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.hotelcta h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0}
+.hotelcta p{margin:4px 0 0;color:rgba(255,255,255,.8)}
+.hotelcta .t{flex:1;min-width:240px}
+.hotelcta a{text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;background:#fff;color:var(--c);white-space:nowrap}
+.hotelcta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.backhome{display:inline-flex;margin-top:28px;color:var(--muted);text-decoration:none;font-weight:600}
+.backhome:hover{color:var(--ink)}
 .footer{background:#111;color:#9a9890;font-size:.86rem;padding:24px 0}
 .footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .footer .v{margin-left:auto;display:flex;gap:14px;align-items:center}
@@ -207,19 +225,19 @@ td.max{color:var(--c);font-weight:800}
 .footer a:hover{color:#fff}
 </style>
 </head>
-<body>
+<body data-current="inicio">
 
 <!-- NAVEGACIÓN -->
 <nav class="nav" aria-label="Principal">
   <div class="bar">
     <a class="brand" href="#inicio" aria-label="Inicio">
-      <img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" />
-      <img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" />
+      <img class="bg" src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" />
+      <img class="bc" src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" />
     </a>
     <div class="links">
-      <a href="#propuesta">Propuesta</a>
-      <a class="g" href="#guadiana">Guadiana</a>
-      <a class="c" href="#cumbria">Cumbria</a>
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a class="g" href="#guadiana" data-nav="guadiana">Guadiana</a>
+      <a class="c" href="#cumbria" data-nav="cumbria">Cumbria</a>
       <a href="#provincia">Provincia</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -228,7 +246,7 @@ td.max{color:var(--c);font-weight:800}
 </nav>
 
 <!-- PORTADA -->
-<header class="hero" id="inicio">
+<header class="hero" id="inicio" data-view="inicio">
   <div class="half h-g" aria-hidden="true"></div>
   <div class="half h-c" aria-hidden="true"></div>
   <div class="center">
@@ -240,18 +258,18 @@ td.max{color:var(--c);font-weight:800}
     <a class="pickcard" href="#guadiana">
       <span class="logo"><img src="guadiana logo_Página serco.jpg" alt="" /></span>
       <span><b>Sercotel Guadiana</b><span>Prestigio céntrico · 108 habitaciones</span></span>
-      <span class="arrow" aria-hidden="true">↓</span>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="pickcard" href="#cumbria">
       <span class="logo"><img src="hotelcumbria logo.jpg" alt="" /></span>
       <span><b>Cumbria Spa &amp; Hotel</b><span>Wellness y espacio · 59 habitaciones</span></span>
-      <span class="arrow" aria-hidden="true">↓</span>
+      <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>
 </header>
 
 <!-- PROPUESTA DUAL -->
-<section class="section dual" id="propuesta">
+<section class="section dual" id="propuesta" data-view="inicio">
   <div class="wrap">
     <div class="dual-top">
       <div>
@@ -317,7 +335,7 @@ td.max{color:var(--c);font-weight:800}
 </section>
 
 <!-- ===================== GUADIANA ===================== -->
-<section class="chapter guadiana" id="guadiana" aria-labelledby="gTitle">
+<section class="chapter guadiana" id="guadiana" aria-labelledby="gTitle" data-view="guadiana">
   <div class="ch-head">
     <div class="wrap">
       <div class="logo"><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></div>
@@ -382,12 +400,19 @@ td.max{color:var(--c);font-weight:800}
           </table>
         </div>
       </div>
+
+      <div class="hotelcta">
+        <div class="t"><h3>¿Organizamos tu evento en el Guadiana?</h3><p>Cuéntanos fechas, habitaciones y tipo de grupo y te enviamos propuesta.</p></div>
+        <a href="mailto:info@hotelguadiana.es">Contactar Guadiana</a>
+        <a class="ghost" href="Dimension Salones Hotel Guadiana.pdf" target="_blank" rel="noopener">Dossier de salones</a>
+      </div>
+      <a class="backhome" href="#inicio">← Volver al inicio</a>
     </div>
   </div>
 </section>
 
 <!-- ===================== CUMBRIA ===================== -->
-<section class="chapter cumbria" id="cumbria" aria-labelledby="cTitle">
+<section class="chapter cumbria" id="cumbria" aria-labelledby="cTitle" data-view="cumbria">
   <div class="ch-head">
     <div class="wrap">
       <div class="logo"><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></div>
@@ -450,12 +475,19 @@ td.max{color:var(--c);font-weight:800}
           </table>
         </div>
       </div>
+
+      <div class="hotelcta">
+        <div class="t"><h3>¿Organizamos tu estancia en el Cumbria?</h3><p>Cuéntanos fechas, habitaciones y tipo de grupo y te enviamos propuesta.</p></div>
+        <a href="mailto:info@encumbria.es">Contactar Cumbria</a>
+        <a class="ghost" href="Salones Hotel Cumbria.pdf" target="_blank" rel="noopener">Dossier de salas</a>
+      </div>
+      <a class="backhome" href="#inicio">← Volver al inicio</a>
     </div>
   </div>
 </section>
 
 <!-- ===================== PROVINCIA ===================== -->
-<section class="section prov" id="provincia">
+<section class="section prov" id="provincia" data-view="inicio">
   <div class="wrap">
     <div class="eyebrow">Base Ciudad Real</div>
     <h2 class="title">Maravillas de la provincia</h2>
@@ -500,7 +532,7 @@ td.max{color:var(--c);font-weight:800}
 </section>
 
 <!-- ===================== CONTACTO ===================== -->
-<section class="section contact" id="contacto">
+<section class="section contact" id="contacto" data-view="inicio">
   <div class="wrap grid">
     <div>
       <div class="eyebrow">Tu itinerario personalizado</div>
@@ -536,9 +568,29 @@ td.max{color:var(--c);font-weight:800}
 <footer class="footer">
   <div class="wrap">
     <span>Hoteles de Calidad en Ciudad Real — Sercotel Guadiana &amp; Cumbria Spa &amp; Hotel</span>
-    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a><span>v1.7.0 · 27/Nov/26</span></span>
+    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a><span>v1.8.0 · 27/Nov/26</span></span>
   </div>
 </footer>
 
+<script>
+(function(){
+  var views = ['inicio','guadiana','cumbria'];
+  function show(){
+    var h = (location.hash || '#inicio').slice(1);
+    var view = views.indexOf(h) > -1 ? h : 'inicio';
+    var changed = document.body.getAttribute('data-current') !== view;
+    document.body.setAttribute('data-current', view);
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if(a.getAttribute('data-nav') === view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('video').forEach(function(v){ if(!v.closest('[data-view~="'+view+'"]')) v.pause(); });
+    document.title = (view === 'guadiana' ? 'Sercotel Guadiana · ' : view === 'cumbria' ? 'Cumbria Spa & Hotel · ' : '') + 'Hoteles de Calidad en Ciudad Real';
+    if(views.indexOf(h) > -1){ window.scrollTo(0, 0); }
+    else { var el = document.getElementById(h); if(el) el.scrollIntoView(); else if(changed) window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
 </body>
 </html>
