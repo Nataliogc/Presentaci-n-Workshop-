@@ -360,9 +360,9 @@ textarea{min-height:92px;resize:vertical}
         </div>
         <div class="list" id="list"></div>
         <div class="exportbar">
-          <button class="btn primary" id="csvBtn" type="button" style="padding:11px 18px;font-size:.95rem">⬇ Exportar a Excel</button>
-          <button class="btn" id="refreshBtn" type="button">↻ Actualizar</button>
-          <div class="small">Se exportan los contactos que ves con los filtros actuales.</div>
+          <button class="btn primary" id="csvBtn" type="button" hidden style="padding:11px 18px;font-size:.95rem">⬇ Exportar a Excel</button>
+          <button class="btn" id="refreshBtn" type="button">↻ Actualizar lista</button>
+          <div class="small" id="csvNote" hidden>Solo administración puede exportar. Se exportan los contactos que ves con los filtros actuales.</div>
         </div>
       </div>
     </section>
@@ -511,7 +511,7 @@ textarea{min-height:92px;resize:vertical}
       $('userEmail').textContent = user.email || '';
       if(changed) afterLogin();
     } else {
-      rol = null; eventos = []; remote = []; $('adminLink').hidden = true;
+      rol = null; eventos = []; remote = []; $('adminLink').hidden = true; $('csvBtn').hidden = true; $('csvNote').hidden = true;
       if(!urlCode){ currentCode = ''; currentName = ''; }
       renderEvent(); renderRecent();
     }
@@ -521,6 +521,7 @@ textarea{min-height:92px;resize:vertical}
     var me = await sb.from('equipo').select('rol, activo').eq('email', String(user.email||'').toLowerCase()).maybeSingle();
     rol = me.data && me.data.activo ? me.data.rol : null;
     $('adminLink').hidden = rol !== 'admin';
+    $('csvBtn').hidden = rol !== 'admin'; $('csvNote').hidden = rol !== 'admin';
     if(!rol){
       $('list').innerHTML = '<div class="empty"><div class="big">Sin acceso</div>Tu cuenta no tiene permiso para ver contactos. Pide a administración que te dé de alta.</div>';
       return;
@@ -531,6 +532,15 @@ textarea{min-height:92px;resize:vertical}
     sel.innerHTML = '<option value="">Elige un evento…</option>' + activos.map(function(e){ return '<option value="' + esc(e.codigo) + '">' + esc(e.nombre) + (e.fecha ? ' · ' + fmtDay(e.fecha) : '') + '</option>'; }).join('');
     $('fEvento').innerHTML = '<option value="">Todos los eventos</option>' + eventos.map(function(e){ return '<option value="' + esc(e.id) + '">' + esc(e.nombre) + '</option>'; }).join('');
     $('fEvento').parentNode && ($('fEvento').hidden = eventos.length < 2);
+    if(!urlCode && !activos.length){
+      $('evNone').querySelector('span').textContent = rol === 'azafata'
+        ? 'No tienes eventos asignados. Pide a administración que te asigne uno.'
+        : 'No hay eventos activos. Créalos en Administración → Eventos.';
+      $('formBlocked').querySelector('.big').textContent = 'Sin eventos asignados';
+      $('formBlocked').querySelector('p').textContent = rol === 'azafata'
+        ? 'Cuando administración te asigne un evento podrás captar contactos aquí. También puedes usar el enlace de captación del evento.'
+        : 'Crea un evento en Administración para empezar a captar contactos.';
+    }
     if(!urlCode){
       var keep = activos.find(function(e){ return e.codigo === currentCode; }) || (activos.length === 1 ? activos[0] : null);
       if(keep) setEvent(keep.codigo, keep.nombre); else { currentCode = ''; renderEvent(); }
@@ -746,6 +756,7 @@ textarea{min-height:92px;resize:vertical}
   }
   function stamp(){ var d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
   $('csvBtn').addEventListener('click', function(){
+    if(rol !== 'admin') return;
     var rows = filtered().slice().reverse();
     if(!rows.length){ toast('No hay contactos que exportar'); return; }
     var cols = [
