@@ -4,196 +4,291 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Captación de contactos · Workshop</title>
+<title>Captación de contactos · Workshop v1.6.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
-:root{--ink:#141516;--muted:#6f6f72;--bg:#FAF8F3;--line:#e7e1d6;--gold:#A58C5F;--green:#234d20;--hot:#b3261e;--warm:#c77700;--cold:#3a6ea5;--radius:14px}
-*{box-sizing:border-box} html,body{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-.topnav{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#ffffffe6,#f7f2e6e6);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.topnav .bar{max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:10px 18px}
-.topnav .brand{margin-right:auto;display:flex;gap:10px;align-items:center}
-.topnav .brand img{height:34px;object-fit:contain}
-.topnav a{text-decoration:none;padding:8px 12px;border-radius:10px;border:1px solid var(--line);color:#333;font-weight:600;font-size:.95rem;background:#fff}
-.badge{display:inline-block;background:var(--gold);color:#fff;padding:5px 10px;border-radius:999px;font-size:.82rem;font-weight:600}
-h1{font-size:1.5rem;margin:18px 0 4px} h2{font-size:1.15rem;margin:0 0 12px}
-.small{font-size:.88rem;color:var(--muted)}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.05)}
-.layout{display:grid;gap:18px;margin:14px 0 30px}
-@media(min-width:1000px){.layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:1.5rem;line-height:1.1}
-.stat span{font-size:.82rem;color:var(--muted)}
-.notice{background:#fff7e8;border:1px solid #f2dfbb;color:#7a5316;border-radius:12px;padding:10px 12px;font-size:.9rem}
-.row{display:grid;gap:12px;margin-bottom:12px}
-@media(min-width:600px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}}
-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
-label .req{color:var(--hot)}
-input[type=text],input[type=email],input[type=tel],input[type=number],input[type=search],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #d9d2c5;border-radius:10px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
-textarea{min-height:80px;resize:vertical}
-fieldset{border:0;padding:0;margin:0 0 12px}
-legend{font-weight:600;font-size:.9rem;margin-bottom:6px;padding:0}
+:root{
+  --ink:#16181a;--muted:#6f6f72;--bg:#F6F3EC;--paper:#fff;--line:#e7e1d6;--line2:#d8cfbf;
+  --gold:#A58C5F;--gold-soft:#f3ecdf;--green:#234d20;--green-2:#2f6a2b;--green-soft:#eaf1e8;
+  --hot:#b3261e;--warm:#c77700;--cold:#3a6ea5;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+
+/* ---------- cabecera ---------- */
+.head{background:linear-gradient(135deg,#1c3f1a 0%,#234d20 55%,#2f5f2b 100%);color:#fff;position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(165,140,95,.35),transparent 65%);pointer-events:none}
+.head .bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logos{display:flex;gap:8px;align-items:center;margin-right:auto}
+.logos span{background:#fff;border-radius:10px;padding:5px 8px;display:flex}
+.logos img{height:30px;object-fit:contain}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+.back:hover{background:rgba(255,255,255,.1)}
+.titlebox{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;padding:12px 0 26px;position:relative;z-index:1}
+.titlebox .t{margin-right:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:#e2d3b3;font-weight:700}
+h1{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.1;margin:6px 0 4px}
+.head p{margin:0;color:#d7e3d4;font-size:.95rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;min-width:96px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1}
+.stat span{font-size:.78rem;color:#d7e3d4;text-transform:uppercase;letter-spacing:.06em}
+.stat.hot b{color:#ffb4a8}
+
+/* ---------- sesión ---------- */
+.session{margin-top:-18px;position:relative;z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,30,20,.08);padding:14px 18px;display:grid;gap:12px;align-items:end}
+@media(min-width:820px){.session{grid-template-columns:1fr 1fr 1.4fr}}
+.session .warn{font-size:.86rem;color:#7a5316;background:#fff7e8;border:1px solid #f2dfbb;border-radius:10px;padding:9px 12px;line-height:1.35}
+
+/* ---------- layout ---------- */
+.layout{display:grid;gap:22px;margin:22px 0 40px}
+@media(min-width:1060px){.layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,30,20,.06)}
+.panel-h{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.panel-h h2{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:0;margin-right:auto}
+.panel-b{padding:20px 22px}
+
+/* ---------- formulario ---------- */
+.step{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:800;display:grid;place-items:center;font-size:.9rem;flex:none}
+.step h3{margin:0;font-size:1rem;letter-spacing:.01em}
+.sep{border:0;border-top:1px dashed var(--line2);margin:22px 0 18px}
+.row{display:grid;gap:14px;margin-bottom:14px}
+@media(min-width:620px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}}
+label,.lbl{display:block;font-weight:600;font-size:.84rem;margin-bottom:5px;color:#3b3d40}
+.req{color:var(--hot)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=search],select,textarea{
+  width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(165,140,95,.18)}
+input.invalid{border-color:var(--hot);box-shadow:0 0 0 4px rgba(179,38,30,.12)}
+textarea{min-height:92px;resize:vertical}
+::placeholder{color:#a7a39b}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg input,.chips input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:12px 8px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa;cursor:pointer;font-weight:600;font-size:.92rem;color:#3b3d40;transition:.15s}
+.seg label:hover,.chips label:hover{border-color:var(--gold)}
+.seg input:checked+label{color:#fff}
+.seg.hotel input:checked+label{background:var(--green);border-color:var(--green)}
+.seg.prio input:checked+label.p-caliente{background:var(--hot);border-color:var(--hot)}
+.seg.prio input:checked+label.p-templado{background:var(--warm);border-color:var(--warm)}
+.seg.prio input:checked+label.p-frio{background:var(--cold);border-color:var(--cold)}
+.seg input:focus-visible+label,.chips input:focus-visible+label{box-shadow:0 0 0 4px rgba(165,140,95,.25)}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips input{position:absolute;opacity:0;pointer-events:none}
-.chips label{font-weight:500;margin:0;padding:9px 13px;border:1px solid #d9d2c5;border-radius:999px;background:#fff;cursor:pointer;user-select:none;font-size:.92rem}
-.chips input:checked+label{background:var(--green);border-color:var(--green);color:#fff}
-.chips input:focus-visible+label{outline:2px solid var(--gold)}
-.prio input:checked+label.p-caliente{background:var(--hot);border-color:var(--hot)}
-.prio input:checked+label.p-templado{background:var(--warm);border-color:var(--warm)}
-.prio input:checked+label.p-frio{background:var(--cold);border-color:var(--cold)}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.9rem;margin-bottom:8px}
-.check input{width:20px;height:20px;margin-top:2px;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;padding:11px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
-.btn:hover{box-shadow:0 6px 16px rgba(0,0,0,.07)}
-.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
-.btn.danger{color:var(--hot)}
-.btn.sm{padding:7px 10px;font-size:.85rem}
-.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.error{color:var(--hot);font-size:.88rem;margin:4px 0 10px;min-height:1em}
-.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:12px}
-.list{display:flex;flex-direction:column;gap:10px;max-height:none}
-@media(min-width:1000px){.list{max-height:62vh;overflow:auto;padding-right:4px}}
-.item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
-.item.st-contactado{background:#f6faf5}
-.item.st-cerrado{background:#f4f4f4;opacity:.85}
-.item .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.chips label{margin:0;font-weight:500;padding:9px 14px;border:1px solid var(--line2);border-radius:999px;background:#fdfcfa;cursor:pointer;user-select:none;font-size:.9rem;color:#3b3d40;transition:.15s}
+.chips input:checked+label{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.chips input:checked+label::before{content:"✓ "}
+
+.consent{background:var(--gold-soft);border:1px solid #e6d9bf;border-radius:14px;padding:14px 16px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:.88rem;margin:0;color:#3b3d40}
+.check+.check{margin-top:10px}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--green)}
+
+.formfoot{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%);padding:18px 22px 20px;border-radius:0 0 18px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.error{color:var(--hot);font-size:.88rem;font-weight:600;flex-basis:100%;min-height:0}
+.error:empty{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;padding:12px 18px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff;padding:14px 26px;font-size:1.02rem}
+.btn.primary:hover{background:var(--green-2)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.sm{padding:7px 11px;font-size:.84rem;border-radius:10px}
+.btn.icon{padding:8px 11px}
+.btn.danger:hover{color:var(--hot);border-color:var(--hot)}
+
+.editing-banner{display:none;align-items:center;gap:10px;background:#eef4ff;border:1px solid #c9d8f2;color:#29466e;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.9rem}
+.editing .editing-banner{display:flex}
+
+/* ---------- listado ---------- */
+.tools{display:flex;gap:6px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 22px 6px}
+.filters select{width:auto}
+.list{display:flex;flex-direction:column;gap:10px;padding:10px 22px 22px}
+@media(min-width:1060px){.list{max-height:calc(100vh - 250px);overflow:auto}}
+.item{display:grid;grid-template-columns:44px 1fr;gap:12px;border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:14px;padding:14px;background:#fff;transition:box-shadow .15s}
+.item:hover{box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.item.p-caliente{border-left-color:var(--hot)} .item.p-frio{border-left-color:var(--cold)}
+.item.st-contactado{background:#fafcf9} .item.st-cerrado{background:#f6f5f2;opacity:.8}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--warm);font-size:.95rem}
+.p-caliente .av{background:var(--hot)} .p-frio .av{background:var(--cold)}
+.item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .item .name{font-weight:700;font-size:1.02rem}
-.item .meta{font-size:.86rem;color:var(--muted);margin:4px 0}
-.item .notes{font-size:.9rem;margin:6px 0;white-space:pre-wrap}
-.item .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-.item .actions select{width:auto;padding:6px 8px;font-size:.85rem}
-.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700;color:#fff}
-.tag.caliente{background:var(--hot)} .tag.templado{background:var(--warm)} .tag.frio{background:var(--cold)}
-.tag.light{background:#efe9dd;color:#5a4a2c}
-.empty{text-align:center;color:var(--muted);padding:30px 10px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.item .co{color:var(--muted);font-size:.9rem}
+.item .line{font-size:.86rem;color:#4a4c50;margin-top:3px}
+.item .notes{font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:#faf8f3;border-radius:8px;white-space:pre-wrap;color:#3b3d40}
+.item .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.item .foot .when{font-size:.78rem;color:var(--muted);margin-right:auto}
+.item .foot select{width:auto;padding:6px 8px;font-size:.82rem;border-radius:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:#efe9dd;color:#5a4a2c}
+.pill.st-pendiente{background:#fff1d6;color:#8a5a00} .pill.st-contactado{background:var(--green-soft);color:var(--green)} .pill.st-cerrado{background:#ececec;color:#555}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty .big{font-family:var(--serif);font-size:1.3rem;color:#3b3d40;margin-bottom:4px}
+.exportbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 22px;border-top:1px solid var(--line);background:#fcfbf8;border-radius:0 0 18px 18px}
+.exportbar .small{font-size:.8rem;color:var(--muted);flex-basis:100%}
+
+/* ---------- acceso / sincronización ---------- */
+.login{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#1c3f1a,#2f5f2b);display:grid;place-items:center;padding:20px}
+.login[hidden]{display:none}
+.login .box{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:400px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.login .logos{justify-content:center;margin:0 0 14px}
+.login .logos span{border:1px solid var(--line)}
+.login h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px;text-align:center}
+.login p{margin:0 0 18px;text-align:center;color:var(--muted);font-size:.92rem}
+.login .row{margin-bottom:12px}
+.login .btn.primary{width:100%;margin-top:6px}
+.login .error{text-align:center;margin-top:10px}
+.userbar{display:flex;align-items:center;gap:8px;color:#d7e3d4;font-size:.86rem}
+.userbar button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.sync{display:flex;align-items:center;gap:10px;font-size:.86rem;border-radius:10px;padding:9px 12px;line-height:1.35;border:1px solid #cfe0cb;background:var(--green-soft);color:var(--green)}
+.sync .dot{width:10px;height:10px;border-radius:50%;background:#3c9a36;flex:none}
+.sync.pending{background:#fff7e8;border-color:#f2dfbb;color:#7a5316}.sync.pending .dot{background:var(--warm)}
+.sync.offline{background:#fdeceb;border-color:#f3c7c3;color:#8c1d16}.sync.offline .dot{background:var(--hot)}
+.pill.upload{background:#fff1d6;color:#8a5a00}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.editing-banner{display:none;background:#eef4ff;border:1px solid #c9d8f2;color:#29466e;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:.9rem}
-.editing .editing-banner{display:block}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </style>
 </head>
 <body>
 
-<div class="topnav">
-  <div class="bar">
-    <div class="brand">
-      <img src="guadiana logo_Página serco.jpg" alt="Guadiana" />
-      <img src="hotelcumbria logo.jpg" alt="Cumbria" />
-      <span class="badge">Panel de azafata · v1.6.0</span>
+<header class="head">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logos">
+        <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
+        <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
+      </div>
+      <div class="userbar" id="userbar" hidden><span id="userEmail"></span><button type="button" id="logoutBtn">Salir</button></div>
+      <a class="back" href="index.html">← Presentación</a>
     </div>
-    <a href="index.html">← Presentación</a>
+    <div class="titlebox">
+      <div class="t">
+        <div class="eyebrow">Panel de azafata · v1.6.0</div>
+        <h1>Captación de contactos</h1>
+        <p>Registra cada visita al stand. La oficina ve los contactos al momento.</p>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
+        <div class="stat"><b id="sHoy">0</b><span>Hoy</span></div>
+        <div class="stat hot"><b id="sHot">0</b><span>Calientes</span></div>
+        <div class="stat"><b id="sPend">0</b><span>Pendientes</span></div>
+      </div>
+    </div>
   </div>
-</div>
+</header>
 
 <div class="wrap">
-  <h1>Captación de contactos</h1>
-  <div class="small">Registra cada visita al stand para hacer el seguimiento después del workshop.</div>
-
-  <div class="stats" aria-live="polite">
-    <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
-    <div class="stat"><b id="sHoy">0</b><span>Hoy</span></div>
-    <div class="stat"><b id="sHot">0</b><span>Calientes</span></div>
-    <div class="stat"><b id="sPend">0</b><span>Pendientes</span></div>
-  </div>
-
-  <div class="notice">
-    <b>Importante:</b> los contactos se guardan <b>solo en este dispositivo y navegador</b>. Exporta a Excel al terminar cada jornada.
-    <span id="lastExport"></span>
+  <div class="session">
+    <div><label for="evento">Evento / workshop</label><input type="text" id="evento" placeholder="Ej.: Workshop Madrid nov. 2026" /></div>
+    <div><label for="atendido">Atendido por</label><input type="text" id="atendido" placeholder="Nombre de la azafata" /></div>
+    <div class="sync" id="sync" role="status"><span class="dot"></span><span id="syncText">Conectando…</span></div>
   </div>
 
   <div class="layout">
     <!-- FORMULARIO -->
-    <div class="card" id="formCard">
-      <h2 id="formTitle">Nuevo contacto</h2>
-      <div class="editing-banner">Estás editando un contacto existente. <a href="#" id="cancelEditLink">Cancelar edición</a></div>
+    <section class="panel" id="formCard">
+      <div class="panel-h"><h2 id="formTitle">Nuevo contacto</h2></div>
       <form id="f" novalidate autocomplete="off">
-        <div class="row c2">
-          <div><label for="evento">Evento / workshop</label><input type="text" id="evento" placeholder="Ej.: Workshop Madrid nov. 2026" /></div>
-          <div><label for="atendido">Atendido por</label><input type="text" id="atendido" placeholder="Nombre de la azafata" /></div>
-        </div>
-        <hr />
-        <div class="row c2">
-          <div><label for="nombre">Nombre y apellidos <span class="req">*</span></label><input type="text" id="nombre" required /></div>
-          <div><label for="empresa">Empresa / agencia</label><input type="text" id="empresa" /></div>
-        </div>
-        <div class="row c3">
-          <div><label for="cargo">Cargo</label><input type="text" id="cargo" /></div>
-          <div><label for="email">Email</label><input type="email" id="email" inputmode="email" /></div>
-          <div><label for="telefono">Teléfono</label><input type="tel" id="telefono" inputmode="tel" /></div>
-        </div>
-        <div class="row c2">
-          <div>
-            <label for="tipo">Tipo de grupo</label>
-            <select id="tipo">
-              <option value="">—</option>
-              <option>MICE / Empresa</option>
-              <option>Deportivo</option>
-              <option>Familiar</option>
-              <option>Cultural</option>
-              <option>Agencia de viajes</option>
-              <option>Boda / Celebración</option>
-              <option>Otro</option>
-            </select>
+        <div class="panel-b">
+          <div class="editing-banner">✎ Editando un contacto existente. <a href="#" id="cancelEditLink">Cancelar</a></div>
+
+          <div class="step"><span class="n">1</span><h3>¿Quién es?</h3></div>
+          <div class="row c2">
+            <div><label for="nombre">Nombre y apellidos <span class="req">*</span></label><input type="text" id="nombre" autocapitalize="words" /></div>
+            <div><label for="empresa">Empresa / agencia</label><input type="text" id="empresa" /></div>
           </div>
-          <div>
-            <label for="hotel">Hotel de interés</label>
-            <select id="hotel">
-              <option value="">—</option>
-              <option>Guadiana</option>
-              <option>Cumbria</option>
-              <option>Ambos</option>
-            </select>
+          <div class="row c3">
+            <div><label for="cargo">Cargo</label><input type="text" id="cargo" /></div>
+            <div><label for="email">Email</label><input type="email" id="email" inputmode="email" autocapitalize="off" /></div>
+            <div><label for="telefono">Teléfono</label><input type="tel" id="telefono" inputmode="tel" /></div>
+          </div>
+
+          <hr class="sep" />
+          <div class="step"><span class="n">2</span><h3>¿Qué necesita?</h3></div>
+          <div class="row c2">
+            <div>
+              <label for="tipo">Tipo de grupo</label>
+              <select id="tipo">
+                <option value="">Selecciona…</option>
+                <option>MICE / Empresa</option>
+                <option>Deportivo</option>
+                <option>Familiar</option>
+                <option>Cultural</option>
+                <option>Agencia de viajes</option>
+                <option>Boda / Celebración</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div><label for="fechas">Fechas previstas</label><input type="text" id="fechas" placeholder="Ej.: mayo 2027" /></div>
+          </div>
+          <div class="row">
+            <div>
+              <span class="lbl">Hotel de interés</span>
+              <div class="seg hotel" role="radiogroup" aria-label="Hotel de interés">
+                <input type="radio" name="hotel" id="h1" value="Guadiana"><label for="h1">Guadiana</label>
+                <input type="radio" name="hotel" id="h2" value="Cumbria"><label for="h2">Cumbria</label>
+                <input type="radio" name="hotel" id="h3" value="Ambos"><label for="h3">Ambos</label>
+              </div>
+            </div>
+          </div>
+          <div class="row c2">
+            <div><label for="habitaciones">Nº habitaciones</label><input type="number" id="habitaciones" min="0" inputmode="numeric" /></div>
+            <div><label for="pax">Nº personas</label><input type="number" id="pax" min="0" inputmode="numeric" /></div>
+          </div>
+          <div class="row">
+            <div>
+              <span class="lbl">Le interesa</span>
+              <div class="chips">
+                <input type="checkbox" name="interes" id="i1" value="Alojamiento"><label for="i1">Alojamiento</label>
+                <input type="checkbox" name="interes" id="i2" value="Salones / eventos"><label for="i2">Salones / eventos</label>
+                <input type="checkbox" name="interes" id="i3" value="Restauración / banquetes"><label for="i3">Restauración / banquetes</label>
+                <input type="checkbox" name="interes" id="i4" value="Spa / wellness"><label for="i4">Spa / wellness</label>
+                <input type="checkbox" name="interes" id="i5" value="Toledo / Puy du Fou"><label for="i5">Toledo / Puy du Fou</label>
+                <input type="checkbox" name="interes" id="i6" value="Excursiones provincia"><label for="i6">Excursiones provincia</label>
+              </div>
+            </div>
+          </div>
+
+          <hr class="sep" />
+          <div class="step"><span class="n">3</span><h3>Seguimiento</h3></div>
+          <div class="row">
+            <div>
+              <span class="lbl">Prioridad</span>
+              <div class="seg prio" role="radiogroup" aria-label="Prioridad">
+                <input type="radio" name="prioridad" id="p1" value="caliente"><label for="p1" class="p-caliente">🔥 Caliente</label>
+                <input type="radio" name="prioridad" id="p2" value="templado" checked><label for="p2" class="p-templado">Templado</label>
+                <input type="radio" name="prioridad" id="p3" value="frio"><label for="p3" class="p-frio">❄ Frío</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="notas">Notas de la conversación</label><textarea id="notas" placeholder="Qué busca, presupuesto, cuándo prefiere que le llamemos…"></textarea></div>
+          </div>
+
+          <div class="consent">
+            <label class="check"><input type="checkbox" id="rgpd" /> <span><b>Consentimiento <span class="req">*</span></b> — La persona acepta que Sercotel Guadiana y Cumbria Spa &amp; Hotel traten sus datos para contactarle y enviarle la información o propuesta solicitada.</span></label>
+            <label class="check"><input type="checkbox" id="comercial" /> <span>Acepta además recibir comunicaciones comerciales y novedades.</span></label>
           </div>
         </div>
-        <div class="row c3">
-          <div><label for="fechas">Fechas previstas</label><input type="text" id="fechas" placeholder="Ej.: mayo 2027" /></div>
-          <div><label for="habitaciones">Nº habitaciones</label><input type="number" id="habitaciones" min="0" inputmode="numeric" /></div>
-          <div><label for="pax">Nº personas</label><input type="number" id="pax" min="0" inputmode="numeric" /></div>
-        </div>
 
-        <fieldset>
-          <legend>Le interesa</legend>
-          <div class="chips" id="interesChips">
-            <input type="checkbox" name="interes" id="i1" value="Alojamiento"><label for="i1">Alojamiento</label>
-            <input type="checkbox" name="interes" id="i2" value="Salones / eventos"><label for="i2">Salones / eventos</label>
-            <input type="checkbox" name="interes" id="i3" value="Restauración / banquetes"><label for="i3">Restauración / banquetes</label>
-            <input type="checkbox" name="interes" id="i4" value="Spa / wellness"><label for="i4">Spa / wellness</label>
-            <input type="checkbox" name="interes" id="i5" value="Toledo / Puy du Fou"><label for="i5">Toledo / Puy du Fou</label>
-            <input type="checkbox" name="interes" id="i6" value="Excursiones provincia"><label for="i6">Excursiones provincia</label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Prioridad</legend>
-          <div class="chips prio">
-            <input type="radio" name="prioridad" id="p1" value="caliente"><label for="p1" class="p-caliente">🔥 Caliente</label>
-            <input type="radio" name="prioridad" id="p2" value="templado" checked><label for="p2" class="p-templado">Templado</label>
-            <input type="radio" name="prioridad" id="p3" value="frio"><label for="p3" class="p-frio">Frío</label>
-          </div>
-        </fieldset>
-
-        <div class="row">
-          <div><label for="notas">Notas de la conversación</label><textarea id="notas" placeholder="Qué busca, presupuesto, cuándo prefiere que le llamemos…"></textarea></div>
-        </div>
-
-        <label class="check"><input type="checkbox" id="rgpd" /> <span><b>Consentimiento <span class="req">*</span>:</b> la persona acepta que Sercotel Guadiana y Cumbria Spa &amp; Hotel traten sus datos para contactarle y enviarle la información o propuesta solicitada.</span></label>
-        <label class="check"><input type="checkbox" id="comercial" /> <span>Acepta además recibir comunicaciones comerciales y novedades.</span></label>
-
-        <div class="error" id="err" role="alert"></div>
-        <div class="btnrow">
+        <div class="formfoot">
+          <div class="error" id="err" role="alert"></div>
           <button type="submit" class="btn primary" id="saveBtn">Guardar contacto</button>
-          <button type="button" class="btn" id="resetBtn">Limpiar</button>
+          <button type="button" class="btn ghost" id="resetBtn">Limpiar formulario</button>
         </div>
       </form>
-    </div>
+    </section>
 
     <!-- LISTADO -->
-    <div class="card">
-      <h2>Contactos captados</h2>
+    <section class="panel">
+      <div class="panel-h">
+        <h2>Contactos captados</h2>
+      </div>
       <div class="filters">
         <input type="search" id="q" placeholder="Buscar nombre, empresa, email…" aria-label="Buscar" />
         <select id="fPrio" aria-label="Filtrar por prioridad">
@@ -210,71 +305,188 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
         </select>
       </div>
       <div class="list" id="list"></div>
-      <hr />
-      <div class="btnrow">
-        <button class="btn primary" id="csvBtn" type="button">⬇ Exportar a Excel (CSV)</button>
-        <button class="btn" id="jsonBtn" type="button">Copia de seguridad</button>
-        <label class="btn" for="importFile" style="margin:0">Restaurar copia</label>
-        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      <div class="exportbar">
+        <button class="btn primary" id="csvBtn" type="button" style="padding:11px 18px;font-size:.95rem">⬇ Exportar a Excel</button>
+        <button class="btn" id="refreshBtn" type="button">↻ Actualizar</button>
+        <div class="small">Los contactos se guardan en la base de datos compartida. Si no hay conexión, quedan en este dispositivo y se suben solos al volver la red.</div>
       </div>
-      <div class="small" style="margin-top:8px">El CSV se abre directamente en Excel. La copia de seguridad (.json) sirve para pasar los contactos a otro dispositivo.</div>
-    </div>
+      </div>
+    </section>
   </div>
+</div>
+
+<div class="login" id="login" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <div class="logos">
+      <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
+      <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
+    </div>
+    <h2>Acceso del equipo</h2>
+    <p>Captación de contactos · Workshop</p>
+    <div class="row"><label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" inputmode="email" autocapitalize="off" /></div>
+    <div class="row"><label for="lPass">Contraseña</label><input type="password" id="lPass" autocomplete="current-password" style="width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa" /></div>
+    <button class="btn primary" type="submit" id="loginBtn">Entrar</button>
+    <div class="error" id="lErr" role="alert"></div>
+  </form>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   'use strict';
-  var KEY = 'workshop_contactos_v1';
+  // ---------- configuración ----------
+  var SUPABASE_URL = 'https://moxvzltqkngmmbrwckqf.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_SyilgFxShzFpGSYrbYohIA_CbrBm7n1'; // clave pública (publishable): los datos los protege la seguridad por filas
+  var OUTBOX = 'workshop_contactos_pendientes_v2';
+  var LEGACY = 'workshop_contactos_v1';
   var PREF = 'workshop_contactos_prefs_v1';
   var $ = function(id){ return document.getElementById(id); };
 
-  // ---------- almacenamiento ----------
+  if(!window.supabase){ document.body.innerHTML = '<p style="padding:30px;font:16px system-ui">No se ha podido cargar la conexión. Revisa la conexión a internet y recarga la página.</p>'; return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true } });
+
+  // ---------- almacenamiento local (cola sin conexión) ----------
   function readJSON(k, def){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
   function writeJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
-
-  var contactos = readJSON(KEY, []);
-  if(!Array.isArray(contactos)) contactos = [];
+  var outbox = readJSON(OUTBOX, []); if(!Array.isArray(outbox)) outbox = [];
   var prefs = readJSON(PREF, {}) || {};
-  var editId = null;
-
-  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
-
-  function persist(){
-    if(!writeJSON(KEY, contactos)){
-      alert('No se ha podido guardar en este dispositivo. Exporta los contactos ahora para no perderlos.');
-      return false;
-    }
-    return true;
-  }
+  function saveOutbox(){ if(!writeJSON(OUTBOX, outbox)) alert('No se ha podido guardar en este dispositivo. Revisa la conexión y no cierres la página.'); }
   function savePrefs(){ writeJSON(PREF, prefs); }
+
+  // contactos de la versión anterior (solo en el dispositivo): pasan a la cola para subirse
+  (function migrate(){
+    var old = readJSON(LEGACY, null);
+    if(Array.isArray(old) && old.length){
+      var ids = {}; outbox.forEach(function(c){ ids[c.client_id] = true; });
+      old.forEach(function(c){
+        if(!c || !c.nombre || ids[c.id]) return;
+        outbox.push(toRow(c, c.id, c.fecha, c.estado));
+      });
+      saveOutbox();
+      try{ localStorage.removeItem(LEGACY); }catch(e){}
+    }
+  })();
+
+  var remote = [];      // contactos de la base de datos
+  var editId = null;    // id (uuid) del contacto en edición
+  var user = null;
 
   // ---------- utilidades ----------
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function uid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2,10); }
   function pad(n){ return (n<10?'0':'') + n; }
   function fmtDate(iso){ var d = new Date(iso); if(isNaN(d)) return ''; return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
   function sameDay(iso){ var d = new Date(iso), n = new Date(); return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate(); }
-  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2200); }
+  function initials(n){ var p = String(n||'').trim().split(/\s+/); return (((p[0]||'')[0]||'') + ((p[1]||'')[0]||'')).toUpperCase(); }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400); }
+  function intOrNull(v){ var n = parseInt(v, 10); return isNaN(n) || n < 0 ? null : n; }
   var prioLabel = {caliente:'Caliente', templado:'Templado', frio:'Frío'};
+  var estLabel = {pendiente:'Pendiente', contactado:'Contactado', cerrado:'Cerrado'};
+
+  function toRow(c, clientId, fecha, estado){
+    return {
+      client_id: clientId || uid(),
+      creado: fecha || new Date().toISOString(),
+      evento: c.evento || null, atendido: c.atendido || null,
+      nombre: c.nombre, empresa: c.empresa || null, cargo: c.cargo || null,
+      email: c.email || null, telefono: c.telefono || null,
+      tipo: c.tipo || null, hotel: c.hotel || null, fechas: c.fechas || null,
+      habitaciones: intOrNull(c.habitaciones), pax: intOrNull(c.pax),
+      interes: c.interes || [], prioridad: c.prioridad || 'templado',
+      estado: estado || 'pendiente', notas: c.notas || null,
+      rgpd: !!c.rgpd, comercial: !!c.comercial
+    };
+  }
+
+  // ---------- estado de sincronización ----------
+  function setSync(){
+    var el = $('sync'), txt = $('syncText');
+    el.className = 'sync';
+    if(!navigator.onLine){ el.classList.add('offline'); txt.textContent = 'Sin conexión. ' + (outbox.length ? outbox.length + ' contacto(s) guardados en este dispositivo; se subirán al volver la red.' : 'Lo que guardes se subirá al volver la red.'); }
+    else if(outbox.length){ el.classList.add('pending'); txt.textContent = 'Subiendo ' + outbox.length + ' contacto(s) pendientes…'; }
+    else { txt.textContent = 'Conectado. Todo guardado en la base de datos compartida.'; }
+  }
+
+  var flushing = false;
+  async function flush(){
+    if(flushing || !user || !outbox.length || !navigator.onLine){ setSync(); return; }
+    flushing = true; setSync();
+    try{
+      var batch = outbox.slice();
+      var res = await sb.from('contactos').upsert(batch, { onConflict:'client_id', ignoreDuplicates:true });
+      if(res.error) throw res.error;
+      var sent = {}; batch.forEach(function(r){ sent[r.client_id] = true; });
+      outbox = outbox.filter(function(r){ return !sent[r.client_id]; });
+      saveOutbox();
+      await load();
+    }catch(e){ console.warn('Sincronización pendiente', e); }
+    flushing = false; setSync(); render();
+  }
+
+  async function load(){
+    if(!user) return;
+    var res = await sb.from('contactos').select('*').order('creado', { ascending:false });
+    if(res.error){ console.warn(res.error); if(navigator.onLine) toast('No se pudieron cargar los contactos'); return; }
+    remote = res.data || [];
+    render();
+  }
+
+  window.addEventListener('online', flush);
+  window.addEventListener('offline', setSync);
+  setInterval(function(){ if(user){ flush(); if(!outbox.length) load(); } }, 45000);
+
+  // ---------- acceso ----------
+  function showLogin(show){ $('login').hidden = !show; $('userbar').hidden = show; if(show) setTimeout(function(){ $('lEmail').focus(); }, 50); }
+
+  $('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    $('lErr').textContent = ''; $('loginBtn').disabled = true; $('loginBtn').textContent = 'Entrando…';
+    var res = await sb.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lPass').value });
+    $('loginBtn').disabled = false; $('loginBtn').textContent = 'Entrar';
+    if(res.error){ $('lErr').textContent = navigator.onLine ? 'Email o contraseña incorrectos.' : 'Sin conexión. Conéctate a internet para entrar.'; return; }
+    $('lPass').value = '';
+  });
+
+  $('logoutBtn').addEventListener('click', async function(){
+    if(outbox.length && !confirm('Hay ' + outbox.length + ' contacto(s) sin subir. Si sales, seguirán guardados en este dispositivo y se subirán cuando alguien vuelva a entrar. ¿Salir?')) return;
+    await sb.auth.signOut();
+  });
+
+  sb.auth.onAuthStateChange(function(event, session){
+    var u = session ? session.user : null;
+    var changed = (u && u.id) !== (user && user.id);
+    user = u;
+    if(user){
+      $('userEmail').textContent = user.email || '';
+      if(!$('atendido').value && user.email){ $('atendido').value = prefs.atendido || ''; }
+      showLogin(false);
+      if(changed){ load().then(flush); }
+    } else {
+      remote = []; render(); showLogin(true);
+    }
+    setSync();
+  });
 
   // ---------- formulario ----------
   var form = $('f');
-  var textFields = ['nombre','empresa','cargo','email','telefono','tipo','hotel','fechas','habitaciones','pax','notas'];
+  var textFields = ['nombre','empresa','cargo','email','telefono','tipo','fechas','habitaciones','pax','notas'];
 
   $('evento').value = prefs.evento || '';
   $('atendido').value = prefs.atendido || '';
   $('evento').addEventListener('change', function(){ prefs.evento = this.value.trim(); savePrefs(); });
   $('atendido').addEventListener('change', function(){ prefs.atendido = this.value.trim(); savePrefs(); });
 
+  function radioVal(name){ var r = form.querySelector('input[name='+name+']:checked'); return r ? r.value : ''; }
+  function setRadio(name, val){ form.querySelectorAll('input[name='+name+']').forEach(function(i){ i.checked = (i.value === val); }); }
+
   function readForm(){
     var c = {};
     textFields.forEach(function(k){ c[k] = $(k).value.trim(); });
+    c.hotel = radioVal('hotel');
     c.interes = Array.prototype.map.call(form.querySelectorAll('input[name=interes]:checked'), function(i){ return i.value; });
-    var p = form.querySelector('input[name=prioridad]:checked');
-    c.prioridad = p ? p.value : 'templado';
+    c.prioridad = radioVal('prioridad') || 'templado';
     c.rgpd = $('rgpd').checked;
     c.comercial = $('comercial').checked;
     c.evento = $('evento').value.trim();
@@ -291,13 +503,16 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
     return null;
   }
 
+  function clearErrors(){ $('err').textContent = ''; form.querySelectorAll('.invalid').forEach(function(el){ el.classList.remove('invalid'); }); }
+
   function clearForm(){
     textFields.forEach(function(k){ $(k).value = ''; });
+    setRadio('hotel', '');
     form.querySelectorAll('input[name=interes]').forEach(function(i){ i.checked = false; });
-    $('p2').checked = true;
+    setRadio('prioridad', 'templado');
     $('rgpd').checked = false;
     $('comercial').checked = false;
-    $('err').textContent = '';
+    clearErrors();
     editId = null;
     $('formCard').classList.remove('editing');
     $('formTitle').textContent = 'Nuevo contacto';
@@ -306,54 +521,62 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 
   function fillForm(c){
     textFields.forEach(function(k){ $(k).value = c[k] == null ? '' : c[k]; });
+    setRadio('hotel', c.hotel || '');
     form.querySelectorAll('input[name=interes]').forEach(function(i){ i.checked = (c.interes||[]).indexOf(i.value) > -1; });
-    var p = form.querySelector('input[name=prioridad][value="'+(c.prioridad||'templado')+'"]');
-    if(p) p.checked = true;
+    setRadio('prioridad', c.prioridad || 'templado');
     $('rgpd').checked = !!c.rgpd;
     $('comercial').checked = !!c.comercial;
-    if(c.evento) $('evento').value = c.evento;
-    if(c.atendido) $('atendido').value = c.atendido;
   }
 
-  form.addEventListener('submit', function(e){
+  form.addEventListener('input', function(e){ if(e.target.classList) e.target.classList.remove('invalid'); });
+
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
+    clearErrors();
     var c = readForm();
     var v = validate(c);
-    if(v){ $('err').textContent = v.msg; var el = $(v.field); if(el) el.focus(); return; }
-    $('err').textContent = '';
+    if(v){ $('err').textContent = v.msg; var el = $(v.field); if(el){ el.classList.add('invalid'); el.focus(); } return; }
     prefs.evento = c.evento; prefs.atendido = c.atendido; savePrefs();
 
     if(editId){
-      var i = contactos.findIndex(function(x){ return x.id === editId; });
-      if(i > -1){
-        c.id = editId; c.fecha = contactos[i].fecha; c.estado = contactos[i].estado || 'pendiente';
-        c.modificado = new Date().toISOString();
-        contactos[i] = c;
-      }
-      if(persist()) toast('Contacto actualizado');
+      var row = toRow(c);
+      delete row.client_id; delete row.creado; delete row.estado;
+      row.modificado = new Date().toISOString();
+      $('saveBtn').disabled = true;
+      var res = await sb.from('contactos').update(row).eq('id', editId);
+      $('saveBtn').disabled = false;
+      if(res.error){ $('err').textContent = navigator.onLine ? 'No se pudo actualizar. Inténtalo de nuevo.' : 'Sin conexión: para editar un contacto hace falta red.'; return; }
+      toast('Contacto actualizado');
+      clearForm(); load();
     } else {
-      c.id = uid(); c.fecha = new Date().toISOString(); c.estado = 'pendiente';
-      contactos.push(c);
-      if(persist()) toast('✓ Contacto guardado');
+      // primero a la cola local: así nunca se pierde un contacto aunque falle la red
+      outbox.push(toRow(c));
+      saveOutbox();
+      toast('✓ ' + c.nombre + ' guardado');
+      clearForm(); render(); flush();
     }
-    clearForm();
-    render();
-    $('nombre').focus();
+    window.scrollTo({top:0, behavior:'smooth'});
+    $('nombre').focus({preventScroll:true});
   });
 
   $('resetBtn').addEventListener('click', clearForm);
   $('cancelEditLink').addEventListener('click', function(e){ e.preventDefault(); clearForm(); });
 
   // ---------- listado ----------
+  function allRows(){
+    var pend = outbox.map(function(r){ var o = Object.assign({}, r); o._pending = true; return o; });
+    return pend.concat(remote);
+  }
+
   function matches(c, q){
     if(!q) return true;
-    var hay = [c.nombre,c.empresa,c.cargo,c.email,c.telefono,c.tipo,c.hotel,c.notas,c.evento].join(' ').toLowerCase();
+    var hay = [c.nombre,c.empresa,c.cargo,c.email,c.telefono,c.tipo,c.hotel,c.notas,c.evento,c.atendido].join(' ').toLowerCase();
     return hay.indexOf(q) > -1;
   }
 
   function followUpMail(c){
     var subject = 'Hoteles Guadiana & Cumbria · Ciudad Real — su propuesta';
-    var body = 'Hola ' + (c.nombre.split(' ')[0] || '') + ',\n\n' +
+    var body = 'Hola ' + (String(c.nombre).split(' ')[0] || '') + ',\n\n' +
       'Gracias por visitarnos' + (c.evento ? ' en ' + c.evento : '') + '. ' +
       'Como hablamos, le preparamos una propuesta coordinada entre Sercotel Guadiana y Cumbria Spa & Hotel' +
       (c.fechas ? ' para ' + c.fechas : '') + '.\n\n' +
@@ -362,52 +585,60 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   }
 
   function render(){
+    var all = allRows();
     var q = $('q').value.trim().toLowerCase();
     var fp = $('fPrio').value, fe = $('fEstado').value;
-    var rows = contactos.slice().sort(function(a,b){ return (b.fecha||'').localeCompare(a.fecha||''); })
+    var rows = all.slice().sort(function(a,b){ return String(b.creado||'').localeCompare(String(a.creado||'')); })
       .filter(function(c){ return matches(c,q) && (!fp || c.prioridad===fp) && (!fe || (c.estado||'pendiente')===fe); });
 
-    $('sTotal').textContent = contactos.length;
-    $('sHoy').textContent = contactos.filter(function(c){ return sameDay(c.fecha); }).length;
-    $('sHot').textContent = contactos.filter(function(c){ return c.prioridad==='caliente'; }).length;
-    $('sPend').textContent = contactos.filter(function(c){ return (c.estado||'pendiente')==='pendiente'; }).length;
-    $('lastExport').textContent = prefs.lastExport ? ' Última exportación: ' + fmtDate(prefs.lastExport) + '.' : ' Aún no se ha exportado.';
+    $('sTotal').textContent = all.length;
+    $('sHoy').textContent = all.filter(function(c){ return sameDay(c.creado); }).length;
+    $('sHot').textContent = all.filter(function(c){ return c.prioridad==='caliente'; }).length;
+    $('sPend').textContent = all.filter(function(c){ return (c.estado||'pendiente')==='pendiente'; }).length;
 
     var list = $('list');
     if(!rows.length){
-      list.innerHTML = '<div class="empty">' + (contactos.length ? 'Ningún contacto coincide con el filtro.' : 'Todavía no hay contactos. ¡Empieza por el primero!') + '</div>';
+      list.innerHTML = all.length
+        ? '<div class="empty"><div class="big">Sin resultados</div>Ningún contacto coincide con el filtro.</div>'
+        : '<div class="empty"><div class="big">Aún no hay contactos</div>Los que guardes aparecerán aquí.</div>';
       return;
     }
     list.innerHTML = rows.map(function(c){
       var est = c.estado || 'pendiente';
-      var meta = [c.empresa, c.cargo].filter(Boolean).join(' · ');
-      var det = [c.tipo, c.hotel ? 'Hotel: ' + c.hotel : '', c.fechas, c.habitaciones ? c.habitaciones + ' hab.' : '', c.pax ? c.pax + ' pax' : ''].filter(Boolean).join(' · ');
-      return '<div class="item st-' + est + '" data-id="' + esc(c.id) + '">' +
-        '<div class="top"><span class="name">' + esc(c.nombre) + '</span>' +
-        '<span class="tag ' + esc(c.prioridad) + '">' + esc(prioLabel[c.prioridad] || c.prioridad) + '</span>' +
-        (c.comercial ? '<span class="tag light">Acepta comunicaciones</span>' : '') + '</div>' +
-        (meta ? '<div class="meta">' + esc(meta) + '</div>' : '') +
-        '<div class="meta">' + [c.email, c.telefono].filter(Boolean).map(esc).join(' · ') + '</div>' +
-        (det ? '<div class="meta">' + esc(det) + '</div>' : '') +
-        ((c.interes && c.interes.length) ? '<div class="meta">Interés: ' + esc(c.interes.join(', ')) + '</div>' : '') +
-        (c.notas ? '<div class="notes">' + esc(c.notas) + '</div>' : '') +
-        '<div class="small">' + esc(fmtDate(c.fecha)) + (c.atendido ? ' · ' + esc(c.atendido) : '') + (c.evento ? ' · ' + esc(c.evento) : '') + '</div>' +
-        '<div class="actions">' +
-          (c.email ? '<a class="btn sm" href="' + esc(followUpMail(c)) + '">✉ Email</a>' : '') +
-          (c.telefono ? '<a class="btn sm" href="tel:' + esc(c.telefono.replace(/[^\d+]/g,'')) + '">📞 Llamar</a>' : '') +
-          '<select data-act="estado" aria-label="Estado">' +
-            ['pendiente','contactado','cerrado'].map(function(s){ return '<option value="' + s + '"' + (s===est?' selected':'') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>'; }).join('') +
-          '</select>' +
-          '<button class="btn sm" data-act="edit" type="button">Editar</button>' +
-          '<button class="btn sm danger" data-act="del" type="button">Eliminar</button>' +
-        '</div></div>';
+      var co = [c.cargo, c.empresa].filter(Boolean).join(' · ');
+      var det = [c.tipo, c.hotel ? 'Hotel ' + c.hotel : '', c.fechas, c.habitaciones ? c.habitaciones + ' hab.' : '', c.pax ? c.pax + ' pax' : ''].filter(Boolean).join(' · ');
+      var actions = c._pending ? '' :
+            '<select data-act="estado" aria-label="Estado">' +
+              ['pendiente','contactado','cerrado'].map(function(s){ return '<option value="' + s + '"' + (s===est?' selected':'') + '>' + estLabel[s] + '</option>'; }).join('') +
+            '</select>' +
+            '<button class="btn sm icon" data-act="edit" type="button" title="Editar" aria-label="Editar">✎</button>' +
+            '<button class="btn sm icon danger" data-act="del" type="button" title="Eliminar" aria-label="Eliminar">🗑</button>';
+      return '<article class="item p-' + esc(c.prioridad) + ' st-' + esc(est) + '" data-id="' + esc(c.id || '') + '">' +
+        '<div class="av" aria-hidden="true">' + esc(initials(c.nombre)) + '</div>' +
+        '<div>' +
+          '<div class="top"><span class="name">' + esc(c.nombre) + '</span>' +
+            (c._pending ? '<span class="pill upload">⏳ Sin subir</span>' : '<span class="pill st-' + esc(est) + '">' + esc(estLabel[est] || est) + '</span>') +
+            (c.comercial ? '<span class="pill">Acepta comunicaciones</span>' : '') +
+          '</div>' +
+          (co ? '<div class="co">' + esc(co) + '</div>' : '') +
+          '<div class="line">' + [c.email, c.telefono].filter(Boolean).map(esc).join(' · ') + '</div>' +
+          (det ? '<div class="line">' + esc(det) + '</div>' : '') +
+          ((c.interes && c.interes.length) ? '<div class="line">Interés: ' + esc(c.interes.join(', ')) + '</div>' : '') +
+          (c.notas ? '<div class="notes">' + esc(c.notas) + '</div>' : '') +
+          '<div class="foot">' +
+            '<span class="when">' + esc(fmtDate(c.creado)) + (c.atendido ? ' · ' + esc(c.atendido) : '') + (c.evento ? ' · ' + esc(c.evento) : '') + '</span>' +
+            (c.email ? '<a class="btn sm" href="' + esc(followUpMail(c)) + '">✉ Email</a>' : '') +
+            (c.telefono ? '<a class="btn sm" href="tel:' + esc(String(c.telefono).replace(/[^\d+]/g,'')) + '">📞 Llamar</a>' : '') +
+            actions +
+          '</div>' +
+        '</div></article>';
     }).join('');
   }
 
-  $('list').addEventListener('click', function(e){
+  $('list').addEventListener('click', async function(e){
     var btn = e.target.closest('button[data-act]'); if(!btn) return;
     var id = btn.closest('.item').getAttribute('data-id');
-    var c = contactos.find(function(x){ return x.id === id; }); if(!c) return;
+    var c = remote.find(function(x){ return x.id === id; }); if(!c) return;
     if(btn.getAttribute('data-act') === 'edit'){
       clearForm(); fillForm(c); editId = id;
       $('formCard').classList.add('editing');
@@ -415,25 +646,26 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
       $('saveBtn').textContent = 'Actualizar contacto';
       $('formCard').scrollIntoView({behavior:'smooth', block:'start'});
     } else if(btn.getAttribute('data-act') === 'del'){
-      if(confirm('¿Eliminar a ' + c.nombre + '? No se puede deshacer.')){
-        contactos = contactos.filter(function(x){ return x.id !== id; });
-        if(editId === id) clearForm();
-        persist(); render(); toast('Contacto eliminado');
-      }
+      if(!confirm('¿Eliminar a ' + c.nombre + '? Se borrará para todo el equipo y no se puede deshacer.')) return;
+      var res = await sb.from('contactos').delete().eq('id', id);
+      if(res.error){ toast(navigator.onLine ? 'No se pudo eliminar' : 'Sin conexión'); return; }
+      if(editId === id) clearForm();
+      toast('Contacto eliminado'); load();
     }
   });
 
-  $('list').addEventListener('change', function(e){
+  $('list').addEventListener('change', async function(e){
     var sel = e.target.closest('select[data-act=estado]'); if(!sel) return;
     var id = sel.closest('.item').getAttribute('data-id');
-    var c = contactos.find(function(x){ return x.id === id; }); if(!c) return;
-    c.estado = sel.value; c.modificado = new Date().toISOString();
-    persist(); render();
+    var res = await sb.from('contactos').update({ estado: sel.value, modificado: new Date().toISOString() }).eq('id', id);
+    if(res.error){ toast(navigator.onLine ? 'No se pudo cambiar el estado' : 'Sin conexión'); }
+    load();
   });
 
   ['q','fPrio','fEstado'].forEach(function(id){ $(id).addEventListener('input', render); });
+  $('refreshBtn').addEventListener('click', function(){ flush(); load().then(function(){ toast('Lista actualizada'); }); });
 
-  // ---------- exportar / importar ----------
+  // ---------- exportar ----------
   function download(name, content, type){
     var blob = new Blob([content], {type:type});
     var a = document.createElement('a');
@@ -442,7 +674,6 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function stamp(){ var d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-
   function csvCell(v){
     v = v == null ? '' : String(v);
     if(/^[=+\-@]/.test(v)) v = '\t' + v; // evita que Excel lo interprete como fórmula
@@ -450,9 +681,10 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   }
 
   $('csvBtn').addEventListener('click', function(){
-    if(!contactos.length){ toast('No hay contactos que exportar'); return; }
+    var all = allRows();
+    if(!all.length){ toast('No hay contactos que exportar'); return; }
     var cols = [
-      ['fecha','Fecha captación', function(c){ return fmtDate(c.fecha); }],
+      ['creado','Fecha captación', function(c){ return fmtDate(c.creado); }],
       ['evento','Evento'], ['atendido','Atendido por'],
       ['nombre','Nombre'], ['empresa','Empresa'], ['cargo','Cargo'],
       ['email','Email'], ['telefono','Teléfono'],
@@ -460,54 +692,24 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
       ['habitaciones','Habitaciones'], ['pax','Personas'],
       ['interes','Intereses', function(c){ return (c.interes||[]).join(', '); }],
       ['prioridad','Prioridad', function(c){ return prioLabel[c.prioridad] || c.prioridad; }],
-      ['estado','Estado', function(c){ return c.estado || 'pendiente'; }],
+      ['estado','Estado', function(c){ return estLabel[c.estado || 'pendiente']; }],
       ['notas','Notas'],
       ['rgpd','Consentimiento contacto', function(c){ return c.rgpd ? 'Sí' : 'No'; }],
       ['comercial','Acepta comunicaciones', function(c){ return c.comercial ? 'Sí' : 'No'; }]
     ];
-    var rows = contactos.slice().sort(function(a,b){ return (a.fecha||'').localeCompare(b.fecha||''); });
+    var rows = all.slice().sort(function(a,b){ return String(a.creado||'').localeCompare(String(b.creado||'')); });
     var lines = [cols.map(function(c){ return csvCell(c[1]); }).join(';')];
     rows.forEach(function(c){ lines.push(cols.map(function(col){ return csvCell(col[2] ? col[2](c) : c[col[0]]); }).join(';')); });
     download('contactos-workshop-' + stamp() + '.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
-    prefs.lastExport = new Date().toISOString(); savePrefs(); render();
     toast('Exportados ' + rows.length + ' contactos');
   });
 
-  $('jsonBtn').addEventListener('click', function(){
-    if(!contactos.length){ toast('No hay contactos que guardar'); return; }
-    download('copia-contactos-workshop-' + stamp() + '.json', JSON.stringify({version:1, exportado:new Date().toISOString(), contactos:contactos}, null, 2), 'application/json');
-    prefs.lastExport = new Date().toISOString(); savePrefs(); render();
-    toast('Copia de seguridad descargada');
-  });
-
-  $('importFile').addEventListener('change', function(){
-    var file = this.files && this.files[0]; if(!file) return;
-    var input = this;
-    var r = new FileReader();
-    r.onload = function(){
-      try{
-        var data = JSON.parse(r.result);
-        var arr = Array.isArray(data) ? data : data.contactos;
-        if(!Array.isArray(arr)) throw new Error('formato');
-        var ids = {}; contactos.forEach(function(c){ ids[c.id] = true; });
-        var added = 0;
-        arr.forEach(function(c){
-          if(c && typeof c === 'object' && c.nombre && c.id && !ids[c.id]){ contactos.push(c); ids[c.id] = true; added++; }
-        });
-        persist(); render();
-        toast(added ? 'Restaurados ' + added + ' contactos' : 'No había contactos nuevos en la copia');
-      }catch(e){ alert('El archivo no es una copia de seguridad válida.'); }
-      input.value = '';
-    };
-    r.readAsText(file);
-  });
-
   window.addEventListener('beforeunload', function(e){
-    var unsaved = form && ($('nombre').value.trim() || $('email').value.trim() || $('telefono').value.trim());
+    var unsaved = $('nombre').value.trim() || $('email').value.trim() || $('telefono').value.trim() || outbox.length;
     if(unsaved){ e.preventDefault(); e.returnValue = ''; }
   });
 
-  render();
+  setSync(); render();
 })();
 </script>
 </body>
