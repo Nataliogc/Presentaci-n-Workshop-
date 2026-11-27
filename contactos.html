@@ -154,6 +154,22 @@ textarea{min-height:92px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- barra superior compacta (común) ---------- */
+.appbar{position:sticky;top:0;z-index:90;background:linear-gradient(90deg,#1c3f1a,#2a5a26);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.appbar .ab{display:flex;align-items:center;gap:14px;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.appbar .abl{display:flex;gap:6px;align-items:center;text-decoration:none}
+.appbar .abl span{background:#fff;border-radius:8px;padding:3px 6px;display:flex}
+.appbar .abl img{height:24px;object-fit:contain}
+.appbar .abtitle{font-family:var(--serif);font-size:1.15rem;white-space:nowrap}
+.appbar .abnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.appbar .abnav a{color:#e2ecdf;text-decoration:none;font-weight:700;font-size:.92rem;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.appbar .abnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.appbar .abnav a[aria-current=page]{background:#fff;color:var(--green)}
+.appbar .abr{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.84rem;color:#d7e3d4}
+.appbar .abr button,.appbar .abr a.pill2{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.appbar .abr button:hover,.appbar .abr a.pill2:hover{background:rgba(255,255,255,.12)}
+.appbar .ver{font-size:.68rem;opacity:.7}
+@media(max-width:720px){.appbar .abr .em{display:none}}
 /* =================== v2.0 · pantalla completa y seguimiento =================== */
 [hidden]{display:none!important}
 .wrap{max-width:none;padding:0 clamp(16px,2.2vw,36px)}
@@ -164,7 +180,7 @@ body.logged h1{font-size:1.7rem}
 .evbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem;margin-top:10px}
 .evfixed{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--gold-soft);font-weight:700}
 .evfixed span{font-weight:500;color:var(--muted);font-size:.9rem}
-.session{grid-template-columns:1fr}
+.session{grid-template-columns:1fr;margin-top:18px}
 @media(min-width:820px){.session{grid-template-columns:1.2fr 1fr 1.4fr}}
 
 /* ---- modo captación (sin usuario) ---- */
@@ -321,23 +337,16 @@ body.v-kanban .d-close{display:inline-flex}
 </head>
 <body>
 
-<header class="head">
-  <div class="wrap">
-    <div class="bar">
-      <div class="logos">
-        <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
-        <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
-      </div>
-      <div class="userbar" id="userbar" hidden><span id="userEmail"></span><a id="adminLink" href="admin.html" hidden style="color:#fff;font-weight:600">Administración</a><button type="button" id="logoutBtn">Salir</button></div>
-      <a class="back" href="index.html">← Presentación</a>
-    </div>
-    <div class="titlebox">
-      <div class="t">
-        <div class="eyebrow" id="eyebrow">Panel de azafata · v2.0.0</div>
-        <h1 id="title">Captación de contactos</h1>
-        <p id="headSub">Registra cada visita al stand.</p>
-        <div class="evbadge" id="evBadge" hidden>📍 <span id="evBadgeName"></span></div>
-      </div>
+<header class="appbar">
+  <div class="wrap ab">
+    <a class="abl" href="index.html" title="Ir a la presentación"><span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span><span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span></a>
+    <span class="abtitle" id="guestTitle">Captación de contactos</span>
+    <nav class="abnav" id="abnav" hidden aria-label="Secciones"><a href="contactos.html" data-tab="contactos" aria-current="page">Contactos</a><a href="admin.html#eventos" data-tab="eventos" data-admin hidden>Eventos</a><a href="admin.html#equipo" data-tab="equipo" data-admin hidden>Equipo</a><a href="admin.html#resumen" data-tab="resumen" data-admin hidden>Resumen</a></nav>
+    <div class="abr">
+      <span class="em" id="userEmail"></span>
+      <button type="button" id="logoutBtn" hidden>Salir</button>
+      <a class="pill2" href="index.html">Presentación</a>
+      <span class="ver">v2.0.0</span>
     </div>
   </div>
 </header>
@@ -605,8 +614,6 @@ body.v-kanban .d-close{display:inline-flex}
     $('evFixed').hidden = useSelect || !hasCode;
     $('evNone').hidden = useSelect || hasCode;
     $('evFixedName').textContent = currentName;
-    $('evBadge').hidden = !hasCode || !!user;
-    $('evBadgeName').textContent = currentName;
     if(!user){ $('f').hidden = !hasCode; $('formBlocked').hidden = hasCode; }
     if(useSelect) $('eventoSel').value = currentCode;
   }
@@ -779,6 +786,8 @@ body.v-kanban .d-close{display:inline-flex}
   $('scrim').addEventListener('click', function(){ closeDrawer(); closeDetail(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeDrawer(); closeDetail(); } });
 
+  function setAdminNav(on){ document.querySelectorAll('[data-admin]').forEach(function(a){ a.hidden = !on; }); }
+
   // =================== ACCESO ===================
   $('loginForm').addEventListener('submit', async function(e){
     e.preventDefault();
@@ -795,14 +804,13 @@ body.v-kanban .d-close{display:inline-flex}
     var changed = (u && u.id) !== (user && user.id);
     user = u;
     document.body.classList.toggle('logged', !!user);
-    $('userbar').hidden = !user; $('guestMode').hidden = !!user; $('crm').hidden = !user;
-    $('title').textContent = user ? 'Seguimiento comercial' : 'Captación de contactos';
-    $('eyebrow').textContent = (user ? 'Contactos del workshop' : 'Panel de azafata') + ' · v2.0.0';
-    $('headSub').textContent = user ? 'Fases de venta, próximas acciones e historial de cada contacto.' : 'Registra cada visita al stand.';
-    if(user){ $('userEmail').textContent = user.email || ''; if(changed) afterLogin(); }
+    $('guestMode').hidden = !!user; $('crm').hidden = !user;
+    $('logoutBtn').hidden = !user; $('abnav').hidden = !user; $('guestTitle').hidden = !!user;
+    $('userEmail').textContent = user ? (user.email || '') : '';
+    if(user){ if(changed) afterLogin(); }
     else {
       rol = null; eventos = []; remote = []; selectedId = null;
-      $('adminLink').hidden = true; $('csvBtn').hidden = true;
+      setAdminNav(false); $('csvBtn').hidden = true;
       $('formHome').appendChild(form); form.hidden = !currentCode; clearForm();
       renderEvent(); renderRecent();
     }
@@ -811,7 +819,7 @@ body.v-kanban .d-close{display:inline-flex}
   async function afterLogin(){
     var me = await sb.from('equipo').select('rol, activo').eq('email', String(user.email||'').toLowerCase()).maybeSingle();
     rol = me.data && me.data.activo ? me.data.rol : null;
-    $('adminLink').hidden = rol !== 'admin'; $('csvBtn').hidden = rol !== 'admin';
+    setAdminNav(rol === 'admin'); $('csvBtn').hidden = rol !== 'admin';
     if(!rol){
       $('list').innerHTML = '<div class="empty"><div class="big">Sin acceso</div>Tu cuenta no tiene permiso para ver contactos. Pide a administración que te dé de alta.</div>';
       return;

@@ -154,12 +154,29 @@ textarea{min-height:92px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- barra superior compacta (común) ---------- */
+.appbar{position:sticky;top:0;z-index:90;background:linear-gradient(90deg,#1c3f1a,#2a5a26);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.appbar .ab{display:flex;align-items:center;gap:14px;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.appbar .abl{display:flex;gap:6px;align-items:center;text-decoration:none}
+.appbar .abl span{background:#fff;border-radius:8px;padding:3px 6px;display:flex}
+.appbar .abl img{height:24px;object-fit:contain}
+.appbar .abtitle{font-family:var(--serif);font-size:1.15rem;white-space:nowrap}
+.appbar .abnav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.appbar .abnav a{color:#e2ecdf;text-decoration:none;font-weight:700;font-size:.92rem;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.appbar .abnav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.appbar .abnav a[aria-current=page]{background:#fff;color:var(--green)}
+.appbar .abr{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.84rem;color:#d7e3d4}
+.appbar .abr button,.appbar .abr a.pill2{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.appbar .abr button:hover,.appbar .abr a.pill2:hover{background:rgba(255,255,255,.12)}
+.appbar .ver{font-size:.68rem;opacity:.7}
+@media(max-width:720px){.appbar .abr .em{display:none}}
 /* ---------- administración ---------- */
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px;margin:22px 0 0}
 .tab{font:inherit;font-weight:600;padding:10px 16px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;background:transparent;color:var(--muted);cursor:pointer}
 .tab[aria-selected=true]{background:var(--paper);border-color:var(--line);color:var(--ink)}
-.tabpanel{background:var(--paper);border:1px solid var(--line);border-radius:0 18px 18px 18px;box-shadow:0 10px 30px rgba(20,30,20,.06);margin-bottom:40px}
+.tabpanel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,30,20,.06);margin:22px 0 40px}
+.wrap{max-width:none;padding:0 clamp(16px,2.2vw,36px)}
 .tabpanel[hidden]{display:none}
 .grid2{display:grid;gap:22px;padding:22px}
 @media(min-width:1000px){.grid2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
@@ -237,32 +254,21 @@ textarea{min-height:92px;resize:vertical}
 </head>
 <body>
 
-<header class="head">
-  <div class="wrap">
-    <div class="bar">
-      <div class="logos">
-        <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
-        <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
-      </div>
-      <div class="userbar" id="userbar" hidden><span id="userEmail"></span><button type="button" id="logoutBtn">Salir</button></div>
-      <a class="back" href="contactos.html">Panel de contactos →</a>
-    </div>
-    <div class="titlebox">
-      <div class="t">
-        <div class="eyebrow">Administración · v2.0.0</div>
-        <h1>Equipo y contactos</h1>
-        <p>Crea cuentas, asigna roles y revisa la captación del workshop.</p>
-      </div>
+<header class="appbar">
+  <div class="wrap ab">
+    <a class="abl" href="index.html" title="Ir a la presentación"><span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span><span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span></a>
+    <nav class="abnav" aria-label="Secciones"><a href="contactos.html" data-tab="contactos">Contactos</a><a href="admin.html#eventos" data-tab="eventos" data-admin aria-current="page">Eventos</a><a href="admin.html#equipo" data-tab="equipo" data-admin>Equipo</a><a href="admin.html#resumen" data-tab="resumen" data-admin>Resumen</a></nav>
+    <div class="abr">
+      <span class="em" id="userEmail"></span>
+      <button type="button" id="logoutBtn" hidden>Salir</button>
+      <a class="pill2" href="index.html">Presentación</a>
+      <span class="ver">v2.0.0</span>
     </div>
   </div>
 </header>
 
 <main class="wrap" id="app" hidden>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" aria-controls="tEventos" id="tabEventos">Eventos</button>
-    <button class="tab" role="tab" aria-selected="false" aria-controls="tEquipo" id="tabEquipo">Equipo</button>
-    <button class="tab" role="tab" aria-selected="false" aria-controls="tResumen" id="tabResumen">Resumen</button>
-  </div>
+
 
   <section class="tabpanel" id="tEventos" role="tabpanel">
     <div class="grid2">
@@ -424,7 +430,7 @@ textarea{min-height:92px;resize:vertical}
     var u = session ? session.user : null;
     var changed = (u && u.id) !== (user && user.id);
     user = u;
-    $('login').hidden = !!user; $('userbar').hidden = !user;
+    $('login').hidden = !!user; $('logoutBtn').hidden = !user;
     if(!user){ $('app').hidden = true; $('denied').hidden = true; setTimeout(function(){ $('lEmail').focus(); }, 50); return; }
     $('userEmail').textContent = user.email || '';
     if(changed) refresh();
@@ -443,15 +449,18 @@ textarea{min-height:92px;resize:vertical}
     }
   }
 
-  // ---------- pestañas ----------
+  // ---------- pestañas (en la barra superior) ----------
+  var panels = { eventos:'tEventos', equipo:'tEquipo', resumen:'tResumen' };
   function selectTab(which){
-    [['tabEventos','tEventos'],['tabEquipo','tEquipo'],['tabResumen','tResumen']].forEach(function(p){
-      var on = p[0] === which; $(p[0]).setAttribute('aria-selected', on); $(p[1]).hidden = !on;
+    if(!panels[which]) which = 'eventos';
+    Object.keys(panels).forEach(function(k){ $(panels[k]).hidden = k !== which; });
+    document.querySelectorAll('.abnav a[data-tab]').forEach(function(a){
+      if(a.getAttribute('data-tab') === which) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
     });
+    if(which === 'resumen' && user) refresh();
   }
-  $('tabEventos').addEventListener('click', function(){ selectTab('tabEventos'); });
-  $('tabEquipo').addEventListener('click', function(){ selectTab('tabEquipo'); });
-  $('tabResumen').addEventListener('click', function(){ selectTab('tabResumen'); refresh(); });
+  window.addEventListener('hashchange', function(){ selectTab(location.hash.slice(1)); });
+  selectTab(location.hash.slice(1));
 
   // ---------- equipo ----------
   function renderEquipo(){
