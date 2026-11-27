@@ -200,7 +200,25 @@ td.max{color:var(--c);font-weight:800}
 .hotelbtn .arrow{margin-left:auto}
 .small{font-size:.86rem;color:var(--muted)}
 
+/* ---------- tarifas 2027 ---------- */
+.rates{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.rates-h{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:22px 24px;background:var(--soft);border-bottom:1px solid var(--line)}
+.rates-h .t{margin-right:auto}
+.rates-h h3{margin:4px 0 2px;font-family:var(--serif);font-weight:400;font-size:1.6rem;color:var(--c)}
+.rates-h .sub{font-size:.9rem;color:#4a4c50}
+.orient{display:inline-block;background:var(--c);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.ratemode{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.ratemode button{font:inherit;font-weight:700;font-size:.88rem;border:0;background:transparent;color:#4a4c50;padding:8px 14px;border-radius:999px;cursor:pointer}
+.ratemode button[aria-pressed=true]{background:var(--c);color:#fff}
+.rates table td:not(:first-child){font-variant-numeric:tabular-nums;font-weight:600}
+.rates table td.dui{color:var(--muted);font-weight:500}
+.rates .inc{padding:16px 24px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+.rates .inc div{display:flex;gap:10px}
+.rates .inc b{color:var(--c)}
+.rates .extra{background:var(--gold-soft);border-radius:10px;padding:10px 12px}
+.rates .fine{padding:0 24px 18px;font-size:.82rem;color:var(--muted)}
 /* ---------- vistas por hotel ---------- */
+[hidden]{display:none!important}
 [data-view]{display:none}
 body[data-current=inicio] [data-view~=inicio],
 body[data-current=guadiana] [data-view~=guadiana],
@@ -348,6 +366,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <div><b>108</b><span>Habitaciones</span></div>
         <div><b>6</b><span>Salones</span></div>
         <div><b>7′</b><span>A pie de la Plaza Mayor</span></div>
+        <a href="#tarifas-guadiana" style="text-decoration:none;color:inherit;display:block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 16px"><b style="display:block;font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1">26,75 €</b><span style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.85)">Tarifas 2027 · desde, por persona →</span></a>
       </div>
     </div>
   </div>
@@ -379,6 +398,27 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <figure><img src="Guadiana Fachada.jpg" alt="Fachada del Sercotel Guadiana" loading="lazy" /><figcaption>Fachada</figcaption></figure>
         <figure><img src="Guadiana Suite.jpg" alt="Suite del Sercotel Guadiana" loading="lazy" /><figcaption>Suite</figcaption></figure>
         <figure><img src="Guadiana PISCINA CLIMATIZADA 5.JPG" alt="Piscina climatizada del Sercotel Guadiana" loading="lazy" /><figcaption>Piscina climatizada</figcaption></figure>
+      </div>
+
+      <div class="rates" id="tarifas-guadiana">
+        <div class="rates-h">
+          <div class="t">
+            <span class="orient">Tarifas orientativas</span>
+            <h3>Grupos 2027 · Sercotel Guadiana</h3>
+            <div class="sub">Importes netos, IVA incluido. Sujetos a disponibilidad.</div>
+          </div>
+          <div class="ratemode" role="group" aria-label="Ver precios">
+            <button type="button" data-mode="pp" aria-pressed="true">Por persona y día</button>
+            <button type="button" data-mode="hab" aria-pressed="false">Por habitación y noche</button>
+          </div>
+        </div>
+        <div class="tblwrap" data-rates="pp"><table aria-label="Tarifas por persona y día, Guadiana"><thead><tr><th>Régimen</th><th>Individual (DUI)</th><th>Doble</th><th>Doble + supletoria</th><th>Cuádruple</th></tr></thead><tbody><tr><td>Solo alojamiento</td><td class="dui">65,00&nbsp;€</td><td>32,50&nbsp;€</td><td>28,83&nbsp;€</td><td>26,75&nbsp;€</td></tr><tr><td>Alojamiento y desayuno</td><td class="dui">73,50&nbsp;€</td><td>41,00&nbsp;€</td><td>37,33&nbsp;€</td><td>35,25&nbsp;€</td></tr><tr><td>Media pensión</td><td class="dui">93,00&nbsp;€</td><td>60,50&nbsp;€</td><td>56,83&nbsp;€</td><td>54,75&nbsp;€</td></tr><tr><td>Pensión completa</td><td class="dui">112,50&nbsp;€</td><td>80,00&nbsp;€</td><td>76,33&nbsp;€</td><td>74,25&nbsp;€</td></tr></tbody></table></div>
+        <div class="tblwrap" data-rates="hab" hidden><table aria-label="Tarifas por habitación y noche, Guadiana"><thead><tr><th>Régimen</th><th>Individual (DUI)</th><th>Doble</th><th>Doble + supletoria</th><th>Cuádruple</th></tr></thead><tbody><tr><td>Solo alojamiento</td><td class="dui">65,00&nbsp;€</td><td>65,00&nbsp;€</td><td>86,50&nbsp;€</td><td>107,00&nbsp;€</td></tr><tr><td>Alojamiento y desayuno</td><td class="dui">73,50&nbsp;€</td><td>82,00&nbsp;€</td><td>112,00&nbsp;€</td><td>141,00&nbsp;€</td></tr><tr><td>Media pensión</td><td class="dui">93,00&nbsp;€</td><td>121,00&nbsp;€</td><td>170,50&nbsp;€</td><td>219,00&nbsp;€</td></tr><tr><td>Pensión completa</td><td class="dui">112,50&nbsp;€</td><td>160,00&nbsp;€</td><td>229,00&nbsp;€</td><td>297,00&nbsp;€</td></tr></tbody></table></div>
+        <div class="inc">
+          <div><b>Incluido:</b><span>desayuno buffet · agua y vino en comidas y cenas · acceso a piscina climatizada y gimnasio.</span></div>
+          
+        </div>
+        <p class="fine">Tarifas orientativas para grupos: se adaptan según fechas, número de habitaciones, régimen, duración de la estancia y características del grupo. Disponibilidad y precio final se confirman en cada solicitud; cada presupuesto personalizado es válido 7 días desde su emisión, salvo indicación expresa.</p>
       </div>
 
       <div class="rooms" id="salones-guadiana">
@@ -425,6 +465,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <div><b>59</b><span>Habitaciones</span></div>
         <div><b>5</b><span>Salas</span></div>
         <div><b>Spa</b><span>Y gimnasio</span></div>
+        <a href="#tarifas-cumbria" style="text-decoration:none;color:inherit;display:block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 16px"><b style="display:block;font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1">28,17 €</b><span style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.85)">Tarifas 2027 · desde, por persona →</span></a>
       </div>
     </div>
   </div>
@@ -455,6 +496,27 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <figure><img src="Cumbria Spa.JPG" alt="Spa del Cumbria Spa &amp; Hotel" loading="lazy" /><figcaption>Spa</figcaption></figure>
         <figure><img src="Cumbria Habitación .JPG" alt="Habitación del Cumbria Spa &amp; Hotel" loading="lazy" /><figcaption>Habitación</figcaption></figure>
         <figure><img src="Cumbria Recepción .JPG" alt="Recepción del Cumbria Spa &amp; Hotel" loading="lazy" /><figcaption>Recepción</figcaption></figure>
+      </div>
+
+      <div class="rates" id="tarifas-cumbria">
+        <div class="rates-h">
+          <div class="t">
+            <span class="orient">Tarifas orientativas</span>
+            <h3>Grupos 2027 · Cumbria Spa &amp; Hotel</h3>
+            <div class="sub">Importes netos, IVA incluido. Sujetos a disponibilidad.</div>
+          </div>
+          <div class="ratemode" role="group" aria-label="Ver precios">
+            <button type="button" data-mode="pp" aria-pressed="true">Por persona y día</button>
+            <button type="button" data-mode="hab" aria-pressed="false">Por habitación y noche</button>
+          </div>
+        </div>
+        <div class="tblwrap" data-rates="pp"><table aria-label="Tarifas por persona y día, Cumbria"><thead><tr><th>Régimen</th><th>Individual (DUI)</th><th>Doble</th><th>Doble + supletoria</th></tr></thead><tbody><tr><td>Solo alojamiento</td><td class="dui">63,00&nbsp;€</td><td>31,50&nbsp;€</td><td>28,17&nbsp;€</td></tr><tr><td>Alojamiento y desayuno</td><td class="dui">71,00&nbsp;€</td><td>39,50&nbsp;€</td><td>36,17&nbsp;€</td></tr><tr><td>Media pensión</td><td class="dui">90,00&nbsp;€</td><td>58,50&nbsp;€</td><td>55,17&nbsp;€</td></tr><tr><td>Pensión completa</td><td class="dui">109,00&nbsp;€</td><td>77,50&nbsp;€</td><td>74,17&nbsp;€</td></tr></tbody></table></div>
+        <div class="tblwrap" data-rates="hab" hidden><table aria-label="Tarifas por habitación y noche, Cumbria"><thead><tr><th>Régimen</th><th>Individual (DUI)</th><th>Doble</th><th>Doble + supletoria</th></tr></thead><tbody><tr><td>Solo alojamiento</td><td class="dui">63,00&nbsp;€</td><td>63,00&nbsp;€</td><td>84,50&nbsp;€</td></tr><tr><td>Alojamiento y desayuno</td><td class="dui">71,00&nbsp;€</td><td>79,00&nbsp;€</td><td>108,50&nbsp;€</td></tr><tr><td>Media pensión</td><td class="dui">90,00&nbsp;€</td><td>117,00&nbsp;€</td><td>165,50&nbsp;€</td></tr><tr><td>Pensión completa</td><td class="dui">109,00&nbsp;€</td><td>155,00&nbsp;€</td><td>222,50&nbsp;€</td></tr></tbody></table></div>
+        <div class="inc">
+          <div><b>Incluido:</b><span>desayuno buffet · agua y vino en comidas y cenas · acceso a piscina de temporada · fácil aparcamiento para autobuses.</span></div>
+          <div class="extra"><span aria-hidden="true">💆</span><span><b>Spa:</b> suplemento de 15,00 € por persona para un circuito de 1 hora.</span></div>
+        </div>
+        <p class="fine">Tarifas orientativas para grupos: se adaptan según fechas, número de habitaciones, régimen, duración de la estancia y características del grupo. Disponibilidad y precio final se confirman en cada solicitud; cada presupuesto personalizado es válido 7 días desde su emisión, salvo indicación expresa.</p>
       </div>
 
       <div class="rooms" id="salones-cumbria">
@@ -577,7 +639,9 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
   var views = ['inicio','guadiana','cumbria'];
   function show(){
     var h = (location.hash || '#inicio').slice(1);
-    var view = views.indexOf(h) > -1 ? h : 'inicio';
+    var target = document.getElementById(h);
+    var owner = target && target.closest('[data-view]');
+    var view = views.indexOf(h) > -1 ? h : (owner ? owner.getAttribute('data-view').split(' ')[0] : 'inicio');
     var changed = document.body.getAttribute('data-current') !== view;
     document.body.setAttribute('data-current', view);
     document.querySelectorAll('[data-nav]').forEach(function(a){
@@ -586,8 +650,17 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
     document.querySelectorAll('video').forEach(function(v){ if(!v.closest('[data-view~="'+view+'"]')) v.pause(); });
     document.title = (view === 'guadiana' ? 'Sercotel Guadiana · ' : view === 'cumbria' ? 'Cumbria Spa & Hotel · ' : '') + 'Hoteles de Calidad en Ciudad Real';
     if(views.indexOf(h) > -1){ window.scrollTo(0, 0); }
-    else { var el = document.getElementById(h); if(el) el.scrollIntoView(); else if(changed) window.scrollTo(0,0); }
+    else { if(target) target.scrollIntoView(); else if(changed) window.scrollTo(0,0); }
   }
+  document.querySelectorAll('.rates').forEach(function(box){
+    box.querySelectorAll('.ratemode button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var m = btn.getAttribute('data-mode');
+        box.querySelectorAll('.ratemode button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn); });
+        box.querySelectorAll('[data-rates]').forEach(function(t){ t.hidden = t.getAttribute('data-rates') !== m; });
+      });
+    });
+  });
   window.addEventListener('hashchange', show);
   show();
 })();
