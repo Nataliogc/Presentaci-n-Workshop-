@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.6.0">
+<html lang="es" data-version="v1.7.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Captación de contactos · Workshop v1.6.0</title>
+<title>Captación de contactos · Workshop v1.7.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 :root{
@@ -163,12 +163,12 @@ textarea{min-height:92px;resize:vertical}
         <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
         <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
       </div>
-      <div class="userbar" id="userbar" hidden><span id="userEmail"></span><button type="button" id="logoutBtn">Salir</button></div>
+      <div class="userbar" id="userbar" hidden><span id="userEmail"></span><a id="adminLink" href="admin.html" hidden style="color:#fff;font-weight:600">Administración</a><button type="button" id="logoutBtn">Salir</button></div>
       <a class="back" href="index.html">← Presentación</a>
     </div>
     <div class="titlebox">
       <div class="t">
-        <div class="eyebrow">Panel de azafata · v1.6.0</div>
+        <div class="eyebrow">Panel de azafata · v1.7.0</div>
         <h1>Captación de contactos</h1>
         <p>Registra cada visita al stand. La oficina ve los contactos al momento.</p>
       </div>
@@ -372,6 +372,7 @@ textarea{min-height:92px;resize:vertical}
   var remote = [];      // contactos de la base de datos
   var editId = null;    // id (uuid) del contacto en edición
   var user = null;
+  var rol = null;      // admin | oficina | azafata
 
   // ---------- utilidades ----------
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -462,12 +463,27 @@ textarea{min-height:92px;resize:vertical}
       $('userEmail').textContent = user.email || '';
       if(!$('atendido').value && user.email){ $('atendido').value = prefs.atendido || ''; }
       showLogin(false);
-      if(changed){ load().then(flush); }
+      if(changed){ checkRole().then(function(ok){ if(ok) load().then(flush); }); }
     } else {
       remote = []; render(); showLogin(true);
     }
     setSync();
   });
+
+  async function checkRole(){
+    var res = await sb.from('equipo').select('rol, activo').eq('email', String(user.email||'').toLowerCase()).maybeSingle();
+    if(res.error){ rol = null; return true; } // sin red: seguimos y la cola sube luego
+    if(!res.data || !res.data.activo){
+      rol = null;
+      $('syncText').textContent = 'Tu cuenta no tiene acceso a los contactos. Pide a administración que te dé de alta.';
+      $('sync').className = 'sync offline';
+      return false;
+    }
+    rol = res.data.rol;
+    $('adminLink').hidden = rol !== 'admin';
+    render();
+    return true;
+  }
 
   // ---------- formulario ----------
   var form = $('f');
@@ -612,7 +628,7 @@ textarea{min-height:92px;resize:vertical}
               ['pendiente','contactado','cerrado'].map(function(s){ return '<option value="' + s + '"' + (s===est?' selected':'') + '>' + estLabel[s] + '</option>'; }).join('') +
             '</select>' +
             '<button class="btn sm icon" data-act="edit" type="button" title="Editar" aria-label="Editar">✎</button>' +
-            '<button class="btn sm icon danger" data-act="del" type="button" title="Eliminar" aria-label="Eliminar">🗑</button>';
+            (rol === 'admin' ? '<button class="btn sm icon danger" data-act="del" type="button" title="Eliminar" aria-label="Eliminar">🗑</button>' : '');
       return '<article class="item p-' + esc(c.prioridad) + ' st-' + esc(est) + '" data-id="' + esc(c.id || '') + '">' +
         '<div class="av" aria-hidden="true">' + esc(initials(c.nombre)) + '</div>' +
         '<div>' +

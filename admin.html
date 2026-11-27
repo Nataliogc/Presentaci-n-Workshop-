@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es" data-version="v1.7.0">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Administración · Workshop v1.7.0</title>
+<link rel="icon" href="Presentacion Workshop.ico" />
+<style>
+
+:root{
+  --ink:#16181a;--muted:#6f6f72;--bg:#F6F3EC;--paper:#fff;--line:#e7e1d6;--line2:#d8cfbf;
+  --gold:#A58C5F;--gold-soft:#f3ecdf;--green:#234d20;--green-2:#2f6a2b;--green-soft:#eaf1e8;
+  --hot:#b3261e;--warm:#c77700;--cold:#3a6ea5;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+
+/* ---------- cabecera ---------- */
+.head{background:linear-gradient(135deg,#1c3f1a 0%,#234d20 55%,#2f5f2b 100%);color:#fff;position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;inset:auto -10% -60% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(165,140,95,.35),transparent 65%);pointer-events:none}
+.head .bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logos{display:flex;gap:8px;align-items:center;margin-right:auto}
+.logos span{background:#fff;border-radius:10px;padding:5px 8px;display:flex}
+.logos img{height:30px;object-fit:contain}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.92rem}
+.back:hover{background:rgba(255,255,255,.1)}
+.titlebox{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px;padding:12px 0 26px;position:relative;z-index:1}
+.titlebox .t{margin-right:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:#e2d3b3;font-weight:700}
+h1{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.1;margin:6px 0 4px}
+.head p{margin:0;color:#d7e3d4;font-size:.95rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;min-width:96px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1}
+.stat span{font-size:.78rem;color:#d7e3d4;text-transform:uppercase;letter-spacing:.06em}
+.stat.hot b{color:#ffb4a8}
+
+/* ---------- sesión ---------- */
+.session{margin-top:-18px;position:relative;z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,30,20,.08);padding:14px 18px;display:grid;gap:12px;align-items:end}
+@media(min-width:820px){.session{grid-template-columns:1fr 1fr 1.4fr}}
+.session .warn{font-size:.86rem;color:#7a5316;background:#fff7e8;border:1px solid #f2dfbb;border-radius:10px;padding:9px 12px;line-height:1.35}
+
+/* ---------- layout ---------- */
+.layout{display:grid;gap:22px;margin:22px 0 40px}
+@media(min-width:1060px){.layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,30,20,.06)}
+.panel-h{display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.panel-h h2{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:0;margin-right:auto}
+.panel-b{padding:20px 22px}
+
+/* ---------- formulario ---------- */
+.step{display:flex;gap:12px;align-items:center;margin:4px 0 14px}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:800;display:grid;place-items:center;font-size:.9rem;flex:none}
+.step h3{margin:0;font-size:1rem;letter-spacing:.01em}
+.sep{border:0;border-top:1px dashed var(--line2);margin:22px 0 18px}
+.row{display:grid;gap:14px;margin-bottom:14px}
+@media(min-width:620px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}}
+label,.lbl{display:block;font-weight:600;font-size:.84rem;margin-bottom:5px;color:#3b3d40}
+.req{color:var(--hot)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=search],select,textarea{
+  width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(165,140,95,.18)}
+input.invalid{border-color:var(--hot);box-shadow:0 0 0 4px rgba(179,38,30,.12)}
+textarea{min-height:92px;resize:vertical}
+::placeholder{color:#a7a39b}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg input,.chips input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:12px 8px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa;cursor:pointer;font-weight:600;font-size:.92rem;color:#3b3d40;transition:.15s}
+.seg label:hover,.chips label:hover{border-color:var(--gold)}
+.seg input:checked+label{color:#fff}
+.seg.hotel input:checked+label{background:var(--green);border-color:var(--green)}
+.seg.prio input:checked+label.p-caliente{background:var(--hot);border-color:var(--hot)}
+.seg.prio input:checked+label.p-templado{background:var(--warm);border-color:var(--warm)}
+.seg.prio input:checked+label.p-frio{background:var(--cold);border-color:var(--cold)}
+.seg input:focus-visible+label,.chips input:focus-visible+label{box-shadow:0 0 0 4px rgba(165,140,95,.25)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;padding:9px 14px;border:1px solid var(--line2);border-radius:999px;background:#fdfcfa;cursor:pointer;user-select:none;font-size:.9rem;color:#3b3d40;transition:.15s}
+.chips input:checked+label{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.chips input:checked+label::before{content:"✓ "}
+
+.consent{background:var(--gold-soft);border:1px solid #e6d9bf;border-radius:14px;padding:14px 16px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:.88rem;margin:0;color:#3b3d40}
+.check+.check{margin-top:10px}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--green)}
+
+.formfoot{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 30%);padding:18px 22px 20px;border-radius:0 0 18px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.error{color:var(--hot);font-size:.88rem;font-weight:600;flex-basis:100%;min-height:0}
+.error:empty{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;padding:12px 18px;border:1px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff;padding:14px 26px;font-size:1.02rem}
+.btn.primary:hover{background:var(--green-2)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.sm{padding:7px 11px;font-size:.84rem;border-radius:10px}
+.btn.icon{padding:8px 11px}
+.btn.danger:hover{color:var(--hot);border-color:var(--hot)}
+
+.editing-banner{display:none;align-items:center;gap:10px;background:#eef4ff;border:1px solid #c9d8f2;color:#29466e;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.9rem}
+.editing .editing-banner{display:flex}
+
+/* ---------- listado ---------- */
+.tools{display:flex;gap:6px}
+.filters{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 22px 6px}
+.filters select{width:auto}
+.list{display:flex;flex-direction:column;gap:10px;padding:10px 22px 22px}
+@media(min-width:1060px){.list{max-height:calc(100vh - 250px);overflow:auto}}
+.item{display:grid;grid-template-columns:44px 1fr;gap:12px;border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:14px;padding:14px;background:#fff;transition:box-shadow .15s}
+.item:hover{box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.item.p-caliente{border-left-color:var(--hot)} .item.p-frio{border-left-color:var(--cold)}
+.item.st-contactado{background:#fafcf9} .item.st-cerrado{background:#f6f5f2;opacity:.8}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--warm);font-size:.95rem}
+.p-caliente .av{background:var(--hot)} .p-frio .av{background:var(--cold)}
+.item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .name{font-weight:700;font-size:1.02rem}
+.item .co{color:var(--muted);font-size:.9rem}
+.item .line{font-size:.86rem;color:#4a4c50;margin-top:3px}
+.item .notes{font-size:.88rem;margin:8px 0 0;padding:8px 10px;background:#faf8f3;border-radius:8px;white-space:pre-wrap;color:#3b3d40}
+.item .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.item .foot .when{font-size:.78rem;color:var(--muted);margin-right:auto}
+.item .foot select{width:auto;padding:6px 8px;font-size:.82rem;border-radius:10px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:#efe9dd;color:#5a4a2c}
+.pill.st-pendiente{background:#fff1d6;color:#8a5a00} .pill.st-contactado{background:var(--green-soft);color:var(--green)} .pill.st-cerrado{background:#ececec;color:#555}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.empty .big{font-family:var(--serif);font-size:1.3rem;color:#3b3d40;margin-bottom:4px}
+.exportbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 22px;border-top:1px solid var(--line);background:#fcfbf8;border-radius:0 0 18px 18px}
+.exportbar .small{font-size:.8rem;color:var(--muted);flex-basis:100%}
+
+/* ---------- acceso / sincronización ---------- */
+.login{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#1c3f1a,#2f5f2b);display:grid;place-items:center;padding:20px}
+.login[hidden]{display:none}
+.login .box{background:#fff;border-radius:20px;padding:28px;width:100%;max-width:400px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.login .logos{justify-content:center;margin:0 0 14px}
+.login .logos span{border:1px solid var(--line)}
+.login h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px;text-align:center}
+.login p{margin:0 0 18px;text-align:center;color:var(--muted);font-size:.92rem}
+.login .row{margin-bottom:12px}
+.login .btn.primary{width:100%;margin-top:6px}
+.login .error{text-align:center;margin-top:10px}
+.userbar{display:flex;align-items:center;gap:8px;color:#d7e3d4;font-size:.86rem}
+.userbar button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.sync{display:flex;align-items:center;gap:10px;font-size:.86rem;border-radius:10px;padding:9px 12px;line-height:1.35;border:1px solid #cfe0cb;background:var(--green-soft);color:var(--green)}
+.sync .dot{width:10px;height:10px;border-radius:50%;background:#3c9a36;flex:none}
+.sync.pending{background:#fff7e8;border-color:#f2dfbb;color:#7a5316}.sync.pending .dot{background:var(--warm)}
+.sync.offline{background:#fdeceb;border-color:#f3c7c3;color:#8c1d16}.sync.offline .dot{background:var(--hot)}
+.pill.upload{background:#fff1d6;color:#8a5a00}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- administración ---------- */
+.tabs{display:flex;gap:6px;margin:22px 0 0}
+.tab{font:inherit;font-weight:600;padding:10px 16px;border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;background:transparent;color:var(--muted);cursor:pointer}
+.tab[aria-selected=true]{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.tabpanel{background:var(--paper);border:1px solid var(--line);border-radius:0 18px 18px 18px;box-shadow:0 10px 30px rgba(20,30,20,.06);margin-bottom:40px}
+.tabpanel[hidden]{display:none}
+.grid2{display:grid;gap:22px;padding:22px}
+@media(min-width:1000px){.grid2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem}
+.tbl th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.off td{opacity:.55}
+.tbl select{width:auto;padding:7px 10px;font-size:.86rem;border-radius:10px}
+.who{display:flex;gap:10px;align-items:center}
+.who .av{width:36px;height:36px;font-size:.82rem;background:var(--green)}
+.who .n{font-weight:700}
+.who .e{font-size:.82rem;color:var(--muted);word-break:break-all}
+.tblwrap{overflow-x:auto}
+.switch{position:relative;display:inline-block;width:46px;height:26px;vertical-align:middle}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#d8d2c6;border-radius:999px;transition:.2s;cursor:pointer}
+.switch span::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked+span{background:var(--green)}
+.switch input:checked+span::before{transform:translateX(20px)}
+.switch input:focus-visible+span{box-shadow:0 0 0 4px rgba(165,140,95,.25)}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.side{background:#fcfbf8;border:1px solid var(--line);border-radius:16px;padding:18px}
+.side h3{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:0 0 4px}
+.side p{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+.pwrow{display:flex;gap:8px}
+.pwrow input{flex:1}
+.newpw{display:none;margin-top:14px;background:var(--green-soft);border:1px solid #cfe0cb;border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--green)}
+.newpw.show{display:block}
+.newpw code{display:block;font-size:1.05rem;font-weight:700;margin:6px 0;color:var(--ink);word-break:break-all}
+.roles{font-size:.84rem;color:var(--muted);margin-top:16px;line-height:1.5}
+.roles b{color:var(--ink)}
+.cards{display:grid;gap:14px;padding:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1}
+.kpi span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi.hot b{color:var(--hot)}
+.bars{padding:0 22px 22px;display:grid;gap:22px}
+@media(min-width:900px){.bars{grid-template-columns:1fr 1fr}}
+.bars h3{font-size:1rem;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 36px;gap:10px;align-items:center;font-size:.88rem;margin-bottom:8px}
+.bar .track{background:#f1ece2;border-radius:999px;height:10px;overflow:hidden}
+.bar .track,.bar .fill{display:block}
+.bar .fill{background:var(--green);height:100%;border-radius:999px}
+.bar .lbl2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .v{text-align:right;font-weight:700}
+.denied{max-width:520px;margin:60px auto;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(20,24,20,.45);display:grid;place-items:center;z-index:150;padding:20px}
+.modal[hidden]{display:none}
+.modal .box{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.modal h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 6px}
+.modal p{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.modal .btnrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logos">
+        <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
+        <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
+      </div>
+      <div class="userbar" id="userbar" hidden><span id="userEmail"></span><button type="button" id="logoutBtn">Salir</button></div>
+      <a class="back" href="contactos.html">Panel de contactos →</a>
+    </div>
+    <div class="titlebox">
+      <div class="t">
+        <div class="eyebrow">Administración · v1.7.0</div>
+        <h1>Equipo y contactos</h1>
+        <p>Crea cuentas, asigna roles y revisa la captación del workshop.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="tEquipo" id="tabEquipo">Equipo</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="tResumen" id="tabResumen">Resumen</button>
+  </div>
+
+  <section class="tabpanel" id="tEquipo" role="tabpanel">
+    <div class="grid2">
+      <div>
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead><tr><th>Persona</th><th>Rol</th><th>Activo</th><th>Último acceso</th><th></th></tr></thead>
+            <tbody id="equipoBody"><tr><td colspan="5" class="small">Cargando…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <aside class="side">
+        <h3>Añadir persona</h3>
+        <p>Se crea su cuenta al momento. Pásale el email y la contraseña para que entre.</p>
+        <form id="addForm" novalidate autocomplete="off">
+          <div class="row"><div><label for="aNombre">Nombre</label><input type="text" id="aNombre" /></div></div>
+          <div class="row"><div><label for="aEmail">Email <span class="req">*</span></label><input type="email" id="aEmail" inputmode="email" autocapitalize="off" /></div></div>
+          <div class="row"><div>
+            <span class="lbl">Rol</span>
+            <div class="seg hotel" role="radiogroup" aria-label="Rol">
+              <input type="radio" name="aRol" id="r1" value="azafata" checked><label for="r1">Azafata</label>
+              <input type="radio" name="aRol" id="r2" value="oficina"><label for="r2">Oficina</label>
+              <input type="radio" name="aRol" id="r3" value="admin"><label for="r3">Admin</label>
+            </div>
+          </div></div>
+          <div class="row"><div>
+            <label for="aPass">Contraseña inicial <span class="req">*</span></label>
+            <div class="pwrow"><input type="text" id="aPass" autocomplete="new-password" spellcheck="false" /><button class="btn" type="button" id="genBtn" title="Generar contraseña">🎲</button></div>
+          </div></div>
+          <div class="error" id="aErr" role="alert"></div>
+          <button class="btn primary" type="submit" id="addBtn" style="width:100%">Crear cuenta</button>
+        </form>
+        <div class="newpw" id="newpw" role="status"></div>
+        <div class="roles">
+          <b>Azafata</b> y <b>Oficina</b>: captan, ven, editan y exportan contactos.<br />
+          <b>Admin</b>: además gestiona el equipo y puede borrar contactos.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tResumen" role="tabpanel" hidden>
+    <div class="cards">
+      <div class="kpi"><b id="kTotal">0</b><span>Contactos</span></div>
+      <div class="kpi"><b id="kHoy">0</b><span>Hoy</span></div>
+      <div class="kpi hot"><b id="kHot">0</b><span>Calientes</span></div>
+      <div class="kpi"><b id="kPend">0</b><span>Pendientes</span></div>
+      <div class="kpi"><b id="kCont">0</b><span>Contactados</span></div>
+      <div class="kpi"><b id="kCerr">0</b><span>Cerrados</span></div>
+    </div>
+    <div class="bars">
+      <div><h3>Por persona que atendió</h3><div id="byWho"></div></div>
+      <div><h3>Por evento</h3><div id="byEvent"></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="denied" id="denied" hidden>
+  <div class="panel panel-b">
+    <h2 style="font-family:var(--serif);font-weight:400">Sin permisos de administración</h2>
+    <p class="small">Tu cuenta puede usar el panel de contactos, pero no gestionar el equipo.</p>
+    <a class="btn primary" href="contactos.html">Ir al panel de contactos</a>
+  </div>
+</div>
+
+<div class="modal" id="pwModal" hidden>
+  <form class="box" id="pwForm" novalidate>
+    <h3>Nueva contraseña</h3>
+    <p id="pwFor"></p>
+    <label for="pwNew">Contraseña</label>
+    <div class="pwrow"><input type="text" id="pwNew" spellcheck="false" autocomplete="new-password" /><button class="btn" type="button" id="pwGen" title="Generar">🎲</button></div>
+    <div class="error" id="pwErr" role="alert"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="pwCancel">Cancelar</button><button class="btn primary" type="submit">Guardar</button></div>
+  </form>
+</div>
+
+<div class="login" id="login" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <div class="logos">
+      <span><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></span>
+      <span><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></span>
+    </div>
+    <h2>Administración</h2>
+    <p>Acceso restringido</p>
+    <div class="row"><label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" inputmode="email" autocapitalize="off" /></div>
+    <div class="row"><label for="lPass">Contraseña</label><input type="password" id="lPass" autocomplete="current-password" style="width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa" /></div>
+    <button class="btn primary" type="submit" id="loginBtn">Entrar</button>
+    <div class="error" id="lErr" role="alert"></div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  'use strict';
+  var SUPABASE_URL = 'https://moxvzltqkngmmbrwckqf.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_SyilgFxShzFpGSYrbYohIA_CbrBm7n1';
+  var $ = function(id){ return document.getElementById(id); };
+  if(!window.supabase){ document.body.innerHTML = '<p style="padding:30px;font:16px system-ui">No se ha podido cargar la conexión. Revisa internet y recarga.</p>'; return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true } });
+
+  var user = null, equipo = [], yo = '';
+  var rolLabel = {admin:'Admin', oficina:'Oficina', azafata:'Azafata'};
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return (n<10?'0':'') + n; }
+  function fmtDate(iso){ if(!iso) return ''; var d = new Date(iso); if(isNaN(d)) return ''; return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+  function sameDay(iso){ var d = new Date(iso), n = new Date(); return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate(); }
+  function initials(n){ var p = String(n||'').trim().split(/[\s@._-]+/); return (((p[0]||'')[0]||'') + ((p[1]||'')[0]||'')).toUpperCase(); }
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+  function genPass(){
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', out = '';
+    var arr = new Uint32Array(12); crypto.getRandomValues(arr);
+    for(var i=0;i<12;i++){ out += chars[arr[i] % chars.length]; if(i===3||i===7) out += '-'; }
+    return out;
+  }
+
+  async function call(payload){
+    var res = await sb.functions.invoke('admin-equipo', { body: payload });
+    if(res.error){
+      var msg = 'Error de conexión';
+      try{ var j = await res.error.context.json(); if(j && j.error) msg = j.error; }catch(e){}
+      throw new Error(msg);
+    }
+    return res.data;
+  }
+
+  // ---------- acceso ----------
+  $('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault(); $('lErr').textContent = ''; $('loginBtn').disabled = true;
+    var res = await sb.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lPass').value });
+    $('loginBtn').disabled = false;
+    if(res.error){ $('lErr').textContent = 'Email o contraseña incorrectos.'; return; }
+    $('lPass').value = '';
+  });
+  $('logoutBtn').addEventListener('click', function(){ sb.auth.signOut(); });
+
+  sb.auth.onAuthStateChange(function(ev, session){
+    var u = session ? session.user : null;
+    var changed = (u && u.id) !== (user && user.id);
+    user = u;
+    $('login').hidden = !!user; $('userbar').hidden = !user;
+    if(!user){ $('app').hidden = true; $('denied').hidden = true; setTimeout(function(){ $('lEmail').focus(); }, 50); return; }
+    $('userEmail').textContent = user.email || '';
+    if(changed) refresh();
+  });
+
+  async function refresh(){
+    try{
+      var data = await call({ action:'listar' });
+      yo = data.yo; equipo = data.equipo || [];
+      $('denied').hidden = true; $('app').hidden = false;
+      renderEquipo(); renderResumen(data.contactos || []);
+    }catch(e){
+      if(/administración/i.test(e.message)){ $('app').hidden = true; $('denied').hidden = false; }
+      else toast(e.message);
+    }
+  }
+
+  // ---------- pestañas ----------
+  function selectTab(which){
+    [['tabEquipo','tEquipo'],['tabResumen','tResumen']].forEach(function(p){
+      var on = p[0] === which; $(p[0]).setAttribute('aria-selected', on); $(p[1]).hidden = !on;
+    });
+  }
+  $('tabEquipo').addEventListener('click', function(){ selectTab('tabEquipo'); });
+  $('tabResumen').addEventListener('click', function(){ selectTab('tabResumen'); refresh(); });
+
+  // ---------- equipo ----------
+  function renderEquipo(){
+    var body = $('equipoBody');
+    if(!equipo.length){ body.innerHTML = '<tr><td colspan="5" class="small">Aún no hay nadie en el equipo.</td></tr>'; return; }
+    body.innerHTML = equipo.map(function(p){
+      var self = p.email === yo;
+      return '<tr class="' + (p.activo ? '' : 'off') + '" data-email="' + esc(p.email) + '">' +
+        '<td><div class="who"><div class="av">' + esc(initials(p.nombre || p.email)) + '</div><div><div class="n">' + esc(p.nombre || '—') + (self ? ' <span class="pill">Tú</span>' : '') + '</div><div class="e">' + esc(p.email) + '</div></div></div></td>' +
+        '<td><select data-act="rol" aria-label="Rol"' + (self ? ' disabled' : '') + '>' +
+          ['azafata','oficina','admin'].map(function(r){ return '<option value="' + r + '"' + (r===p.rol?' selected':'') + '>' + rolLabel[r] + '</option>'; }).join('') +
+        '</select></td>' +
+        '<td><label class="switch" title="' + (p.activo ? 'Activo' : 'Desactivado') + '"><input type="checkbox" data-act="activo"' + (p.activo ? ' checked' : '') + (self ? ' disabled' : '') + ' aria-label="Activo" /><span></span></label></td>' +
+        '<td class="small">' + (p.tiene_cuenta ? (p.ultimo_acceso ? esc(fmtDate(p.ultimo_acceso)) : 'Nunca ha entrado') : '<span class="pill st-pendiente">Sin cuenta</span>') + '</td>' +
+        '<td><div class="acts">' +
+          '<button class="btn sm icon" type="button" data-act="pw" title="' + (p.tiene_cuenta ? 'Cambiar contraseña' : 'Crear acceso') + '" aria-label="' + (p.tiene_cuenta ? 'Cambiar contraseña' : 'Crear acceso') + '">🔑</button>' +
+          (self ? '' : '<button class="btn sm icon danger" type="button" data-act="del" title="Eliminar" aria-label="Eliminar">🗑</button>') +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  $('equipoBody').addEventListener('change', async function(e){
+    var el = e.target, tr = el.closest('tr'); if(!tr) return;
+    var email = tr.getAttribute('data-email');
+    var act = el.getAttribute('data-act');
+    var payload = { action:'editar', email: email };
+    if(act === 'rol') payload.rol = el.value;
+    else if(act === 'activo') payload.activo = el.checked;
+    else return;
+    el.disabled = true;
+    try{ await call(payload); toast(act === 'rol' ? 'Rol actualizado' : (payload.activo ? 'Acceso activado' : 'Acceso desactivado')); }
+    catch(err){ toast(err.message); }
+    refresh();
+  });
+
+  var pwEmail = null, pwCreate = false;
+  $('equipoBody').addEventListener('click', async function(e){
+    var btn = e.target.closest('button[data-act]'); if(!btn) return;
+    var email = btn.closest('tr').getAttribute('data-email');
+    var p = equipo.find(function(x){ return x.email === email; }); if(!p) return;
+    if(btn.getAttribute('data-act') === 'del'){
+      if(!confirm('¿Eliminar a ' + (p.nombre || p.email) + ' del equipo y borrar su cuenta? Sus contactos captados se conservan.')) return;
+      try{ await call({ action:'borrar', email: email }); toast('Persona eliminada'); }catch(err){ toast(err.message); }
+      refresh();
+    } else if(btn.getAttribute('data-act') === 'pw'){
+      pwEmail = email; pwCreate = !p.tiene_cuenta;
+      $('pwFor').textContent = (pwCreate ? 'Crear acceso para ' : 'Para ') + (p.nombre ? p.nombre + ' · ' : '') + email;
+      $('pwNew').value = genPass(); $('pwErr').textContent = '';
+      $('pwModal').hidden = false; $('pwNew').select();
+    }
+  });
+  $('pwGen').addEventListener('click', function(){ $('pwNew').value = genPass(); });
+  $('pwCancel').addEventListener('click', function(){ $('pwModal').hidden = true; });
+  $('pwModal').addEventListener('click', function(e){ if(e.target === this) this.hidden = true; });
+  $('pwForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var pw = $('pwNew').value.trim();
+    if(pw.length < 8){ $('pwErr').textContent = 'Mínimo 8 caracteres.'; return; }
+    var p = equipo.find(function(x){ return x.email === pwEmail; }) || {};
+    try{
+      if(pwCreate) await call({ action:'crear', email: pwEmail, nombre: p.nombre || '', rol: p.rol, password: pw });
+      else await call({ action:'password', email: pwEmail, password: pw });
+      $('pwModal').hidden = true;
+      showNewPw(pwEmail, pw);
+      refresh();
+    }catch(err){ $('pwErr').textContent = err.message; }
+  });
+
+  function showNewPw(email, pw){
+    var box = $('newpw');
+    box.innerHTML = '<b>Acceso listo.</b> Pásale estos datos (no se volverán a mostrar):<code>' + esc(email) + '<br>' + esc(pw) + '</code><button class="btn sm" type="button" id="copyPw">Copiar</button>';
+    box.classList.add('show');
+    $('copyPw').addEventListener('click', function(){
+      var txt = 'Panel de contactos Workshop\nUsuario: ' + email + '\nContraseña: ' + pw;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ toast('Copiado'); }, function(){ toast('No se pudo copiar'); });
+    });
+  }
+
+  $('genBtn').addEventListener('click', function(){ $('aPass').value = genPass(); });
+  $('aPass').value = genPass();
+
+  $('addForm').addEventListener('submit', async function(e){
+    e.preventDefault(); $('aErr').textContent = '';
+    var email = $('aEmail').value.trim().toLowerCase();
+    var pw = $('aPass').value.trim();
+    var rolEl = document.querySelector('input[name=aRol]:checked');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('aErr').textContent = 'El email no parece válido.'; $('aEmail').focus(); return; }
+    if(pw.length < 8){ $('aErr').textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
+    if(equipo.some(function(x){ return x.email === email; })){ $('aErr').textContent = 'Esta persona ya está en el equipo.'; return; }
+    $('addBtn').disabled = true; $('addBtn').textContent = 'Creando…';
+    try{
+      var r = await call({ action:'crear', email: email, nombre: $('aNombre').value.trim(), rol: rolEl ? rolEl.value : 'azafata', password: pw });
+      if(r && r.cuenta_existente) { $('newpw').innerHTML = '<b>Añadida al equipo.</b> Ya tenía cuenta, así que entra con su contraseña de siempre.'; $('newpw').classList.add('show'); }
+      else showNewPw(email, pw);
+      $('aNombre').value = ''; $('aEmail').value = ''; $('aPass').value = genPass(); $('r1').checked = true;
+      toast('Cuenta creada');
+      refresh();
+    }catch(err){ $('aErr').textContent = err.message; }
+    $('addBtn').disabled = false; $('addBtn').textContent = 'Crear cuenta';
+  });
+
+  // ---------- resumen ----------
+  function bars(el, counts){
+    var arr = Object.keys(counts).map(function(k){ return [k, counts[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+    if(!arr.length){ el.innerHTML = '<div class="small">Sin datos todavía.</div>'; return; }
+    var max = arr[0][1];
+    el.innerHTML = arr.map(function(a){
+      return '<div class="bar"><span class="lbl2" title="' + esc(a[0]) + '">' + esc(a[0]) + '</span><span class="track"><span class="fill" style="width:' + Math.max(4, Math.round(a[1]/max*100)) + '%"></span></span><span class="v">' + a[1] + '</span></div>';
+    }).join('');
+  }
+  function renderResumen(cs){
+    $('kTotal').textContent = cs.length;
+    $('kHoy').textContent = cs.filter(function(c){ return sameDay(c.creado); }).length;
+    $('kHot').textContent = cs.filter(function(c){ return c.prioridad === 'caliente'; }).length;
+    $('kPend').textContent = cs.filter(function(c){ return c.estado === 'pendiente'; }).length;
+    $('kCont').textContent = cs.filter(function(c){ return c.estado === 'contactado'; }).length;
+    $('kCerr').textContent = cs.filter(function(c){ return c.estado === 'cerrado'; }).length;
+    var w = {}, ev = {};
+    cs.forEach(function(c){ var a = c.atendido || 'Sin indicar'; w[a] = (w[a]||0) + 1; var e = c.evento || 'Sin evento'; ev[e] = (ev[e]||0) + 1; });
+    bars($('byWho'), w); bars($('byEvent'), ev);
+  }
+})();
+</script>
+</body>
+</html>

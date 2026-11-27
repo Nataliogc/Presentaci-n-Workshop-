@@ -1,267 +1,544 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.6.0">
+<html lang="es" data-version="v1.7.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Presentación Workshop v1.6.0</title>
+<title>Presentación Workshop v1.7.0 · Hoteles de Calidad en Ciudad Real</title>
+<link rel="icon" href="Presentacion Workshop.ico" />
 <style>
-:root{--ink:#141516;--muted:#6f6f72;--bg:#FAF8F3;--line:#e7e1d6;--gold:#A58C5F;--green:#234d20;--radius:16px}
-*{box-sizing:border-box} html,body{background:var(--bg)} body{margin:0;color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px} .section{margin:22px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.grid{display:grid;gap:18px} @media(min-width:1020px){.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:repeat(3,1fr)}}
-.topnav{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#ffffffd9,#f7f2e6d9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.topnav .bar{max-width:1160px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:10px 16px}
-.topnav a{text-decoration:none;padding:8px 10px;border-radius:10px;border:1px solid transparent;color:#333;font-weight:600;font-size:.95rem}
-.topnav a:hover{background:#fff;border-color:#eae4da} .topnav .brand{margin-right:auto;display:flex;gap:10px;align-items:center} .topnav .brand img{height:34px;object-fit:contain}
-.badge{display:inline-block;background:var(--gold);color:#fff;padding:6px 10px;border-radius:999px;font-size:.85rem}
-.hero{padding:26px 0;background:linear-gradient(180deg,#f8f4ea 0%,#faf8f3 100%)} .hero h1{margin:0 0 10px;font-weight:800;font-size:2.2rem;line-height:1.12;letter-spacing:-.2px}
-.claim{color:#234d20} .small{font-size:.92rem;color:#6f6f72} .header-logos{display:flex;gap:12px;flex-wrap:wrap;align-items:center} .header-logos img{height:64px}
-.fullbleed{margin:0 calc(50% - 50vw); padding:0; background:#000; border-top:1px solid #000;border-bottom:1px solid #000}
-.video-wrap{max-width:1160px;margin:0 auto;padding:0} video{width:100%;height:auto;display:block;outline:none}
-.table{width:100%;border-collapse:collapse;font-size:.96rem} .table th,.table td{border:1px solid var(--line);padding:8px 10px;text-align:center} .table th{background:#faf7f0}
-.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px} .btn{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:#fff}
-.btn:hover{border-color:#ddd;box-shadow:0 8px 20px rgba(0,0,0,.06)} .list-tight li{margin:4px 0}
-.alert{background:#fff7e8;border:1px solid #f2dfbb;color:#7a5316;border-radius:12px;padding:12px;margin-top:10px}
-.footer{text-align:center;color:#6f6f72;font-size:.9rem;padding:20px 0}
+:root{
+  --ink:#16181a;--muted:#6b6d70;--bg:#F6F3EC;--paper:#fff;--line:#e7e1d6;
+  --gold:#A58C5F;--gold-soft:#f3ecdf;
+  --gua:#234d20;--gua-2:#2f6a2b;--gua-soft:#eaf1e8;      /* Sercotel Guadiana: verde y oro */
+  --cum:#1f4f5a;--cum-2:#2b6a77;--cum-soft:#e6f0f1;      /* Cumbria Spa & Hotel: azul spa */
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.15}
+h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2.6rem);margin:0 0 10px;letter-spacing:-.01em}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700;color:var(--gold)}
+.lead{font-size:1.12rem;color:#3b3d40;max-width:760px}
+.section{padding:72px 0}
+
+/* ---------- navegación ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:10px 24px}
+.nav .brand{display:flex;gap:8px;align-items:center;margin-right:auto;text-decoration:none}
+.nav .brand img{height:36px;object-fit:contain}
+.nav .links{display:flex;gap:2px;align-items:center}
+.nav .links a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.92rem;color:#3b3d40;white-space:nowrap}
+.nav .links a:hover{background:var(--gold-soft)}
+.nav .links a.g{color:var(--gua)} .nav .links a.c{color:var(--cum)}
+.nav .cta{margin-left:8px;white-space:nowrap;text-decoration:none;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem}
+.nav .cta:hover{background:#000}
+@media(max-width:900px){.nav .links{display:none}}
+
+/* ---------- portada ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:620px;color:#fff;overflow:hidden}
+.hero .half{position:relative;background-size:cover;background-position:center}
+.hero .half::after{content:"";position:absolute;inset:0}
+.hero .h-g{background-image:url("Guadiana Fachada.jpg")}
+.hero .h-g::after{background:linear-gradient(180deg,rgba(18,40,16,.55),rgba(18,40,16,.85))}
+.hero .h-c{background-image:url("Cumbria Fachada.JPG")}
+.hero .h-c::after{background:linear-gradient(180deg,rgba(14,40,46,.55),rgba(14,40,46,.85))}
+.hero .center{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 24px 170px}
+.hero .center .eyebrow{color:#e9d9b6}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4rem);margin:12px 0 14px;max-width:900px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero h1 em{font-style:italic;color:#ecdcb9}
+.hero .sub{max-width:680px;font-size:1.1rem;color:#e7ece6;margin:0}
+.hero .pick{position:absolute;z-index:3;left:0;right:0;bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:0 auto;padding:0 24px}
+.pickcard{display:flex;gap:16px;align-items:center;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);border-radius:18px;padding:16px 18px;transition:.2s}
+.pickcard:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.pickcard .logo{background:#fff;border-radius:12px;padding:6px 8px;flex:none}
+.pickcard .logo img{height:38px;object-fit:contain}
+.pickcard b{display:block;font-size:1.05rem}
+.pickcard span{font-size:.88rem;color:#dfe7de}
+.pickcard .arrow{margin-left:auto;font-size:1.3rem}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:760px}
+  .hero .half{position:absolute;inset:0}
+  .hero .h-c{clip-path:polygon(0 55%,100% 45%,100% 100%,0 100%)}
+  .hero .pick{grid-template-columns:1fr}
+  .hero .center{padding-bottom:230px}
+}
+
+.note{display:flex;gap:14px;align-items:flex-start;background:#fff7e8;border:1px solid #f2dfbb;color:#6e4b14;border-radius:14px;padding:14px 18px;font-size:.95rem}
+.note .i{font-size:1.2rem;line-height:1.3}
+
+/* ---------- propuesta dual ---------- */
+.dual{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dual-top{display:grid;gap:30px;align-items:end;margin-bottom:34px}
+@media(min-width:900px){.dual-top{grid-template-columns:1.4fr 1fr}}
+.bignums{display:flex;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.bignums div{flex:1;padding:18px 20px;text-align:center;border-left:1px solid var(--line)}
+.bignums div:first-child{border-left:0}
+.bignums b{display:block;font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1}
+.bignums span{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.bignums .g b{color:var(--gua)} .bignums .c b{color:var(--cum)}
+.pillars{display:grid;gap:20px}
+@media(min-width:900px){.pillars{grid-template-columns:repeat(3,1fr)}}
+.pillar{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
+.pillar .n{font-family:var(--serif);font-size:1.1rem;color:var(--gold);margin-bottom:6px}
+.pillar h3{margin:0 0 8px;font-size:1.12rem}
+.pillar p{margin:0;color:#3b3d40;font-size:.97rem}
+
+/* ---------- comparador ---------- */
+.compare{display:grid;gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-top:34px;background:#fff}
+@media(min-width:900px){.compare{grid-template-columns:1fr 1fr}}
+.compare .col{padding:26px 28px}
+.compare .col.g{background:linear-gradient(180deg,var(--gua-soft),#fff 70%);border-bottom:1px solid var(--line)}
+.compare .col.c{background:linear-gradient(180deg,var(--cum-soft),#fff 70%)}
+@media(min-width:900px){.compare .col.g{border-bottom:0;border-right:1px solid var(--line)}}
+.compare h3{margin:0 0 4px;font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.compare .g h3{color:var(--gua)} .compare .c h3{color:var(--cum)}
+.compare .tag{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.compare ul{list-style:none;margin:0;padding:0}
+.compare li{padding:9px 0 9px 28px;border-top:1px dashed var(--line);position:relative;font-size:.96rem}
+.compare li::before{content:"✓";position:absolute;left:4px;font-weight:800}
+.compare .g li::before{color:var(--gua)} .compare .c li::before{color:var(--cum)}
+
+/* ---------- capítulo de hotel ---------- */
+.chapter{--c:var(--gua);--c2:var(--gua-2);--soft:var(--gua-soft)}
+.chapter.cumbria{--c:var(--cum);--c2:var(--cum-2);--soft:var(--cum-soft)}
+.ch-head{background:var(--c);color:#fff;position:relative;overflow:hidden}
+.ch-head::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+.ch-head .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-top:44px;padding-bottom:44px;position:relative;z-index:1}
+.ch-head .logo{background:#fff;border-radius:16px;padding:10px 14px}
+.ch-head .logo img{height:58px;object-fit:contain}
+.ch-head .t{flex:1;min-width:260px}
+.ch-head .num{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,.7)}
+.ch-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,2.9rem);margin:2px 0 4px}
+.ch-head p{margin:0;color:rgba(255,255,255,.82);font-size:1.05rem}
+.ch-facts{display:flex;gap:10px;flex-wrap:wrap}
+.ch-facts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;min-width:110px}
+.ch-facts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1}
+.ch-facts span{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+.video{background:#000}
+.video video{width:100%;max-height:78vh;display:block;margin:0 auto;background:#000}
+.ch-body{padding:60px 0 20px}
+.ch-intro{display:grid;gap:40px;align-items:start}
+@media(min-width:960px){.ch-intro{grid-template-columns:1.1fr 1fr}}
+.ch-intro h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:6px 0 12px;color:var(--c)}
+.ch-intro .eyebrow{color:var(--c2)}
+.ch-intro p{margin:0 0 14px;color:#2e3033}
+.feats{display:grid;gap:12px}
+.feat{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:14px 16px}
+.feat .ic{width:38px;height:38px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:1.15rem;flex:none}
+.feat b{display:block;font-size:.98rem;margin-bottom:2px}
+.feat span{font-size:.93rem;color:#4a4c50;line-height:1.5}
+.closing{margin-top:18px;background:var(--soft);border-radius:14px;padding:14px 18px;font-size:.98rem}
+.gallery{display:grid;gap:12px;grid-template-columns:2fr 1fr;grid-template-rows:220px 220px;margin-top:44px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:#ddd}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px}
+@media(max-width:700px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 160px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}}
+
+.rooms{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.rooms-h{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.rooms-h h3{margin:0;font-family:var(--serif);font-weight:400;font-size:1.45rem;margin-right:auto;color:var(--c)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.btn.solid{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.btn.solid:hover{background:var(--c2,#000)}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:640px}
+th,td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+thead tr{background:#fcfbf8}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;background:#fcfbf8}
+td:first-child,th:first-child{text-align:left;font-weight:700;position:sticky;left:0;background:inherit}
+tbody tr{background:#fff}
+tbody tr:hover{background:var(--soft)}
+tbody tr:last-child td{border-bottom:0}
+td small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+td.max{color:var(--c);font-weight:800}
+.dash{color:#c3bdb2}
+
+/* ---------- provincia ---------- */
+.prov{background:var(--paper);border-top:1px solid var(--line)}
+.prov-grid{display:grid;gap:20px;margin-top:30px}
+@media(min-width:900px){.prov-grid{grid-template-columns:repeat(3,1fr)}}
+.pcard{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg)}
+.pcard h3{margin:0 0 12px;font-size:1.08rem;display:flex;gap:10px;align-items:center}
+.pcard ul{margin:0;padding:0;list-style:none}
+.pcard li{padding:8px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.pcard li:first-child{border-top:0}
+.toledo{margin-top:24px;display:grid;gap:20px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:28px}
+@media(min-width:900px){.toledo{grid-template-columns:auto 1fr}}
+.toledo .time{font-family:var(--serif);font-size:2.6rem;line-height:1;color:#ecdcb9;white-space:nowrap}
+.toledo .time small{display:block;font-family:system-ui;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#bdb6a8;margin-top:6px}
+.toledo p{margin:0 0 8px;color:#e4e1da;font-size:.97rem}
+.toledo p:last-child{margin:0}
+
+/* ---------- contacto ---------- */
+.contact{background:linear-gradient(135deg,#1b2a1a,#16181a 60%,#13292e);color:#fff}
+.contact .grid{display:grid;gap:40px}
+@media(min-width:960px){.contact .grid{grid-template-columns:1.2fr 1fr}}
+.contact .eyebrow{color:#e9d9b6}
+.contact h2.title{color:#fff}
+.contact p{color:#d6d8d4}
+.checklist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:.95rem;color:#e7e8e4}
+.checklist li b{color:#fff}
+.checklist .k{color:#ecdcb9;font-weight:800;flex:none}
+.cbox{background:#fff;color:var(--ink);border-radius:20px;padding:26px;align-self:start}
+.cbox h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 6px}
+.cbox p{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.hotelbtn{display:flex;gap:14px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;transition:.15s}
+.hotelbtn:hover{box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.hotelbtn.g{border-left:5px solid var(--gua)} .hotelbtn.c{border-left:5px solid var(--cum)}
+.hotelbtn img{height:34px;object-fit:contain}
+.hotelbtn b{display:block;font-size:.98rem}
+.hotelbtn span{font-size:.85rem;color:var(--muted)}
+.hotelbtn .arrow{margin-left:auto}
+.small{font-size:.86rem;color:var(--muted)}
+
+.footer{background:#111;color:#9a9890;font-size:.86rem;padding:24px 0}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.footer .v{margin-left:auto;display:flex;gap:14px;align-items:center}
+.footer a{color:#9a9890;text-decoration:none}
+.footer a:hover{color:#fff}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<div class="topnav">
+<!-- NAVEGACIÓN -->
+<nav class="nav" aria-label="Principal">
   <div class="bar">
-    <div class="brand">
-      <img src="guadiana logo_Página serco.jpg" alt="Guadiana"/>
-      <img src="hotelcumbria logo.jpg" alt="Cumbria"/>
-      <span class="badge">v1.6.0 · 27/Nov/26</span>
-    <div class="small" style="margin-left:10px;color:#6f6f72">Hoteles de Calidad en Ciudad Real</div>
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" />
+      <img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" />
+    </a>
+    <div class="links">
+      <a href="#propuesta">Propuesta</a>
+      <a class="g" href="#guadiana">Guadiana</a>
+      <a class="c" href="#cumbria">Cumbria</a>
+      <a href="#provincia">Provincia</a>
+      <a href="#contacto">Contacto</a>
     </div>
-    <a href="#guadiana">Guadiana</a>
-    <a href="#cumbria">Cumbria</a>
-    <a href="#salones">Salones</a>
-    <a href="#provincia">Provincia</a>
-    <a href="#contacto">Contacto</a>
-    <a href="contactos.html" style="background:#234d20;color:#fff;border-color:#234d20">＋ Captar contacto</a>
+    <a class="cta" href="contactos.html">＋ Captar contacto</a>
   </div>
-</div>
+</nav>
 
-<!-- HERO -->
-<section class="hero">
+<!-- PORTADA -->
+<header class="hero" id="inicio">
+  <div class="half h-g" aria-hidden="true"></div>
+  <div class="half h-c" aria-hidden="true"></div>
+  <div class="center">
+    <div class="eyebrow">Hoteles de Calidad en Ciudad Real</div>
+    <h1>Dos hoteles, <em>una provincia</em> que te cambia</h1>
+    <p class="sub">Sercotel Guadiana y Cumbria Spa &amp; Hotel: dos estilos, una sola operación. La base ideal para grupos, eventos y escapadas por La Mancha.</p>
+  </div>
+  <div class="pick">
+    <a class="pickcard" href="#guadiana">
+      <span class="logo"><img src="guadiana logo_Página serco.jpg" alt="" /></span>
+      <span><b>Sercotel Guadiana</b><span>Prestigio céntrico · 108 habitaciones</span></span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+    <a class="pickcard" href="#cumbria">
+      <span class="logo"><img src="hotelcumbria logo.jpg" alt="" /></span>
+      <span><b>Cumbria Spa &amp; Hotel</b><span>Wellness y espacio · 59 habitaciones</span></span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+  </div>
+</header>
+
+<!-- PROPUESTA DUAL -->
+<section class="section dual" id="propuesta">
   <div class="wrap">
-    <div class="grid">
-      <div class="card card--accent">
-        <h1>🌟 CIUDAD REAL: <span class="claim">DOS HOTELES, UNA PROVINCIA QUE TE CAMBIA</span></h1>
-<div class="small" style="margin:6px 0 0"><span style="display:inline-block;background:#234d20;color:#fff;padding:4px 10px;border-radius:999px">Hoteles de Calidad en Ciudad Real</span></div>
-        <p>Dos estilos, una operación: Sercotel Guadiana (108 hab.) y Cumbria Spa & Hotel (59 hab.). Base Ciudad Real = <b>acceso cómodo</b> a Toledo + Puy du Fou (≈ 1h15–1h30) y <b>mejor coste–valor</b> que pernoctar en Toledo capital.</p>
-        <div class="alert"><b>Importante:</b> <u>Toledo + Puy du Fou</u> <b>no están incluidos</b> en el paquete. Se recomienda <b>base Ciudad Real</b> para disfrutar el parque y la provincia con mejor equilibrio <b>coste–valor</b>; podemos asesorarte en logística.</div>
+    <div class="dual-top">
+      <div>
+        <div class="eyebrow">La propuesta de valor dual</div>
+        <h2 class="title">Coordinación, capacidad y calidad superior</h2>
+        <p class="lead">Al trabajar con nuestra <b>Solución Hotelera Dual</b> simplificamos la gestión de su evento y elevamos la experiencia de sus huéspedes: más capacidad y más calidad, con <b>menos trabajo de gestión</b> para usted.</p>
       </div>
-      
+      <div class="bignums" aria-label="Capacidad de alojamiento">
+        <div class="g"><b>108</b><span>Guadiana</span></div>
+        <div class="c"><b>59</b><span>Cumbria</span></div>
+        <div><b>167</b><span>Habitaciones</span></div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="n">01</div>
+        <h3>Gestión unificada</h3>
+        <p><b>Un solo interlocutor</b> para todo: coordinación comercial unificada que simplifica comunicación, contratación y facturación (incluida la división de servicios).</p>
+      </div>
+      <div class="pillar">
+        <div class="n">02</div>
+        <h3>Capacidad y flexibilidad</h3>
+        <p><b>Bloques de habitaciones prioritarios</b> sobre 167 habitaciones. Aloje a ejecutivos, staff o equipos en el hotel más adecuado: <em>prestigio céntrico</em> en Guadiana o <em>wellness y espacio</em> en Cumbria.</p>
+      </div>
+      <div class="pillar">
+        <div class="n">03</div>
+        <h3>Gastronomía de alta diversidad</h3>
+        <p>Desde la <em>cocina mediterránea elevada</em>, con opciones saludables y dietéticas en ambos hoteles, hasta la <b>gastronomía manchega de autor</b> del Guadiana para cenas de gala y banquetes.</p>
+      </div>
+    </div>
+
+    <div class="compare" aria-label="¿Qué hotel elegir?">
+      <div class="col g">
+        <h3>Sercotel Guadiana</h3>
+        <div class="tag">Elígelo cuando prestigio, ubicación y gastronomía no son negociables.</div>
+        <ul>
+          <li>A 7 minutos a pie de la Plaza Mayor</li>
+          <li>6 salones icónicos, hasta 800 personas en teatro</li>
+          <li>Piscina climatizada interior</li>
+          <li>Cocina manchega de autor para banquetes</li>
+          <li>Suites ejecutivas, triples y familiares</li>
+        </ul>
+      </div>
+      <div class="col c">
+        <h3>Cumbria Spa &amp; Hotel</h3>
+        <div class="tag">Elígelo para máxima funcionalidad, espacio y recuperación.</div>
+        <ul>
+          <li>Spa y gimnasio como eje de la estancia</li>
+          <li>5 salas multiusos para briefings y reuniones</li>
+          <li>Junior Suites y triples amplias</li>
+          <li>Menús de grupo a horario, veggie y sin gluten</li>
+          <li>Acceso y maniobra sencillos para autobuses</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:24px">
+      <span class="i" aria-hidden="true">ℹ️</span>
+      <div><b>Toledo + Puy du Fou no están incluidos en el paquete.</b> Recomendamos la base Ciudad Real (≈ 1h15–1h30) para disfrutar del parque y la provincia con mejor equilibrio coste–valor; le asesoramos en la logística.</div>
     </div>
   </div>
 </section>
 
-<section class="section" id="valor-dual">
-  <div class="wrap">
-    <div class="card card--accent">
-      <h2>La Propuesta de Valor Dual: Coordinación, Capacidad y Calidad Superior</h2>
-      <p>Al trabajar con nuestra <strong>Solución Hotelera Dual</strong> (<strong>Guadiana</strong> + <strong>Cumbria</strong>), simplificamos la gestión de su evento y elevamos la experiencia de sus huéspedes.</p>
-      <div class="grid cols-3">
-        <div class="card" style="border-style:dashed">
-          <h3 style="margin-top:0">1) Gestión Unificada y Eficiencia Operativa</h3>
-          <p><strong>Un solo interlocutor:</strong> Coordinación Comercial Unificada. Usted gestiona todo a través de una única persona experta, simplificando comunicación, contratación y facturación (incluida división de servicios).</p>
-        </div>
-        <div class="card" style="border-style:dashed">
-          <h3 style="margin-top:0">2) Capacidad y Flexibilidad de Alojamiento</h3>
-          <p><strong>Bloques de habitaciones prioritarios:</strong> acceso a nuestra <strong>capacidad combinada de 167 habitaciones</strong> (Guadiana 108 · Cumbria 59). Aloje ejecutivos, staff o equipos en el hotel más adecuado: <em>Prestigio céntrico</em> en Guadiana o <em>Wellness & Espacio</em> en Cumbria.</p>
-        </div>
-        <div class="card" style="border-style:dashed">
-          <h3 style="margin-top:0">3) Experiencia Gastronómica de Alta Diversidad</h3>
-          <p><strong>Doble excelencia culinaria:</strong> desde la <em>cocina mediterránea elevada</em> (opciones saludables y dietéticas en ambos hoteles) hasta la <strong>gastronomía manchega de autor</strong> del Guadiana, perfecta para cenas de gala y banquetes.</p>
-        </div>
+<!-- ===================== GUADIANA ===================== -->
+<section class="chapter guadiana" id="guadiana" aria-labelledby="gTitle">
+  <div class="ch-head">
+    <div class="wrap">
+      <div class="logo"><img src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" /></div>
+      <div class="t">
+        <div class="num">Hotel 01</div>
+        <h2 id="gTitle">Sercotel Guadiana</h2>
+        <p>La definición del prestigio céntrico</p>
       </div>
-      <div class="note" style="margin-top:12px">
-        <strong>En resumen:</strong> más capacidad y más calidad, con <strong>menos trabajo de gestión</strong> para usted.
+      <div class="ch-facts">
+        <div><b>108</b><span>Habitaciones</span></div>
+        <div><b>6</b><span>Salones</span></div>
+        <div><b>7′</b><span>A pie de la Plaza Mayor</span></div>
       </div>
     </div>
   </div>
-</section>
-
-
-<!-- FULL-BLEED VIDEO GUADIANA -->
-<section class="fullbleed" id="guadiana">
-  <div class="video-wrap">
+  <div class="video">
     <video controls preload="metadata" poster="Guadiana Fachada.jpg">
       <source src="MOVIE (1).mp4" type="video/mp4">
-      Tu navegador no soporta video HTML5.
+      Tu navegador no soporta vídeo HTML5.
     </video>
   </div>
-</section>
-
-<!-- GUADIANA INFO (with promotional copy) -->
-<section class="section">
-  <div class="wrap">
-    <div class="grid cols-2">
-      <div class="card">
-        
-<h2 style="margin:0 0 8px">Sercotel Guadiana — La definición del prestigio céntrico</h2>
-<h3 style="margin:0 0 10px;color:#A58C5F">La base perfecta para el éxito y la cultura</h3>
-<p><strong>Donde la elegancia ejecutiva se encuentra con la mejor ubicación.</strong> A solo <strong>7 minutos a pie de la Plaza Mayor</strong>, el Sercotel Guadiana convierte cada agenda en una experiencia fluida: negocios con estilo, cultura sin prisas.</p>
-<ul>
-  <li><strong>Ubicación de oro, eficiencia real:</strong> el corazón de la ciudad a tu ritmo.</li>
-  <li><strong>Estilo ejecutivo y confort superior:</strong> imagen corporativa impecable, <strong>salones icónicos</strong> y <strong>Piscina Climatizada Interior</strong>.</li>
-  <li><strong>Gastronomía como evento:</strong> <em>cocina mediterránea elevada</em> y <em>manchega de autor</em> para banquetes y menús de grupo.</li>
-  <li><strong>Versatilidad que cierra grupos:</strong> dobles, triples, familiares y <em>suites ejecutivas</em>.</li>
-  <li><strong>Logística sin preocupaciones:</strong> <em>aparcamiento de autobuses cercano</em> y <em>recogida/llegada en puerta</em>.</li>
-</ul>
-<p><strong>El Sercotel Guadiana</strong> es tu elección cuando <strong>prestigio, ubicación y gastronomía</strong> no son negociables. Aquí, cada detalle trabaja para tu objetivo.</p>
-
+  <div class="ch-body">
+    <div class="wrap">
+      <div class="ch-intro">
+        <div>
+          <div class="eyebrow">La base perfecta para el éxito y la cultura</div>
+          <h3>Donde la elegancia ejecutiva se encuentra con la mejor ubicación</h3>
+          <p>A solo <b>7 minutos a pie de la Plaza Mayor</b>, el Sercotel Guadiana convierte cada agenda en una experiencia fluida: negocios con estilo, cultura sin prisas.</p>
+          <div class="closing"><b>El Sercotel Guadiana</b> es tu elección cuando <b>prestigio, ubicación y gastronomía</b> no son negociables. Aquí, cada detalle trabaja para tu objetivo.</div>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ic" aria-hidden="true">📍</span><div><b>Ubicación de oro, eficiencia real</b><span>El corazón de la ciudad a tu ritmo.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🏛️</span><div><b>Estilo ejecutivo y confort superior</b><span>Imagen corporativa impecable, salones icónicos y piscina climatizada interior.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🍷</span><div><b>Gastronomía como evento</b><span>Cocina mediterránea elevada y manchega de autor para banquetes y menús de grupo.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🛏️</span><div><b>Versatilidad que cierra grupos</b><span>Dobles, triples, familiares y suites ejecutivas.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🚌</span><div><b>Logística sin preocupaciones</b><span>Aparcamiento de autobuses cercano y recogida/llegada en puerta.</span></div></div>
+        </div>
       </div>
-      <div class="card">
-        <img src="Guadiana Fachada.jpg" alt="Fachada Sercotel Guadiana" style="width:100%;border-radius:12px;border:1px solid var(--line)"/>
+
+      <div class="gallery">
+        <figure><img src="Guadiana Fachada.jpg" alt="Fachada del Sercotel Guadiana" loading="lazy" /><figcaption>Fachada</figcaption></figure>
+        <figure><img src="Guadiana Suite.jpg" alt="Suite del Sercotel Guadiana" loading="lazy" /><figcaption>Suite</figcaption></figure>
+        <figure><img src="Guadiana PISCINA CLIMATIZADA 5.JPG" alt="Piscina climatizada del Sercotel Guadiana" loading="lazy" /><figcaption>Piscina climatizada</figcaption></figure>
+      </div>
+
+      <div class="rooms" id="salones-guadiana">
+        <div class="rooms-h">
+          <h3>Salones del Guadiana</h3>
+          <a class="btn solid" href="Dimension Salones Hotel Guadiana.pdf" target="_blank" rel="noopener">Ver dossier de salones (PDF)</a>
+        </div>
+        <div class="tblwrap">
+          <table aria-label="Capacidades de los salones del Sercotel Guadiana">
+            <thead><tr><th>Salón</th><th>m²</th><th>Teatro</th><th>Cóctel</th><th>Banquete</th><th>Escuela</th><th>Imperial</th><th>U</th></tr></thead>
+            <tbody>
+              <tr><td>Puerta de Alarcos</td><td>570</td><td class="max">800</td><td class="max">800</td><td class="max">600</td><td class="max">500</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>Puerta de Toledo</td><td>150</td><td>160</td><td>150</td><td>120</td><td>130</td><td>50</td><td>60</td></tr>
+              <tr><td>Puerta de Calatrava</td><td>125</td><td>135</td><td>130</td><td>100</td><td>100</td><td>40</td><td>50</td></tr>
+              <tr><td>Puerta de Granada</td><td>120</td><td>135</td><td>130</td><td>100</td><td>100</td><td>40</td><td>50</td></tr>
+              <tr><td>Puerta de Santa María</td><td>70</td><td>80</td><td>60</td><td class="dash">—</td><td>60</td><td>30</td><td>30</td></tr>
+              <tr><td>Puerta de Ciruela</td><td>25</td><td>20</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td>10</td><td class="dash">—</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FULL-BLEED VIDEO CUMBRIA -->
-<section class="fullbleed" id="cumbria">
-  <div class="video-wrap">
+<!-- ===================== CUMBRIA ===================== -->
+<section class="chapter cumbria" id="cumbria" aria-labelledby="cTitle">
+  <div class="ch-head">
+    <div class="wrap">
+      <div class="logo"><img src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" /></div>
+      <div class="t">
+        <div class="num">Hotel 02</div>
+        <h2 id="cTitle">Cumbria Spa &amp; Hotel</h2>
+        <p>El centro logístico del bienestar</p>
+      </div>
+      <div class="ch-facts">
+        <div><b>59</b><span>Habitaciones</span></div>
+        <div><b>5</b><span>Salas</span></div>
+        <div><b>Spa</b><span>Y gimnasio</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="video">
     <video controls preload="metadata" poster="Cumbria Fachada.JPG">
-      <source src="Cumbria Spa&Hotetl.mp4" type="video/mp4">
-      Tu navegador no soporta video HTML5.
+      <source src="Cumbria Spa&amp;Hotetl.mp4" type="video/mp4">
+      Tu navegador no soporta vídeo HTML5.
     </video>
   </div>
-</section>
-
-<!-- CUMBRIA INFO (with new promotional copy) -->
-<section class="section">
-  <div class="wrap">
-    <div class="grid cols-2">
-      <div class="card">
-        
-<h2 style="margin:0 0 8px">Cumbria Spa & Hotel — El centro logístico del bienestar</h2>
-<h3 style="margin:0 0 10px;color:#234d20">Recarga de energía y operaciones impecables para equipos</h3>
-<p>El Cumbria Spa & Hotel es la base funcional perfecta para equipos y viajeros de turismo activo. Aquí, el bienestar y la logística trabajan juntos para que tu grupo esté siempre en su mejor forma.</p>
-<ul>
-  <li><strong>Wellness como misión:</strong> Spa y gimnasio como eje — recuperación y reset diario para equipos deportivos o producciones largas.</li>
-  <li><strong>Espacio y flexibilidad:</strong> Junior Suites y Triples amplias; <em>salas multiusos</em> para reuniones, briefings o entrenamientos.</li>
-  <li><strong>Restauración inteligente:</strong> <em>cocina mediterránea elevada</em> para nutrir; menús de grupo a horario estricto con opciones saludables, veggie y sin gluten.</li>
-  <li><strong>Logística de alto nivel:</strong> acceso y maniobra sencillos para autobuses, con recogida y llegada en la puerta; fuera del bullicio y perfectamente conectado.</li>
-</ul>
-<p><strong>Cumbria Spa & Hotel</strong> es tu elección para máxima <strong>funcionalidad</strong>, <strong>espacio</strong> y <strong>enfoque en la recuperación</strong>.</p>
-
+  <div class="ch-body">
+    <div class="wrap">
+      <div class="ch-intro">
+        <div>
+          <div class="eyebrow">Recarga de energía y operaciones impecables para equipos</div>
+          <h3>La base funcional perfecta para equipos y turismo activo</h3>
+          <p>En el Cumbria Spa &amp; Hotel el bienestar y la logística trabajan juntos para que tu grupo esté siempre en su mejor forma.</p>
+          <div class="closing"><b>Cumbria Spa &amp; Hotel</b> es tu elección para máxima <b>funcionalidad</b>, <b>espacio</b> y <b>enfoque en la recuperación</b>.</div>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="ic" aria-hidden="true">💆</span><div><b>Wellness como misión</b><span>Spa y gimnasio como eje: recuperación y reset diario para equipos deportivos o producciones largas.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">📐</span><div><b>Espacio y flexibilidad</b><span>Junior Suites y triples amplias; salas multiusos para reuniones, briefings o entrenamientos.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🥗</span><div><b>Restauración inteligente</b><span>Cocina mediterránea elevada para nutrir; menús de grupo a horario estricto, opciones saludables, veggie y sin gluten.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🚌</span><div><b>Logística de alto nivel</b><span>Acceso y maniobra sencillos para autobuses, recogida y llegada en puerta; fuera del bullicio y bien conectado.</span></div></div>
+        </div>
       </div>
-      <div class="card">
-        <img src="Cumbria Fachada.JPG" alt="Fachada Cumbria Spa & Hotel" style="width:100%;border-radius:12px;border:1px solid var(--line)"/>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- SALONES -->
-<section class="section" id="salones">
-  <div class="wrap">
-    <div class="grid cols-2">
-      <div class="card">
-        <h2>Salones · Sercotel Guadiana</h2>
-        <table class="table" aria-label="Capacidades Guadiana">
-          <thead><tr><th>Salón</th><th>m²</th><th>Banquete</th><th>Escuela</th><th>Imperial</th><th>Cóctel</th><th>Teatro</th><th>U</th></tr></thead>
-          <tbody>
-            <tr><td>Puerta de Granada</td><td>120</td><td>100</td><td>100</td><td>40</td><td>130</td><td>135</td><td>50</td></tr>
-            <tr><td>Puerta de Calatrava</td><td>125</td><td>100</td><td>100</td><td>40</td><td>130</td><td>135</td><td>50</td></tr>
-            <tr><td>Puerta de Alarcos</td><td>570</td><td>600</td><td>500</td><td>—</td><td>800</td><td>800</td><td>—</td></tr>
-            <tr><td>Puerta de Toledo</td><td>150</td><td>120</td><td>130</td><td>50</td><td>150</td><td>160</td><td>60</td></tr>
-            <tr><td>Puerta de Santa María</td><td>70</td><td>—</td><td>60</td><td>30</td><td>60</td><td>80</td><td>30</td></tr>
-            <tr><td>Puerta de Ciruela</td><td>25</td><td>—</td><td>—</td><td>10</td><td>—</td><td>20</td><td>—</td></tr>
-          </tbody>
-        </table>
-        <div class="btnrow"><a class="btn" href="Dimension Salones Hotel Guadiana.pdf" target="_blank">Abrir PDF · Salones Guadiana</a></div>
+      <div class="gallery">
+        <figure><img src="Cumbria Spa.JPG" alt="Spa del Cumbria Spa &amp; Hotel" loading="lazy" /><figcaption>Spa</figcaption></figure>
+        <figure><img src="Cumbria Habitación .JPG" alt="Habitación del Cumbria Spa &amp; Hotel" loading="lazy" /><figcaption>Habitación</figcaption></figure>
+        <figure><img src="Cumbria Recepción .JPG" alt="Recepción del Cumbria Spa &amp; Hotel" loading="lazy" /><figcaption>Recepción</figcaption></figure>
       </div>
-      <div class="card">
-        <h2>Salas · Cumbria Spa & Hotel</h2>
-        <table class="table" aria-label="Capacidades Cumbria">
-          <thead><tr><th>Sala</th><th>Teatro</th><th>Escuela</th><th>Banquete</th><th>Cóctel</th><th>U</th><th>Imperial</th></tr></thead>
-          <tbody>
-            <tr><td>Mercurio (77 m²)</td><td>90</td><td>40</td><td>70</td><td>70</td><td>30</td><td>32</td></tr>
-            <tr><td>Venus (77 m²)</td><td>90</td><td>40</td><td>70</td><td>70</td><td>30</td><td>32</td></tr>
-            <tr><td>La Tierra (68 m²)</td><td>70</td><td>30</td><td>50</td><td>60</td><td>24</td><td>26</td></tr>
-            <tr><td>Marte (77 m²)</td><td>90</td><td>40</td><td>70</td><td>70</td><td>30</td><td>32</td></tr>
-            <tr><td>Júpiter (68 m²)</td><td>70</td><td>30</td><td>50</td><td>60</td><td>24</td><td>26</td></tr>
-          </tbody>
-        </table>
-        <div class="btnrow"><a class="btn" href="Salones Hotel Cumbria.pdf" target="_blank">Abrir PDF · Salones Cumbria</a></div>
+
+      <div class="rooms" id="salones-cumbria">
+        <div class="rooms-h">
+          <h3>Salas del Cumbria</h3>
+          <a class="btn solid" href="Salones Hotel Cumbria.pdf" target="_blank" rel="noopener">Ver dossier de salas (PDF)</a>
+        </div>
+        <div class="tblwrap">
+          <table aria-label="Capacidades de las salas del Cumbria Spa &amp; Hotel">
+            <thead><tr><th>Sala</th><th>m²</th><th>Teatro</th><th>Cóctel</th><th>Banquete</th><th>Escuela</th><th>Imperial</th><th>U</th></tr></thead>
+            <tbody>
+              <tr><td>Mercurio</td><td>77</td><td>90</td><td>70</td><td>70</td><td>40</td><td>32</td><td>30</td></tr>
+              <tr><td>Venus</td><td>77</td><td>90</td><td>70</td><td>70</td><td>40</td><td>32</td><td>30</td></tr>
+              <tr><td>Marte</td><td>77</td><td>90</td><td>70</td><td>70</td><td>40</td><td>32</td><td>30</td></tr>
+              <tr><td>La Tierra</td><td>68</td><td>70</td><td>60</td><td>50</td><td>30</td><td>26</td><td>24</td></tr>
+              <tr><td>Júpiter</td><td>68</td><td>70</td><td>60</td><td>50</td><td>30</td><td>26</td><td>24</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROVINCIA -->
-<section class="section" id="provincia"><div class="wrap"><div class="card">
-<h2>🗺️ Maravillas de la provincia — Base Ciudad Real</h2>
-<p><strong>Una base, múltiples mundos.</strong> Desde Ciudad Real accedes con facilidad a cultura, naturaleza y patrimonio,
-maximizando el tiempo de disfrute y el equilibrio <em>coste–valor</em> frente a pernoctar en Toledo capital.</p>
+<!-- ===================== PROVINCIA ===================== -->
+<section class="section prov" id="provincia">
+  <div class="wrap">
+    <div class="eyebrow">Base Ciudad Real</div>
+    <h2 class="title">Maravillas de la provincia</h2>
+    <p class="lead"><b>Una base, múltiples mundos.</b> Desde Ciudad Real accedes con facilidad a cultura, naturaleza y patrimonio, maximizando el tiempo de disfrute y el equilibrio coste–valor frente a pernoctar en Toledo capital.</p>
 
-<div class="grid cols-2">
-  <div class="card" style="border-style:dashed">
-    <h3 style="margin-top:0">Cultura & Historia</h3>
-    <ul class="list-tight">
-      <li><strong>Almagro · Corral de Comedias</strong> — teatro del Siglo de Oro en activo.</li>
-      <li><strong>Castillo de Calatrava la Nueva</strong> — fortaleza templaria con vistas amplias.</li>
-      <li><strong>Villanueva de los Infantes</strong> — plazas señoriales y legado de Quevedo.</li>
-      <li><strong>San Carlos del Valle</strong> — una de las plazas mayores más singulares.</li>
-    </ul>
+    <div class="prov-grid">
+      <div class="pcard">
+        <h3><span aria-hidden="true">🎭</span> Cultura &amp; Historia</h3>
+        <ul>
+          <li><b>Almagro · Corral de Comedias</b> — teatro del Siglo de Oro en activo.</li>
+          <li><b>Castillo de Calatrava la Nueva</b> — fortaleza templaria con amplias vistas.</li>
+          <li><b>Villanueva de los Infantes</b> — plazas señoriales y legado de Quevedo.</li>
+          <li><b>San Carlos del Valle</b> — una de las plazas mayores más singulares.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span aria-hidden="true">🌿</span> Naturaleza &amp; Turismo activo</h3>
+        <ul>
+          <li><b>Tablas de Daimiel</b> — pasarelas y observación de aves.</li>
+          <li><b>Lagunas de Ruidera</b> — cascadas, kayak y fotografía.</li>
+          <li><b>Parque Minero de Almadén</b> — Patrimonio de la Humanidad.</li>
+          <li><b>Palacio del Marqués de Santa Cruz</b> (Viso) — frescos y Renacimiento.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span aria-hidden="true">🌬️</span> Iconos quijotescos</h3>
+        <ul>
+          <li><b>Molinos de Campo de Criptana</b> — la estampa cervantina por excelencia.</li>
+          <li><b>Molinos de Consuegra</b> — fotografía y visitas guiadas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="toledo">
+      <div class="time">≈ 1h15–1h30<small>Toledo + Puy du Fou España</small></div>
+      <div>
+        <p>Mismo alcance desde Ciudad Real, con <b>mejor relación coste–valor</b> y <b>mayor disponibilidad</b>. <u>No incluido en el paquete</u>: le asesoramos para encontrar la mejor opción de visita.</p>
+        <p><b>Mediación opcional:</b> podemos coordinar con una agencia externa la gestión de entradas y minibús para los traslados.</p>
+      </div>
+    </div>
   </div>
-  <div class="card" style="border-style:dashed">
-    <h3 style="margin-top:0">Naturaleza & Turismo Activo</h3>
-    <ul class="list-tight">
-      <li><strong>Tablas de Daimiel</strong> — pasarelas y observación de aves.</li>
-      <li><strong>Lagunas de Ruidera</strong> — cascadas, kayak y fotografía.</li>
-      <li><strong>Parque Minero de Almadén</strong> — Patrimonio de la Humanidad.</li>
-      <li><strong>Palacio del Marqués de Santa Cruz</strong> (Viso) — frescos y renacimiento.</li>
-    </ul>
+</section>
+
+<!-- ===================== CONTACTO ===================== -->
+<section class="section contact" id="contacto">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Tu itinerario personalizado</div>
+      <h2 class="title">¿Cómo organizamos tu propuesta?</h2>
+      <p>Indícanos <b>fechas previstas</b>, <b>nº de habitaciones</b> y el <b>perfil del grupo</b> (MICE, deportivo, familiar o cultural). Te enviaremos una propuesta coordinada que combine lo mejor de Guadiana y Cumbria.</p>
+      <ul class="checklist">
+        <li><span class="k">01</span><span><b>Bloqueos:</b> tipo y cantidad de habitaciones (individuales, dobles, triples, familiares) y <em>rooming list</em> estimada.</span></li>
+        <li><span class="k">02</span><span><b>Horarios clave:</b> check-in/out, comidas, visitas y show de Puy du Fou (si procede).</span></li>
+        <li><span class="k">03</span><span><b>Dietas y restricciones:</b> vegetarianas, sin gluten, celiaquía…, dentro de nuestra cocina mediterránea elevada.</span></li>
+        <li><span class="k">04</span><span><b>Salas y montaje:</b> formato (teatro, escuela, U, imperial, cóctel) y audiovisuales.</span></li>
+        <li><span class="k">05</span><span><b>Apoyos para equipos:</b> maleteros, <em>hospitality desk</em>, snacks nocturnos. Fisioterapia o <em>late check-out</em> garantizado: no incluidos por defecto, se valoran como extra según disponibilidad.</span></li>
+        <li><span class="k">06</span><span><b>Facturación:</b> factura única o separada y condiciones de pago/cancelación.</span></li>
+      </ul>
+    </div>
+    <div class="cbox">
+      <h3>Hablemos</h3>
+      <p>¿Pequeños grupos? Cuéntanos tus necesidades: armamos propuestas ágiles con habitaciones, horarios y menús adaptados.</p>
+      <a class="hotelbtn g" href="mailto:info@hotelguadiana.es">
+        <img src="guadiana logo_Página serco.jpg" alt="" />
+        <span><b>Contactar Guadiana</b><span>info@hotelguadiana.es</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="hotelbtn c" href="mailto:info@encumbria.es">
+        <img src="hotelcumbria logo.jpg" alt="" />
+        <span><b>Contactar Cumbria</b><span>info@encumbria.es</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="small" style="margin:14px 0 0">Toledo + Puy du Fou: excursión desde Ciudad Real (no incluida). Te asesoramos en horarios y logística.</p>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="card" style="margin-top:12px">
-  <h3 style="margin-top:0">Iconos Quijotescos</h3>
-  <p><strong>Molinos de Campo de Criptana</strong> y <strong>Consuegra</strong>: fotografía, visitas guiadas y la estampa cervantina por excelencia.</p>
-</div>
-
-<div class="card note" style="margin-top:12px"><strong>Toledo histórico + Puy du Fou España</strong> — <b>≈ 1h15–1h30</b> desde Ciudad Real: mismo alcance con <b>mejor relación coste–valor</b> y <b>mayor disponibilidad</b>. <u>No incluido en el paquete</u>; le asesoramos para encontrar la <b>mejor opción</b> de visita. <strong>Mediación opcional</strong>: podemos coordinar con <b>agencia externa</b> la gestión de <b>entradas</b> y <b>minibús</b> para traslados. <strong>¿Pequeños grupos?</strong> Pídanos información y cuéntenos sus necesidades: armamos propuestas ágiles y ajustadas (habitaciones, horarios y menús adaptados).</div>
-
-<div class="note" style="margin-top:10px">
-  <b>Estrategia base Ciudad Real:</b> misma accesibilidad a Toledo y Puy du Fou, mayores opciones de alojamiento y
-  conexión directa con el resto de maravillas de la provincia.
-</div>
-</div></div></section>
-
-<!-- CONTACTO / CTA --> 
-<section class="section" id="contacto"><div class="wrap"><div class="card">
-<h2>Organización de Tu Itinerario Personalizado</h2>
-<h3 class="small" style="margin:6px 0 10px 0">¿Cómo organizamos tu itinerario?</h3>
-<p>Para diseñar una propuesta perfectamente adaptada, indícanos <strong>fechas previstas</strong>, <strong>nº de habitaciones</strong> y el <strong>perfil del grupo</strong> (MICE, deportivo, familiar o cultural). Con esta base te enviaremos una <strong>propuesta coordinada</strong> que combine lo mejor de <strong>Guadiana (108 habitaciones)</strong> y <strong>Cumbria (59 habitaciones)</strong>.</p>
-
-<h3 class="small" style="margin:10px 0 8px 0">Datos necesarios para afinar presupuesto y logística</h3>
-<ul class="list-tight">
-  <li><strong>Bloqueos requeridos:</strong> tipo y cantidad de habitaciones (individuales, dobles, triples, familiares) y <em>rooming list</em> estimada.</li>
-  <li><strong>Horarios clave:</strong> check-in/out, comidas, visitas, show de Puy du Fou (si procede).</li>
-  <li><strong>Dietas y restricciones:</strong> necesidades especiales (p. ej., vegetarianas, sin gluten, celiaquía), dentro de nuestra <em>cocina mediterránea elevada</em>.</li>
-  <li><strong>Salas y montaje:</strong> formato (teatro, escuela, U, imperial, cóctel) y <strong>AV</strong> (proyector, sonido, micrófono).</li>
-  <li><strong>Apoyos para equipos:</strong> maleteros, <em>hospitality desk</em>, snacks nocturnos
-      <!-- Nota de coherencia con exclusiones previas -->
-      <span class="small">(salón de fisioterapia o <em>late check-out</em> garantizado: no incluidos por defecto; se pueden valorar como extra bajo disponibilidad).</span></li>
-  <li><strong>Facturación:</strong> factura única o separada y condiciones de pago/cancelación.</li>
-</ul>
-
-<div class="note" style="margin:10px 0"><strong>¿Pequeños grupos?</strong> Pídenos información y cuéntanos tus necesidades: armamos propuestas ágiles y ajustadas (habitaciones, horarios y menús adaptados).</div><div class="btnrow">
-  <a class="btn" href="mailto:info@hotelguadiana.es">Contactar Guadiana</a>
-  <a class="btn" href="mailto:info@encumbria.es">Contactar Cumbria</a>
-</div>
-<div class="small" style="margin-top:8px">Toledo + Puy du Fou: excursión desde Ciudad Real (no incluido). Podemos asesorar horarios y logística.</div>
-</div></div></section>
-
-<footer class="footer">Hoteles de Calidad en Ciudad Real — Sercotel Guadiana & Cumbria Spa & Hotel<br><a href="contactos.html" style="color:#a9a49a;font-size:.8rem;text-decoration:none">Panel de azafata</a></footer>
+<footer class="footer">
+  <div class="wrap">
+    <span>Hoteles de Calidad en Ciudad Real — Sercotel Guadiana &amp; Cumbria Spa &amp; Hotel</span>
+    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a><span>v1.7.0 · 27/Nov/26</span></span>
+  </div>
+</footer>
 
 </body>
 </html>
