@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.8.0">
+<html lang="es" data-version="v1.9.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Administración · Workshop v1.8.0</title>
+<title>Administración · Workshop v1.9.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 
@@ -219,7 +219,12 @@ textarea{min-height:92px;resize:vertical}
 .linkrow{display:flex;gap:8px;align-items:center}
 .linkrow input{flex:1;font-size:.84rem;padding:9px 12px;background:#faf8f3;color:#3b3d40}
 .evcard .lbl{margin-bottom:6px}
-.evcard .chips label{padding:7px 12px;font-size:.86rem}
+.assigned{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.apill{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);border:1px solid #cfe0cb;color:var(--green);font-weight:700;font-size:.88rem;border-radius:999px;padding:6px 6px 6px 12px}
+.apill button{border:0;background:#fff;color:var(--green);width:22px;height:22px;border-radius:50%;cursor:pointer;font-weight:800;line-height:1}
+.apill button:hover{background:var(--hot);color:#fff}
+.assigned select{width:auto;padding:7px 12px;font-size:.88rem;border-radius:999px;border-style:dashed;border-color:var(--gold);color:var(--gold);font-weight:700;background:#fff}
+.noassign{font-size:.86rem;color:#8a5a00;background:#fff1d6;border-radius:8px;padding:6px 10px}
 .evcard .foot{display:flex;gap:10px;align-items:center;font-size:.86rem;color:var(--muted)}
 .evcard .foot .btn{margin-left:auto}
 .modal{position:fixed;inset:0;background:rgba(20,24,20,.45);display:grid;place-items:center;z-index:150;padding:20px}
@@ -244,7 +249,7 @@ textarea{min-height:92px;resize:vertical}
     </div>
     <div class="titlebox">
       <div class="t">
-        <div class="eyebrow">Administración · v1.8.0</div>
+        <div class="eyebrow">Administración · v1.9.0</div>
         <h1>Equipo y contactos</h1>
         <p>Crea cuentas, asigna roles y revisa la captación del workshop.</p>
       </div>
@@ -264,7 +269,7 @@ textarea{min-height:92px;resize:vertical}
       <div class="evlist" id="evList"><div class="small">Cargando…</div></div>
       <aside class="side">
         <h3>Nuevo evento</h3>
-        <p>Cada evento tiene su propio enlace de captación. Ábrelo en la tablet del stand: no pide contraseña.</p>
+        <p>Los eventos <b>activos</b> aparecen solos en la página de captación, sin contraseña. Añade a cada evento sus azafatas.</p>
         <form id="evForm" novalidate autocomplete="off">
           <div class="row"><div><label for="evNombre">Nombre <span class="req">*</span></label><input type="text" id="evNombre" placeholder="Ej.: Workshop Madrid" /></div></div>
           <div class="row c2"><div><label for="evFecha">Fecha</label><input type="text" id="evFecha" placeholder="dd/mm/aaaa" inputmode="numeric" /></div><div><label for="evLugar">Lugar</label><input type="text" id="evLugar" placeholder="Ej.: IFEMA" /></div></div>
@@ -575,18 +580,20 @@ textarea{min-height:92px;resize:vertical}
     box.innerHTML = eventos.map(function(e){
       var n = contactosStats.filter(function(c){ return c.evento_id === e.id; }).length;
       var link = captureLink(e.codigo);
-      var chips = azafatas.length ? azafatas.map(function(p){
-        var on = asignaciones.some(function(a){ return a.evento_id === e.id && a.email === p.email; });
-        var id = 'as_' + e.id.slice(0,8) + '_' + p.email.replace(/[^a-z0-9]/gi,'');
-        return '<input type="checkbox" id="' + id + '" data-act="asignar" data-email="' + esc(p.email) + '"' + (on ? ' checked' : '') + (p.activo ? '' : ' disabled') + '><label for="' + id + '">' + esc(p.nombre || p.email) + '</label>';
-      }).join('') : '<span class="small">No hay azafatas en el equipo. Añádelas en la pestaña Equipo.</span>';
+      var asg = azafatas.filter(function(p){ return asignaciones.some(function(a){ return a.evento_id === e.id && a.email === p.email; }); });
+      var libres = azafatas.filter(function(p){ return p.activo && asg.indexOf(p) < 0; });
+      var chips = (asg.length ? asg.map(function(p){
+          return '<span class="apill">' + esc(p.nombre || p.email) + '<button type="button" data-act="quitar" data-email="' + esc(p.email) + '" title="Quitar del evento" aria-label="Quitar a ' + esc(p.nombre || p.email) + '">×</button></span>';
+        }).join('') : '<span class="noassign">⚠ Sin azafatas asignadas</span>') +
+        (libres.length ? '<select data-act="anadir" aria-label="Añadir azafata"><option value="">＋ Añadir azafata…</option>' + libres.map(function(p){ return '<option value="' + esc(p.email) + '">' + esc(p.nombre || p.email) + '</option>'; }).join('') + '</select>'
+                       : (azafatas.length ? '' : '<span class="small">Primero crea azafatas en la pestaña Equipo.</span>'));
       return '<article class="evcard' + (e.activo ? '' : ' off') + '" data-id="' + esc(e.id) + '">' +
         '<div class="eh"><div><div class="nm">' + esc(e.nombre) + '</div><div class="meta">' + esc([fmtDay(e.fecha), e.lugar].filter(Boolean).join(' · ') || 'Sin fecha') + '</div></div>' +
         '<div class="cnt"><b>' + n + '</b>contactos</div></div>' +
         '<div class="eb">' +
-          '<div><span class="lbl">Enlace de captación (sin contraseña)</span><div class="linkrow"><input type="text" readonly value="' + esc(link) + '" aria-label="Enlace de captación" />' +
+          '<div><span class="lbl">Enlace directo (opcional: la captación ya muestra los eventos activos sola)</span><div class="linkrow"><input type="text" readonly value="' + esc(link) + '" aria-label="Enlace de captación" />' +
             '<button class="btn sm" type="button" data-act="copiar" data-link="' + esc(link) + '">Copiar</button><a class="btn sm" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir</a></div></div>' +
-          '<div><span class="lbl">Azafatas asignadas</span><div class="chips">' + chips + '</div></div>' +
+          '<div><span class="lbl">Azafatas de este evento</span><div class="assigned">' + chips + '</div></div>' +
           '<div class="foot"><label class="switch"><input type="checkbox" data-act="activo"' + (e.activo ? ' checked' : '') + ' aria-label="Evento activo" /><span></span></label>' +
             '<span>' + (e.activo ? 'Activo: se pueden captar contactos' : 'Cerrado: el enlace ya no admite contactos') + '</span>' +
             (n ? '' : '<button class="btn sm icon danger" type="button" data-act="borrar" title="Eliminar evento" aria-label="Eliminar evento">🗑</button>') +
@@ -597,6 +604,12 @@ textarea{min-height:92px;resize:vertical}
   $('evList').addEventListener('click', async function(e){
     var btn = e.target.closest('button[data-act]'); if(!btn) return;
     var card = btn.closest('.evcard'), id = card.getAttribute('data-id');
+    if(btn.getAttribute('data-act') === 'quitar'){
+      var em = btn.getAttribute('data-email'); btn.disabled = true;
+      var rq = await sb.from('equipo_eventos').delete().eq('email', em).eq('evento_id', id);
+      toast(rq.error ? 'No se pudo quitar' : 'Azafata quitada del evento');
+      await loadEventos(); renderEventos(); return;
+    }
     if(btn.getAttribute('data-act') === 'copiar'){
       var link = btn.getAttribute('data-link');
       if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast('Enlace copiado'); }, function(){ toast('No se pudo copiar'); });
@@ -615,11 +628,10 @@ textarea{min-height:92px;resize:vertical}
     if(act === 'activo'){
       r = await sb.from('eventos').update({ activo: el.checked }).eq('id', id);
       if(!r.error) toast(el.checked ? 'Evento activado' : 'Evento cerrado');
-    } else if(act === 'asignar'){
-      var email = el.getAttribute('data-email');
-      r = el.checked ? await sb.from('equipo_eventos').insert({ email: email, evento_id: id })
-                     : await sb.from('equipo_eventos').delete().eq('email', email).eq('evento_id', id);
-      if(!r.error) toast(el.checked ? 'Azafata asignada' : 'Azafata quitada');
+    } else if(act === 'anadir'){
+      if(!el.value){ el.disabled = false; return; }
+      r = await sb.from('equipo_eventos').insert({ email: el.value, evento_id: id });
+      if(!r.error) toast('Azafata añadida al evento');
     }
     if(r && r.error) toast('No se pudo guardar el cambio');
     await loadEventos(); renderEventos();

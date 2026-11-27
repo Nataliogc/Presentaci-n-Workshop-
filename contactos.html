@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.8.0">
+<html lang="es" data-version="v1.9.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Captación de contactos · Workshop v1.8.0</title>
+<title>Captación de contactos · Workshop v1.9.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 
@@ -196,7 +196,7 @@ textarea{min-height:92px;resize:vertical}
     </div>
     <div class="titlebox">
       <div class="t">
-        <div class="eyebrow">Panel de azafata · v1.8.0</div>
+        <div class="eyebrow">Panel de azafata · v1.9.0</div>
         <h1>Captación de contactos</h1>
         <p id="headSub">Registra cada visita al stand.</p>
         <div class="evbadge" id="evBadge" hidden>📍 <span id="evBadgeName"></span></div>
@@ -217,9 +217,12 @@ textarea{min-height:92px;resize:vertical}
       <label for="eventoSel">Evento</label>
       <div class="evfixed" id="evFixed" hidden><span>📍</span><b id="evFixedName"></b></div>
       <select id="eventoSel" hidden></select>
-      <div class="evfixed" id="evNone"><span>Abre el enlace del evento o entra con tu usuario</span></div>
+      <div class="evfixed" id="evNone"><span>Cargando eventos…</span></div>
     </div>
-    <div><label for="atendido">Atendido por</label><input type="text" id="atendido" placeholder="Nombre de la azafata" /></div>
+    <div><label for="atendidoSel">Atendido por</label>
+      <select id="atendidoSel"><option value="">—</option></select>
+      <input type="text" id="atendido" placeholder="Nombre de quien atiende" hidden style="margin-top:8px" />
+    </div>
     <div class="sync" id="sync" role="status"><span class="dot"></span><span id="syncText">Preparando…</span></div>
   </div>
 
@@ -418,43 +421,84 @@ textarea{min-height:92px;resize:vertical}
   var estLabel = {pendiente:'Pendiente', contactado:'Contactado', cerrado:'Cerrado'};
   function eventName(id){ var e = eventos.find(function(x){ return x.id === id; }); return e ? e.nombre : ''; }
 
-  // ---------- evento activo ----------
-  function setEvent(code, name){
-    currentCode = code || ''; currentName = name || '';
-    if(currentCode){ prefs.lastCode = currentCode; if(currentName) prefs.eventNames[currentCode] = currentName; savePrefs(); }
-    renderEvent();
+  // ---------- evento activo (automático) ----------
+  var capEvents = Array.isArray(prefs.capEvents) ? prefs.capEvents : []; // copia para poder captar sin red
+  prefs.atendidoPorEvento = prefs.atendidoPorEvento || {};
+  function evLabel(e){ return e.nombre + (e.fecha ? ' · ' + fmtDay(e.fecha) : '') + (e.lugar ? ' · ' + e.lugar : ''); }
+  function capEvent(code){ return capEvents.find(function(e){ return e.codigo === code; }); }
+
+  function setEvent(code){
+    var e = capEvent(code);
+    currentCode = e ? e.codigo : '';
+    currentName = e ? evLabel(e) : '';
+    if(currentCode){ prefs.lastCode = currentCode; savePrefs(); }
+    renderEvent(); renderAtendido();
   }
   function renderEvent(){
     var hasCode = !!currentCode;
-    var useSelect = !!user && !urlCode && eventos.length > 0;
+    var useSelect = !urlCode && capEvents.length > 1;
     $('eventoSel').hidden = !useSelect;
     $('evFixed').hidden = useSelect || !hasCode;
     $('evNone').hidden = useSelect || hasCode;
-    $('evFixedName').textContent = currentName || 'Evento';
-    $('evBadge').hidden = !hasCode || !currentName;
+    $('evFixedName').textContent = currentName;
+    $('evBadge').hidden = !hasCode;
     $('evBadgeName').textContent = currentName;
-    $('f').hidden = !hasCode; $('formBlocked').hidden = hasCode;
+    if(!editId){ $('f').hidden = !hasCode; $('formBlocked').hidden = hasCode; }
     if(useSelect) $('eventoSel').value = currentCode;
   }
+  function renderAtendido(){
+    var e = capEvent(currentCode), names = e ? (e.azafatas || []) : [];
+    var sel = $('atendidoSel');
+    var saved = prefs.atendidoPorEvento[currentCode] || '';
+    sel.innerHTML = (names.length ? '<option value="">Elige azafata…</option>' : '<option value="">Sin azafatas asignadas</option>') +
+      names.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('') +
+      '<option value="__otra">Otra persona…</option>';
+    if(saved && names.indexOf(saved) > -1){ sel.value = saved; $('atendido').hidden = true; $('atendido').value = saved; }
+    else if(saved){ sel.value = '__otra'; $('atendido').hidden = false; $('atendido').value = saved; }
+    else if(names.length === 1){ sel.value = names[0]; $('atendido').hidden = true; $('atendido').value = names[0]; }
+    else { sel.value = ''; $('atendido').hidden = true; $('atendido').value = ''; }
+  }
+  $('atendidoSel').addEventListener('change', function(){
+    var otra = this.value === '__otra';
+    $('atendido').hidden = !otra;
+    $('atendido').value = otra ? '' : this.value;
+    if(otra) $('atendido').focus();
+    prefs.atendidoPorEvento[currentCode] = otra ? '' : this.value; savePrefs();
+  });
+  $('atendido').addEventListener('change', function(){ prefs.atendidoPorEvento[currentCode] = this.value.trim(); savePrefs(); });
 
-  async function loadPublicEvent(){
-    if(!urlCode) return;
-    var res = await sb.rpc('evento_publico', { p_codigo: urlCode });
-    if(res.error){ setSync(); return; } // sin red: usamos el nombre guardado
-    var ev = (res.data || [])[0];
-    if(!ev){
-      currentCode = ''; renderEvent();
-      $('formBlocked').querySelector('.big').textContent = 'Enlace no válido';
-      $('formBlocked').querySelector('p').textContent = 'Este evento no existe o ya no está activo. Pide a administración el enlace correcto.';
+  async function loadCaptureEvents(){
+    var res = await sb.rpc('eventos_captacion');
+    if(!res.error){ capEvents = res.data || []; prefs.capEvents = capEvents; savePrefs(); }
+    var sel = $('eventoSel');
+    sel.innerHTML = '<option value="">Elige el evento…</option>' + capEvents.map(function(e){ return '<option value="' + esc(e.codigo) + '">' + esc(evLabel(e)) + '</option>'; }).join('');
+    if(urlCode){
+      if(capEvent(urlCode)) setEvent(urlCode);
+      else {
+        currentCode = ''; renderEvent();
+        $('evNone').querySelector('span').textContent = 'Enlace no válido';
+        $('formBlocked').querySelector('.big').textContent = 'Enlace no válido';
+        $('formBlocked').querySelector('p').textContent = 'Este evento no existe o ya está cerrado. Abre la página de captación sin enlace para ver los eventos activos.';
+      }
       return;
     }
-    setEvent(urlCode, ev.nombre + (ev.fecha ? ' · ' + fmtDay(ev.fecha) : ''));
+    if(!capEvents.length){
+      currentCode = ''; renderEvent();
+      $('evNone').querySelector('span').textContent = 'No hay eventos activos';
+      $('formBlocked').querySelector('.big').textContent = 'No hay eventos activos';
+      $('formBlocked').querySelector('p').textContent = 'Administración debe crear o activar un evento para poder captar contactos.';
+      return;
+    }
+    var keep = capEvent(prefs.lastCode) || (capEvents.length === 1 ? capEvents[0] : null);
+    if(keep) setEvent(keep.codigo);
+    else {
+      currentCode = ''; renderEvent();
+      $('formBlocked').querySelector('.big').textContent = 'Elige el evento';
+      $('formBlocked').querySelector('p').textContent = 'Hay varios eventos activos: selecciona arriba en cuál estás.';
+    }
   }
 
-  $('eventoSel').addEventListener('change', function(){
-    var e = eventos.find(function(x){ return x.codigo === this.value; }, this);
-    setEvent(this.value, e ? e.nombre : '');
-  });
+  $('eventoSel').addEventListener('change', function(){ setEvent(this.value); });
 
   // ---------- sincronización ----------
   function setSync(){
@@ -512,8 +556,7 @@ textarea{min-height:92px;resize:vertical}
       if(changed) afterLogin();
     } else {
       rol = null; eventos = []; remote = []; $('adminLink').hidden = true; $('csvBtn').hidden = true; $('csvNote').hidden = true;
-      if(!urlCode){ currentCode = ''; currentName = ''; }
-      renderEvent(); renderRecent();
+      renderRecent();
     }
   });
 
@@ -528,23 +571,8 @@ textarea{min-height:92px;resize:vertical}
     }
     var ev = await sb.from('eventos').select('id, nombre, fecha, lugar, codigo, activo').order('fecha', { ascending:false, nullsFirst:false });
     eventos = ev.data || [];
-    var sel = $('eventoSel'), activos = eventos.filter(function(e){ return e.activo; });
-    sel.innerHTML = '<option value="">Elige un evento…</option>' + activos.map(function(e){ return '<option value="' + esc(e.codigo) + '">' + esc(e.nombre) + (e.fecha ? ' · ' + fmtDay(e.fecha) : '') + '</option>'; }).join('');
     $('fEvento').innerHTML = '<option value="">Todos los eventos</option>' + eventos.map(function(e){ return '<option value="' + esc(e.id) + '">' + esc(e.nombre) + '</option>'; }).join('');
-    $('fEvento').parentNode && ($('fEvento').hidden = eventos.length < 2);
-    if(!urlCode && !activos.length){
-      $('evNone').querySelector('span').textContent = rol === 'azafata'
-        ? 'No tienes eventos asignados. Pide a administración que te asigne uno.'
-        : 'No hay eventos activos. Créalos en Administración → Eventos.';
-      $('formBlocked').querySelector('.big').textContent = 'Sin eventos asignados';
-      $('formBlocked').querySelector('p').textContent = rol === 'azafata'
-        ? 'Cuando administración te asigne un evento podrás captar contactos aquí. También puedes usar el enlace de captación del evento.'
-        : 'Crea un evento en Administración para empezar a captar contactos.';
-    }
-    if(!urlCode){
-      var keep = activos.find(function(e){ return e.codigo === currentCode; }) || (activos.length === 1 ? activos[0] : null);
-      if(keep) setEvent(keep.codigo, keep.nombre); else { currentCode = ''; renderEvent(); }
-    } else renderEvent();
+    $('fEvento').hidden = eventos.length < 2;
     load(); flush();
   }
 
@@ -559,8 +587,6 @@ textarea{min-height:92px;resize:vertical}
   // ---------- formulario ----------
   var form = $('f');
   var textFields = ['nombre','empresa','cargo','email','telefono','tipo','fechas','habitaciones','pax','notas'];
-  $('atendido').value = prefs.atendido || '';
-  $('atendido').addEventListener('change', function(){ prefs.atendido = this.value.trim(); savePrefs(); });
 
   function radioVal(name){ var r = form.querySelector('input[name='+name+']:checked'); return r ? r.value : ''; }
   function setRadio(name, val){ form.querySelectorAll('input[name='+name+']').forEach(function(i){ i.checked = (i.value === val); }); }
@@ -614,11 +640,10 @@ textarea{min-height:92px;resize:vertical}
     var c = readForm();
     var v = validate(c);
     if(v){ $('err').textContent = v.msg; var el = $(v.field); if(el){ el.classList.add('invalid'); el.focus(); } return; }
-    prefs.atendido = c.atendido; savePrefs();
 
     if(editId){
       var row = {
-        atendido: c.atendido || null, nombre: c.nombre, empresa: c.empresa || null, cargo: c.cargo || null,
+        nombre: c.nombre, empresa: c.empresa || null, cargo: c.cargo || null,
         email: c.email || null, telefono: c.telefono || null, tipo: c.tipo || null, hotel: c.hotel || null,
         fechas: c.fechas || null, habitaciones: intOrNull(c.habitaciones), pax: intOrNull(c.pax),
         interes: c.interes, prioridad: c.prioridad, notas: c.notas || null, rgpd: c.rgpd, comercial: c.comercial,
@@ -780,7 +805,7 @@ textarea{min-height:92px;resize:vertical}
   });
 
   renderEvent(); renderRecent(); setSync();
-  loadPublicEvent().then(flush);
+  loadCaptureEvents().then(flush);
 })();
 </script>
 </body>

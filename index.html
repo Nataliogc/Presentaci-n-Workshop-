@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.8.0">
+<html lang="es" data-version="v1.9.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Presentación Workshop v1.8.0 · Hoteles de Calidad en Ciudad Real</title>
+<title>Presentación Workshop v1.9.0 · Hoteles de Calidad en Ciudad Real</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 :root{
@@ -29,8 +29,9 @@ h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2
 /* ---------- navegación ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:10px 24px}
-.nav .brand{display:flex;gap:8px;align-items:center;margin-right:auto;text-decoration:none}
+.nav .brand{display:flex;gap:8px;align-items:center;margin-right:10px;text-decoration:none}
 .nav .brand img{height:36px;object-fit:contain}
+.nav .ver{margin-right:auto;font-size:.76rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border:1px solid #e6d9bf;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .nav .links{display:flex;gap:2px;align-items:center}
 .nav .links a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.92rem;color:#3b3d40;white-space:nowrap}
 .nav .links a:hover{background:var(--gold-soft)}
@@ -38,6 +39,7 @@ h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2
 .nav .cta{margin-left:8px;white-space:nowrap;text-decoration:none;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem}
 .nav .cta:hover{background:#000}
 @media(max-width:900px){.nav .links{display:none}}
+@media(max-width:520px){.nav .vd{display:none}.nav .brand img{height:30px}.nav .cta{padding:8px 12px;font-size:.84rem}}
 
 /* ---------- portada ---------- */
 .hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:620px;color:#fff;overflow:hidden}
@@ -252,6 +254,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <img class="bg" src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" />
       <img class="bc" src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" />
     </a>
+    <span class="ver" title="Versión de la presentación">v1.9.0<span class="vd"> · 27/Nov/26</span></span>
     <div class="links">
       <a href="#inicio" data-nav="inicio">Inicio</a>
       <a class="g" href="#guadiana" data-nav="guadiana">Guadiana</a>
@@ -630,7 +633,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
 <footer class="footer">
   <div class="wrap">
     <span>Hoteles de Calidad en Ciudad Real — Sercotel Guadiana &amp; Cumbria Spa &amp; Hotel</span>
-    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a><span>v1.8.0 · 27/Nov/26</span></span>
+    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a><span>v1.9.0 · 27/Nov/26</span></span>
   </div>
 </footer>
 
