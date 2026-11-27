@@ -179,6 +179,20 @@ td.max{color:var(--c);font-weight:800}
 .toledo p{margin:0 0 8px;color:#e4e1da;font-size:.97rem}
 .toledo p:last-child{margin:0}
 
+/* ---------- colabora ---------- */
+.collab{background:var(--bg)}
+.collab-top{display:grid;gap:24px;margin-bottom:34px}
+@media(min-width:960px){.collab-top{grid-template-columns:1.1fr 1fr;align-items:end}}
+.collab-top .lead{margin:0}
+.collab-grid{display:grid;gap:16px}
+@media(min-width:700px){.collab-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.collab-grid{grid-template-columns:repeat(3,1fr)}}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden;transition:.2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.07)}
+.ccard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gua),var(--cum))}
+.ccard .n{font-family:var(--serif);font-size:1.9rem;color:var(--gold);line-height:1;margin-bottom:10px}
+.ccard h3{margin:0 0 6px;font-size:1.08rem}
+.ccard p{margin:0;color:#4a4c50;font-size:.95rem}
 /* ---------- contacto ---------- */
 .contact{background:linear-gradient(135deg,#1b2a1a,#16181a 60%,#13292e);color:#fff}
 .contact .grid{display:grid;gap:40px}
@@ -188,7 +202,8 @@ td.max{color:var(--c);font-weight:800}
 .contact p{color:#d6d8d4}
 .checklist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
 .checklist li{display:flex;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:.95rem;color:#e7e8e4}
-.checklist li b{color:#fff}
+.checklist li b{color:#fff;font-size:1rem}
+.contact .tagline{font-family:var(--serif);font-size:1.35rem;font-style:italic;color:#ecdcb9;margin:24px 0 0}
 .checklist .k{color:#ecdcb9;font-weight:800;flex:none}
 .cbox{background:#fff;color:var(--ink);border-radius:20px;padding:26px;align-self:start}
 .cbox h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0 0 6px}
@@ -260,6 +275,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <a class="g" href="#guadiana" data-nav="guadiana">Guadiana</a>
       <a class="c" href="#cumbria" data-nav="cumbria">Cumbria</a>
       <a href="#provincia">Provincia</a>
+      <a href="#colabora">Colabora</a>
       <a href="#contacto">Contacto</a>
     </div>
     <a class="cta" href="contactos.html">＋ Captar contacto</a>
@@ -596,25 +612,47 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
   </div>
 </section>
 
+<!-- ===================== COLABORA ===================== -->
+<section class="section collab" id="colabora" data-view="inicio">
+  <div class="wrap">
+    <div class="collab-top">
+      <div>
+        <div class="eyebrow">Creemos nuevas oportunidades juntos</div>
+        <h2 class="title">Cuéntanos tu próximo proyecto</h2>
+      </div>
+      <p class="lead">¿Estás organizando un circuito turístico, un congreso, un evento deportivo o buscando nuevos colaboradores hoteleros en Castilla-La Mancha? En Sercotel Guadiana y Cumbria Spa &amp; Hotel queremos conocer tus necesidades y explorar nuevas posibilidades de colaboración.</p>
+    </div>
+    <div class="collab-grid">
+      <article class="ccard"><div class="n">01</div><h3>Dos hoteles, más posibilidades</h3><p>Diferentes categorías, instalaciones y servicios para adaptarnos al perfil de tus clientes.</p></article>
+      <article class="ccard"><div class="n">02</div><h3>Cada proyecto es diferente</h3><p>Estudiamos tus necesidades para ofrecerte una propuesta ajustada a tus objetivos y presupuesto.</p></article>
+      <article class="ccard"><div class="n">03</div><h3>Soluciones integrales</h3><p>Alojamiento, restauración, reuniones, eventos y bienestar con una gestión coordinada.</p></article>
+      <article class="ccard"><div class="n">04</div><h3>Abiertos a nuevas colaboraciones</h3><p>Grupos puntuales, circuitos turísticos, series, acuerdos corporativos y programas de colaboración continuada.</p></article>
+      <article class="ccard"><div class="n">05</div><h3>Trato directo y personalizado</h3><p>Un único interlocutor comercial que conoce nuestros hoteles y las posibilidades del destino.</p></article>
+      <article class="ccard"><div class="n">06</div><h3>Relaciones comerciales a largo plazo</h3><p>Queremos convertirnos en tu colaborador hotelero de confianza en Ciudad Real.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== CONTACTO ===================== -->
 <section class="section contact" id="contacto" data-view="inicio">
   <div class="wrap grid">
     <div>
-      <div class="eyebrow">Tu itinerario personalizado</div>
-      <h2 class="title">¿Cómo organizamos tu propuesta?</h2>
-      <p>Indícanos <b>fechas previstas</b>, <b>nº de habitaciones</b> y el <b>perfil del grupo</b> (MICE, deportivo, familiar o cultural). Te enviaremos una propuesta coordinada que combine lo mejor de Guadiana y Cumbria.</p>
+      <div class="eyebrow">Soluciones a medida para cada grupo</div>
+      <h2 class="title">Diseñamos una propuesta adaptada a tus necesidades</h2>
+      <p>Cada grupo tiene sus propias características y objetivos. En Sercotel Guadiana y Cumbria Spa &amp; Hotel coordinamos alojamiento, gastronomía, espacios y servicios complementarios para ofrecerte una solución integral desde un único interlocutor.</p>
       <ul class="checklist">
-        <li><span class="k">01</span><span><b>Bloqueos:</b> tipo y cantidad de habitaciones (individuales, dobles, triples, familiares) y <em>rooming list</em> estimada.</span></li>
-        <li><span class="k">02</span><span><b>Horarios clave:</b> check-in/out, comidas, visitas y show de Puy du Fou (si procede).</span></li>
-        <li><span class="k">03</span><span><b>Dietas y restricciones:</b> vegetarianas, sin gluten, celiaquía…, dentro de nuestra cocina mediterránea elevada.</span></li>
-        <li><span class="k">04</span><span><b>Salas y montaje:</b> formato (teatro, escuela, U, imperial, cóctel) y audiovisuales.</span></li>
-        <li><span class="k">05</span><span><b>Apoyos para equipos:</b> maleteros, <em>hospitality desk</em>, snacks nocturnos. Fisioterapia o <em>late check-out</em> garantizado: no incluidos por defecto, se valoran como extra según disponibilidad.</span></li>
-        <li><span class="k">06</span><span><b>Facturación:</b> factura única o separada y condiciones de pago/cancelación.</span></li>
+        <li><span class="k">01</span><span><b>Alojamiento flexible</b><br>Distribución de habitaciones adaptada a la composición del grupo, gestión de cupos y coordinación de los listados de participantes.</span></li>
+        <li><span class="k">02</span><span><b>Coordinación de horarios e itinerarios</b><br>Planificación de llegadas, salidas, servicios de restauración y actividades externas, adaptándonos al programa previsto por la organización.</span></li>
+        <li><span class="k">03</span><span><b>Gastronomía personalizada</b><br>Propuestas de restauración adaptadas al perfil del grupo, con diferentes regímenes alimenticios, menús especiales y atención a necesidades dietéticas, alergias e intolerancias.</span></li>
+        <li><span class="k">04</span><span><b>Espacios versátiles para reuniones y eventos</b><br>Salones con diferentes capacidades, configuraciones de montaje y equipamiento audiovisual para encuentros profesionales, congresos, presentaciones y celebraciones.</span></li>
+        <li><span class="k">05</span><span><b>Servicios complementarios a medida</b><br>Valoración de necesidades logísticas, atención a equipos deportivos, servicios de bienestar, horarios especiales y otros requerimientos específicos, previa coordinación y según disponibilidad.</span></li>
+        <li><span class="k">06</span><span><b>Gestión comercial centralizada</b><br>Un único interlocutor para coordinar ambos hoteles, facilitar la contratación, gestionar las reservas y establecer las condiciones de pago, cancelación y facturación.</span></li>
       </ul>
+      <p class="tagline">Dos hoteles, un equipo coordinado y una propuesta adaptada a cada grupo.</p>
     </div>
     <div class="cbox">
-      <h3>Hablemos</h3>
-      <p>¿Pequeños grupos? Cuéntanos tus necesidades: armamos propuestas ágiles con habitaciones, horarios y menús adaptados.</p>
+      <h3>Hablemos. Seguro que tenemos mucho que ofrecerte.</h3>
+      <p>No necesitas tener una solicitud cerrada. Contacta con nosotros, cuéntanos tus ideas y exploremos juntos las posibilidades.</p>
       <a class="hotelbtn g" href="mailto:info@hotelguadiana.es">
         <img src="guadiana logo_Página serco.jpg" alt="" />
         <span><b>Contactar Guadiana</b><span>info@hotelguadiana.es</span></span>
@@ -625,7 +663,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <span><b>Contactar Cumbria</b><span>info@encumbria.es</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
-      <p class="small" style="margin:14px 0 0">Toledo + Puy du Fou: excursión desde Ciudad Real (no incluida). Te asesoramos en horarios y logística.</p>
+      <p style="margin:16px 0 0;font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--ink)">Estamos a tu disposición para tu próximo proyecto.</p>
     </div>
   </div>
 </section>
