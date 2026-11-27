@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.9.0">
+<html lang="es" data-version="v2.0.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Administración · Workshop v1.9.0</title>
+<title>Administración · Workshop v2.0.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 
@@ -249,7 +249,7 @@ textarea{min-height:92px;resize:vertical}
     </div>
     <div class="titlebox">
       <div class="t">
-        <div class="eyebrow">Administración · v1.9.0</div>
+        <div class="eyebrow">Administración · v2.0.0</div>
         <h1>Equipo y contactos</h1>
         <p>Crea cuentas, asigna roles y revisa la captación del workshop.</p>
       </div>
@@ -327,9 +327,9 @@ textarea{min-height:92px;resize:vertical}
       <div class="kpi"><b id="kTotal">0</b><span>Contactos</span></div>
       <div class="kpi"><b id="kHoy">0</b><span>Hoy</span></div>
       <div class="kpi hot"><b id="kHot">0</b><span>Calientes</span></div>
-      <div class="kpi"><b id="kPend">0</b><span>Pendientes</span></div>
-      <div class="kpi"><b id="kCont">0</b><span>Contactados</span></div>
-      <div class="kpi"><b id="kCerr">0</b><span>Cerrados</span></div>
+      <div class="kpi"><b id="kPend">0</b><span>Nuevos sin contactar</span></div>
+      <div class="kpi"><b id="kCont">0</b><span>En curso</span></div>
+      <div class="kpi"><b id="kCerr">0</b><span>Ganados</span></div>
     </div>
     <div class="bars">
       <div><h3>Por persona que atendió</h3><div id="byWho"></div></div>
@@ -663,8 +663,8 @@ textarea{min-height:92px;resize:vertical}
     $('kHoy').textContent = cs.filter(function(c){ return sameDay(c.creado); }).length;
     $('kHot').textContent = cs.filter(function(c){ return c.prioridad === 'caliente'; }).length;
     $('kPend').textContent = cs.filter(function(c){ return c.estado === 'pendiente'; }).length;
-    $('kCont').textContent = cs.filter(function(c){ return c.estado === 'contactado'; }).length;
-    $('kCerr').textContent = cs.filter(function(c){ return c.estado === 'cerrado'; }).length;
+    $('kCont').textContent = cs.filter(function(c){ return ['contactado','propuesta','negociacion'].indexOf(c.estado) > -1; }).length;
+    $('kCerr').textContent = cs.filter(function(c){ return c.estado === 'ganado'; }).length;
     var w = {}, ev = {};
     cs.forEach(function(c){ var a = c.atendido || 'Sin indicar'; w[a] = (w[a]||0) + 1; var e = evName(c.evento_id) || 'Sin evento'; ev[e] = (ev[e]||0) + 1; });
     bars($('byWho'), w); bars($('byEvent'), ev);

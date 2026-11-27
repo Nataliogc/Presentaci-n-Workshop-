@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.9.0">
+<html lang="es" data-version="v2.0.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Presentación Workshop v1.9.0 · Hoteles de Calidad en Ciudad Real</title>
+<title>Presentación Workshop v2.0.0 · Hoteles de Calidad en Ciudad Real</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 :root{
@@ -29,9 +29,9 @@ h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2
 /* ---------- navegación ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:10px 24px}
-.nav .brand{display:flex;gap:8px;align-items:center;margin-right:10px;text-decoration:none}
+.nav .brand{display:flex;gap:8px;align-items:center;margin-right:auto;text-decoration:none}
 .nav .brand img{height:36px;object-fit:contain}
-.nav .ver{margin-right:auto;font-size:.76rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border:1px solid #e6d9bf;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ver{position:fixed;right:10px;bottom:10px;z-index:60;font-size:.68rem;font-weight:700;color:var(--muted);background:rgba(255,255,255,.85);border:1px solid var(--line);padding:2px 8px;border-radius:999px;pointer-events:none}
 .nav .links{display:flex;gap:2px;align-items:center}
 .nav .links a{text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:.92rem;color:#3b3d40;white-space:nowrap}
 .nav .links a:hover{background:var(--gold-soft)}
@@ -109,18 +109,21 @@ h2.title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.2vw,2
 .chapter{--c:var(--gua);--c2:var(--gua-2);--soft:var(--gua-soft)}
 .chapter.cumbria{--c:var(--cum);--c2:var(--cum-2);--soft:var(--cum-soft)}
 .ch-head{background:var(--c);color:#fff;position:relative;overflow:hidden}
-.ch-head::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
-.ch-head .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-top:44px;padding-bottom:44px;position:relative;z-index:1}
-.ch-head .logo{background:#fff;border-radius:16px;padding:10px 14px}
-.ch-head .logo img{height:58px;object-fit:contain}
-.ch-head .t{flex:1;min-width:260px}
-.ch-head .num{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,.7)}
-.ch-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,2.9rem);margin:2px 0 4px}
-.ch-head p{margin:0;color:rgba(255,255,255,.82);font-size:1.05rem}
-.ch-facts{display:flex;gap:10px;flex-wrap:wrap}
-.ch-facts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;min-width:110px}
-.ch-facts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1}
-.ch-facts span{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+.ch-head::after{content:"";position:absolute;right:-120px;top:-160px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+.ch-head .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-top:16px;padding-bottom:16px;position:relative;z-index:1}
+.ch-head .logo{background:#fff;border-radius:12px;padding:6px 10px}
+.ch-head .logo img{height:36px;object-fit:contain}
+.ch-head .t{flex:1;min-width:220px}
+.ch-head .num{display:none}
+.ch-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.2vw,1.8rem);margin:0;line-height:1.15}
+.ch-head p{margin:0;color:rgba(255,255,255,.8);font-size:.9rem}
+.ch-facts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ch-facts div,.ch-facts a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:6px 12px;display:flex;align-items:baseline;gap:6px;text-decoration:none;color:inherit;white-space:nowrap}
+.ch-facts a{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45)}
+.ch-facts a:hover{background:rgba(255,255,255,.3)}
+.ch-facts a.web{background:#fff;color:var(--c);font-weight:800;font-size:.85rem}
+.ch-facts b{font-family:var(--serif);font-weight:400;font-size:1.2rem;line-height:1}
+.ch-facts span{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.8)}
 .video{background:#000}
 .video video{width:100%;max-height:78vh;display:block;margin:0 auto;background:#000}
 .ch-body{padding:60px 0 20px}
@@ -253,6 +256,12 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
 .hotelcta a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .backhome{display:inline-flex;margin-top:28px;color:var(--muted);text-decoration:none;font-weight:600}
 .backhome:hover{color:var(--ink)}
+.sello{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:24px;max-width:520px}
+.sello img{height:58px;width:auto}
+.sello span{font-size:.88rem;color:#4a4c50}
+.sello b{display:block;color:var(--ink)}
+.footer .sicted{background:#fff;border-radius:8px;padding:4px 6px;display:inline-flex}
+.footer .sicted img{height:34px;width:auto}
 .footer{background:#111;color:#9a9890;font-size:.86rem;padding:24px 0}
 .footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .footer .v{margin-left:auto;display:flex;gap:14px;align-items:center}
@@ -269,7 +278,6 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <img class="bg" src="guadiana logo_Página serco.jpg" alt="Sercotel Guadiana" />
       <img class="bc" src="hotelcumbria logo.jpg" alt="Cumbria Spa &amp; Hotel" />
     </a>
-    <span class="ver" title="Versión de la presentación">v1.9.0<span class="vd"> · 27/Nov/26</span></span>
     <div class="links">
       <a href="#inicio" data-nav="inicio">Inicio</a>
       <a class="g" href="#guadiana" data-nav="guadiana">Guadiana</a>
@@ -344,9 +352,9 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <h3>Sercotel Guadiana</h3>
         <div class="tag">Elígelo cuando prestigio, ubicación y gastronomía no son negociables.</div>
         <ul>
-          <li>A 7 minutos a pie de la Plaza Mayor</li>
+          <li>A 600 m del centro histórico y a menos de 10 min en coche del AVE</li>
           <li>6 salones icónicos, hasta 800 personas en teatro</li>
-          <li>Piscina climatizada interior</li>
+          <li>Piscina cubierta en invierno y exterior en verano · parking gratuito</li>
           <li>Cocina manchega de autor para banquetes</li>
           <li>Suites ejecutivas, triples y familiares</li>
         </ul>
@@ -355,14 +363,16 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
         <h3>Cumbria Spa &amp; Hotel</h3>
         <div class="tag">Elígelo para máxima funcionalidad, espacio y recuperación.</div>
         <ul>
-          <li>Spa y gimnasio como eje de la estancia</li>
+          <li>Spa Cumbria Bienestar y sala fitness de 200 m²</li>
           <li>5 salas multiusos para briefings y reuniones</li>
           <li>Junior Suites y triples amplias</li>
           <li>Menús de grupo a horario, veggie y sin gluten</li>
-          <li>Acceso y maniobra sencillos para autobuses</li>
+          <li>Pista de pádel, piscina exterior y fácil acceso para autobuses</li>
         </ul>
       </div>
     </div>
+
+    <div class="sello"><img src="compromiso-calidad-turistica.jpg" alt="Compromiso de Calidad Turística" loading="lazy" /><span><b>Compromiso de Calidad Turística</b></span></div>
 
     <div class="note" style="margin-top:24px">
       <span class="i" aria-hidden="true">ℹ️</span>
@@ -384,8 +394,9 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <div class="ch-facts">
         <div><b>108</b><span>Habitaciones</span></div>
         <div><b>6</b><span>Salones</span></div>
-        <div><b>7′</b><span>A pie de la Plaza Mayor</span></div>
-        <a href="#tarifas-guadiana" style="text-decoration:none;color:inherit;display:block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 16px"><b style="display:block;font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1">26,75 €</b><span style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.85)">Tarifas 2027 · desde, por persona →</span></a>
+        <div><b>600 m</b><span>del centro histórico</span></div>
+        <a href="#tarifas-guadiana" title="Ver tarifas orientativas 2027"><span>Tarifas 2027 desde</span><b>26,75 €</b><span>/pers.</span></a>
+        <a class="web" href="https://www.sercotelhoteles.com/es/hotel-guadiana" target="_blank" rel="noopener">Web oficial ↗</a>
       </div>
     </div>
   </div>
@@ -399,17 +410,18 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
     <div class="wrap">
       <div class="ch-intro">
         <div>
-          <div class="eyebrow">La base perfecta para el éxito y la cultura</div>
-          <h3>Donde la elegancia ejecutiva se encuentra con la mejor ubicación</h3>
-          <p>A solo <b>7 minutos a pie de la Plaza Mayor</b>, el Sercotel Guadiana convierte cada agenda en una experiencia fluida: negocios con estilo, cultura sin prisas.</p>
-          <div class="closing"><b>El Sercotel Guadiana</b> es tu elección cuando <b>prestigio, ubicación y gastronomía</b> no son negociables. Aquí, cada detalle trabaja para tu objetivo.</div>
+          <div class="eyebrow">Sercotel Guadiana · 4 estrellas</div>
+          <h3>Elegancia, confort y ubicación perfecta</h3>
+          <p>Descubre el hotel Sercotel Guadiana, tu refugio de comodidad y estilo en Ciudad Real. Situado a solo <b>600 metros del centro histórico</b> y a menos de <b>10 minutos en coche de la estación AVE</b>, nuestro hotel de 4 estrellas combina tradición y modernidad para ofrecerte una experiencia única.</p>
+          <p>Disfruta de habitaciones amplias y luminosas, decoradas con maderas nobles y equipadas con WiFi gratuito, bañeras de hidromasaje en algunas categorías y detalles pensados para tu bienestar. Relájate en nuestra <b>piscina (cubierta en invierno y exterior en verano)</b>, mantén tu rutina en el gimnasio totalmente equipado y saborea la gastronomía local en nuestro restaurante <b>El Rincón de Cervantes</b>.</p>
+          <div class="closing">¿Viajas por negocios? Contamos con <b>salones versátiles y un Centro de Empresas</b> para reuniones y eventos. Aparca sin preocupaciones en nuestro <b>parking gratuito</b> y empieza el día con energía gracias a nuestro desayuno buffet. Todo lo que necesitas para una estancia perfecta, lo encontrarás aquí.</div>
         </div>
         <div class="feats">
           <div class="feat"><span class="ic" aria-hidden="true">📍</span><div><b>Ubicación de oro, eficiencia real</b><span>El corazón de la ciudad a tu ritmo.</span></div></div>
-          <div class="feat"><span class="ic" aria-hidden="true">🏛️</span><div><b>Estilo ejecutivo y confort superior</b><span>Imagen corporativa impecable, salones icónicos y piscina climatizada interior.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🏛️</span><div><b>Estilo ejecutivo y confort superior</b><span>Imagen corporativa impecable, salones icónicos, Centro de Empresas y piscina cubierta en invierno y exterior en verano.</span></div></div>
           <div class="feat"><span class="ic" aria-hidden="true">🍷</span><div><b>Gastronomía como evento</b><span>Cocina mediterránea elevada y manchega de autor para banquetes y menús de grupo.</span></div></div>
           <div class="feat"><span class="ic" aria-hidden="true">🛏️</span><div><b>Versatilidad que cierra grupos</b><span>Dobles, triples, familiares y suites ejecutivas.</span></div></div>
-          <div class="feat"><span class="ic" aria-hidden="true">🚌</span><div><b>Logística sin preocupaciones</b><span>Aparcamiento de autobuses cercano y recogida/llegada en puerta.</span></div></div>
+          <div class="feat"><span class="ic" aria-hidden="true">🚌</span><div><b>Logística sin preocupaciones</b><span>Parking gratuito, aparcamiento de autobuses cercano y recogida/llegada en puerta.</span></div></div>
         </div>
       </div>
 
@@ -463,6 +475,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <div class="hotelcta">
         <div class="t"><h3>¿Organizamos tu evento en el Guadiana?</h3><p>Cuéntanos fechas, habitaciones y tipo de grupo y te enviamos propuesta.</p></div>
         <a href="mailto:info@hotelguadiana.es">Contactar Guadiana</a>
+        <a class="ghost" href="https://www.sercotelhoteles.com/es/hotel-guadiana" target="_blank" rel="noopener">Web oficial ↗</a>
         <a class="ghost" href="Dimension Salones Hotel Guadiana.pdf" target="_blank" rel="noopener">Dossier de salones</a>
       </div>
       <a class="backhome" href="#inicio">← Volver al inicio</a>
@@ -483,8 +496,9 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <div class="ch-facts">
         <div><b>59</b><span>Habitaciones</span></div>
         <div><b>5</b><span>Salas</span></div>
-        <div><b>Spa</b><span>Y gimnasio</span></div>
-        <a href="#tarifas-cumbria" style="text-decoration:none;color:inherit;display:block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 16px"><b style="display:block;font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1">28,17 €</b><span style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.85)">Tarifas 2027 · desde, por persona →</span></a>
+        <div><b>Spa</b><span>y fitness 200 m²</span></div>
+        <a href="#tarifas-cumbria" title="Ver tarifas orientativas 2027"><span>Tarifas 2027 desde</span><b>28,17 €</b><span>/pers.</span></a>
+        <a class="web" href="https://www.cumbriahotel.es/" target="_blank" rel="noopener">Web oficial ↗</a>
       </div>
     </div>
   </div>
@@ -498,10 +512,11 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
     <div class="wrap">
       <div class="ch-intro">
         <div>
-          <div class="eyebrow">Recarga de energía y operaciones impecables para equipos</div>
-          <h3>La base funcional perfecta para equipos y turismo activo</h3>
-          <p>En el Cumbria Spa &amp; Hotel el bienestar y la logística trabajan juntos para que tu grupo esté siempre en su mejor forma.</p>
-          <div class="closing"><b>Cumbria Spa &amp; Hotel</b> es tu elección para máxima <b>funcionalidad</b>, <b>espacio</b> y <b>enfoque en la recuperación</b>.</div>
+          <div class="eyebrow">Cumbria Spa &amp; Hotel</div>
+          <h3>Una escapada para relajarse y empaparse de historia desde este hotel de aire contemporáneo en Ciudad Real</h3>
+          <p>A tan solo un paseo del centro histórico de Ciudad Real, vas a poder disfrutar de todo un viaje en el tiempo con escala en el futuro. Es Cumbria Spa &amp; Hotel, un singular <b>edificio de planta circular</b> que desprende estilo y confort. Sus interiores te sorprenderán por su amplitud y verticalidad, amparados bajo una <b>gran cúpula central</b>. En sus rincones encontrarás pequeños guiños a sus formas redondeadas en un ambiente que invita al relax. Sus habitaciones son tranquilas y luminosas, de proporciones generosas, ambiente cálido y un mobiliario sencillo a la par que elegante.</p>
+          <p>La joya escondida de este vistoso alojamiento es su spa. En <b>Cumbria Bienestar</b> podrás ponerte a punto en una gran piscina de hidromasaje, recorrer un circuito termal, detenerte en la sauna y desconectar del mundo en su zona de relajación. Cuídate por dentro y por fuera eligiendo entre una amplia carta de tratamientos faciales y ejercítate disfrutando de los <b>200 metros cuadrados de su sala fitness</b>. Ya en el exterior, cuentas con <b>pista de pádel y piscina</b>.</p>
+          <div class="closing">Cuando llegue la hora de reponer fuerzas, Cumbria Spa &amp; Hotel seguirá mimándote con los menús de corte mediterráneo de su restaurante. <b>Literalmente, una estancia redonda.</b></div>
         </div>
         <div class="feats">
           <div class="feat"><span class="ic" aria-hidden="true">💆</span><div><b>Wellness como misión</b><span>Spa y gimnasio como eje: recuperación y reset diario para equipos deportivos o producciones largas.</span></div></div>
@@ -560,6 +575,7 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
       <div class="hotelcta">
         <div class="t"><h3>¿Organizamos tu estancia en el Cumbria?</h3><p>Cuéntanos fechas, habitaciones y tipo de grupo y te enviamos propuesta.</p></div>
         <a href="mailto:info@encumbria.es">Contactar Cumbria</a>
+        <a class="ghost" href="https://www.cumbriahotel.es/" target="_blank" rel="noopener">Web oficial ↗</a>
         <a class="ghost" href="Salones Hotel Cumbria.pdf" target="_blank" rel="noopener">Dossier de salas</a>
       </div>
       <a class="backhome" href="#inicio">← Volver al inicio</a>
@@ -668,10 +684,13 @@ body[data-current=guadiana] .nav .brand .bc,body[data-current=cumbria] .nav .bra
   </div>
 </section>
 
+<div class="ver" aria-label="Versión">v2.0.0</div>
+
 <footer class="footer">
   <div class="wrap">
+    <span class="sicted"><img src="compromiso-calidad-turistica.jpg" alt="Compromiso de Calidad Turística" loading="lazy" /></span>
     <span>Hoteles de Calidad en Ciudad Real — Sercotel Guadiana &amp; Cumbria Spa &amp; Hotel</span>
-    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a><span>v1.9.0 · 27/Nov/26</span></span>
+    <span class="v"><a href="contactos.html">Panel de azafata</a><a href="admin.html">Administración</a></span>
   </div>
 </footer>
 

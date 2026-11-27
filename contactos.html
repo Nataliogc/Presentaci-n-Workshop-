@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-version="v1.9.0">
+<html lang="es" data-version="v2.0.0">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
-<title>Captación de contactos · Workshop v1.9.0</title>
+<title>Contactos y seguimiento comercial · Workshop v2.0.0</title>
 <link rel="icon" href="Presentacion Workshop.ico" />
 <style>
 
@@ -154,32 +154,169 @@ textarea{min-height:92px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:100;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ---------- v1.8 ---------- */
+/* =================== v2.0 · pantalla completa y seguimiento =================== */
 [hidden]{display:none!important}
+.wrap{max-width:none;padding:0 clamp(16px,2.2vw,36px)}
+.head .bar{padding:12px 0}
+.titlebox{padding:6px 0 22px}
+body.logged .titlebox{padding-bottom:16px}
+body.logged h1{font-size:1.7rem}
 .evbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem;margin-top:10px}
-.evbadge[hidden]{display:none}
 .evfixed{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--gold-soft);font-weight:700}
-.evfixed span{font-weight:500;color:var(--muted);font-size:.88rem}
-.blocked{padding:34px 26px;text-align:center}
-.blocked .big{font-family:var(--serif);font-size:1.45rem;margin-bottom:6px}
-.blocked p{color:var(--muted);margin:0 auto;max-width:420px}
+.evfixed span{font-weight:500;color:var(--muted);font-size:.9rem}
+.session{grid-template-columns:1fr}
+@media(min-width:820px){.session{grid-template-columns:1.2fr 1fr 1.4fr}}
+
+/* ---- modo captación (sin usuario) ---- */
+.guest{display:grid;gap:22px;margin:22px 0 40px}
+@media(min-width:1100px){.guest{grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);align-items:start}}
+@media(min-width:1500px){.guest #f .row.c2{grid-template-columns:repeat(2,1fr)}}
+.blocked{padding:40px 26px;text-align:center}
+.blocked .big{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px}
+.blocked p{color:var(--muted);margin:0 auto;max-width:460px}
 .loginpanel{padding:22px}
 .loginpanel .lp-h{font-family:var(--serif);font-size:1.3rem;margin:0 0 4px}
 .loginpanel p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
 .loginpanel .row{margin-bottom:12px}
 .loginpanel input[type=password]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa}
 .recent{padding:6px 22px 18px}
-.recent h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:10px 0 8px}
 .recent ul{list-style:none;margin:0;padding:0}
 .recent li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:.92rem}
 .recent li:first-child{border-top:0}
 .recent li .t{margin-left:auto;font-size:.8rem;color:var(--muted)}
 .divider{border:0;border-top:1px solid var(--line);margin:0}
-.filters{grid-template-columns:repeat(3,minmax(0,1fr))}
-.filters input{grid-column:1/-1}
-.filters select{width:100%}
-.filters:has(#fEvento[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
-.stats[hidden]{display:none}
+
+/* ---- CRM ---- */
+.crm{margin:18px 0 30px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(6,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;font:inherit;color:inherit;cursor:default}
+button.kpi{cursor:pointer;transition:.15s}
+button.kpi:hover{border-color:var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.06)}
+button.kpi[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1.05}
+.kpi span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.kpi.alert b{color:var(--hot)} .kpi.win b{color:var(--green)} .kpi.money b{color:var(--gold)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.toolbar input[type=search]{flex:1 1 260px;min-width:200px}
+.toolbar select{width:auto;flex:0 0 auto}
+.viewtoggle{display:inline-flex;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:3px}
+.viewtoggle button{font:inherit;font-weight:700;font-size:.88rem;border:0;background:transparent;color:#4a4c50;padding:8px 14px;border-radius:9px;cursor:pointer}
+.viewtoggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.toolbar .spacer{flex:1 1 0}
+
+/* lista + ficha */
+.split{display:grid;gap:18px;align-items:start}
+@media(min-width:1000px){.split{grid-template-columns:minmax(340px,440px) minmax(0,1fr)}}
+.clist{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.clist-h{padding:12px 16px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.clist-b{max-height:calc(100vh - 300px);min-height:300px;overflow:auto}
+.row-c{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;border-left:4px solid transparent}
+.row-c:hover{background:#faf8f3}
+.row-c[aria-selected=true]{background:var(--gold-soft);border-left-color:var(--gold)}
+.row-c .av{width:40px;height:40px;font-size:.85rem}
+.row-c .nm{font-weight:700;line-height:1.25}
+.row-c .sub{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-c .rt{text-align:right;font-size:.76rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.due{font-weight:700;font-size:.74rem;border-radius:999px;padding:2px 8px;background:#eef3ff;color:#29466e;white-space:nowrap}
+.due.today{background:#fff1d6;color:#8a5a00}
+.due.late{background:#fdeceb;color:var(--hot)}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--warm);flex:none}
+.p-caliente .av,.av.p-caliente{background:var(--hot)} .p-frio .av,.av.p-frio{background:var(--cold)}
+
+.st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.st-pendiente{background:#eef3ff;color:#29466e}
+.st-contactado{background:#fff1d6;color:#8a5a00}
+.st-propuesta{background:#f3ecdf;color:#7a5c2e}
+.st-negociacion{background:#efe6f7;color:#5b3a7a}
+.st-ganado{background:var(--green-soft);color:var(--green)}
+.st-perdido{background:#ececec;color:#666}
+
+.detail{background:#fff;border:1px solid var(--line);border-radius:18px;min-height:400px}
+.detail .empty{padding:80px 20px}
+.d-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.d-head .av{width:56px;height:56px;font-size:1.1rem}
+.d-head .t{flex:1;min-width:220px}
+.d-head h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:0;line-height:1.1}
+.d-head .co{color:var(--muted);font-size:.95rem}
+.d-head .meta{font-size:.8rem;color:var(--muted);margin-top:4px}
+.d-actions{display:flex;flex-wrap:wrap;gap:8px}
+.d-close{display:none}
+.d-body{display:grid;gap:0}
+@media(min-width:1300px){.d-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.d-sec{padding:18px 24px;border-bottom:1px solid var(--line)}
+@media(min-width:1300px){.d-col+.d-col{border-left:1px solid var(--line)}}
+.d-sec h3{margin:0 0 12px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pipe{display:flex;flex-wrap:wrap;gap:6px}
+.pipe button{font:inherit;font-size:.84rem;font-weight:700;border:1px solid var(--line2);background:#fff;color:#4a4c50;border-radius:999px;padding:7px 12px;cursor:pointer}
+.pipe button:hover{border-color:var(--gold)}
+.pipe button.done{background:#f6f3ec;color:#8b8478;border-color:#e4ddd0}
+.pipe button.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+.pipe button.cur.ganado{background:var(--green);border-color:var(--green)}
+.pipe button.cur.perdido{background:#777;border-color:#777}
+.next{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:end}
+.next .full{grid-column:1/-1}
+.next .act{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;gap:10px}
+input[type=date]{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line2);border-radius:12px;background:#fdfcfa;color:var(--ink)}
+.next label{font-size:.78rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px}
+.facts div span{display:block;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.facts div b{font-weight:600;font-size:.95rem;word-break:break-word}
+.d-notes{margin-top:12px;background:#faf8f3;border-radius:10px;padding:10px 12px;font-size:.92rem;white-space:pre-wrap}
+.addlog .types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.addlog .types input{position:absolute;opacity:0;pointer-events:none}
+.addlog .types label{margin:0;font-weight:600;font-size:.84rem;border:1px solid var(--line2);border-radius:999px;padding:6px 11px;cursor:pointer;background:#fff}
+.addlog .types input:checked+label{background:var(--green);border-color:var(--green);color:#fff}
+.addlog textarea{min-height:70px}
+.addlog .btnrow{display:flex;justify-content:flex-end;margin-top:8px}
+.timeline{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:17px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.timeline li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:8px 0}
+.timeline .ic{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-size:1rem;z-index:1}
+.timeline .tx{background:#faf8f3;border-radius:12px;padding:10px 12px}
+.timeline .tx .h{display:flex;gap:8px;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.timeline .tx .h b{color:var(--ink);font-size:.82rem}
+.timeline .tx .h button{margin-left:auto;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:.9rem}
+.timeline .tx .h button:hover{color:var(--hot)}
+.timeline .tx p{margin:0;font-size:.93rem;white-space:pre-wrap}
+.timeline .sys .ic{border-style:dashed}
+.timeline .sys .tx{background:transparent;padding:6px 0;color:var(--muted);font-size:.86rem}
+
+/* embudo */
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px}
+.kcol{background:#efebe2;border-radius:16px;display:flex;flex-direction:column;min-height:60vh}
+.kcol.over{outline:3px dashed var(--gold);outline-offset:-3px}
+.kcol-h{padding:12px 14px;display:flex;align-items:center;gap:8px}
+.kcol-h b{font-size:.92rem}
+.kcol-h .n{background:#fff;border-radius:999px;font-size:.75rem;font-weight:700;padding:1px 8px}
+.kcol-h .sum{margin-left:auto;font-size:.78rem;color:var(--muted);font-weight:700}
+.kcol-b{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:12px;padding:10px 12px;cursor:grab;transition:box-shadow .15s}
+.kcard:hover{box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.kcard.p-caliente{border-left-color:var(--hot)} .kcard.p-frio{border-left-color:var(--cold)}
+.kcard.dragging{opacity:.4}
+.kcard .nm{font-weight:700;font-size:.95rem}
+.kcard .sub{font-size:.8rem;color:var(--muted)}
+.kcard .ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.76rem;color:var(--muted)}
+.kcard .ft .imp{margin-left:auto;font-weight:800;color:var(--ink)}
+
+/* paneles laterales */
+.scrim{position:fixed;inset:0;background:rgba(20,24,20,.35);z-index:120}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--bg);z-index:130;box-shadow:-20px 0 60px rgba(0,0,0,.2);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s}
+.drawer.open{transform:none}
+.drawer-h{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.drawer-h h2{margin:0;margin-right:auto;font-family:var(--serif);font-weight:400;font-size:1.4rem}
+.drawer-b{overflow:auto;flex:1}
+.drawer-b .panel{border-radius:0;border:0;box-shadow:none}
+/* en vista embudo o pantallas estrechas la ficha se abre como panel lateral */
+body.v-kanban .detail{position:fixed;top:0;right:0;bottom:0;width:min(860px,100%);z-index:130;border-radius:0;overflow:auto;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+body.v-kanban .detail.open{transform:none}
+body.v-kanban .d-close{display:inline-flex}
+@media(max-width:999px){
+  .detail{position:fixed;top:0;right:0;bottom:0;width:100%;z-index:130;border-radius:0;overflow:auto;transform:translateX(105%);transition:transform .25s}
+  .detail.open{transform:none}
+  .d-close{display:inline-flex}
+}
 </style>
 </head>
 <body>
@@ -196,22 +333,17 @@ textarea{min-height:92px;resize:vertical}
     </div>
     <div class="titlebox">
       <div class="t">
-        <div class="eyebrow">Panel de azafata · v1.9.0</div>
-        <h1>Captación de contactos</h1>
+        <div class="eyebrow" id="eyebrow">Panel de azafata · v2.0.0</div>
+        <h1 id="title">Captación de contactos</h1>
         <p id="headSub">Registra cada visita al stand.</p>
         <div class="evbadge" id="evBadge" hidden>📍 <span id="evBadgeName"></span></div>
-      </div>
-      <div class="stats" id="stats" aria-live="polite" hidden>
-        <div class="stat"><b id="sTotal">0</b><span>Total</span></div>
-        <div class="stat"><b id="sHoy">0</b><span>Hoy</span></div>
-        <div class="stat hot"><b id="sHot">0</b><span>Calientes</span></div>
-        <div class="stat"><b id="sPend">0</b><span>Pendientes</span></div>
       </div>
     </div>
   </div>
 </header>
 
-<div class="wrap">
+<!-- ============ CAPTACIÓN (sin usuario) ============ -->
+<div class="wrap" id="guestMode">
   <div class="session">
     <div>
       <label for="eventoSel">Evento</label>
@@ -226,14 +358,14 @@ textarea{min-height:92px;resize:vertical}
     <div class="sync" id="sync" role="status"><span class="dot"></span><span id="syncText">Preparando…</span></div>
   </div>
 
-  <div class="layout">
-    <!-- FORMULARIO -->
+  <div class="guest">
     <section class="panel" id="formCard">
-      <div class="panel-h"><h2 id="formTitle">Nuevo contacto</h2></div>
+      <div class="panel-h"><h2>Nuevo contacto</h2></div>
       <div class="blocked" id="formBlocked" hidden>
         <div class="big">Elige un evento</div>
-        <p>Para captar contactos abre el <b>enlace del evento</b> que te ha dado administración, o entra con tu usuario y elige el evento.</p>
+        <p>Selecciona arriba el evento en el que estás.</p>
       </div>
+      <div id="formHome">
       <form id="f" novalidate autocomplete="off">
         <div class="panel-b">
           <div class="editing-banner">✎ Editando un contacto existente. <a href="#" id="cancelEditLink">Cancelar</a></div>
@@ -323,54 +455,72 @@ textarea{min-height:92px;resize:vertical}
           <button type="button" class="btn ghost" id="resetBtn">Limpiar formulario</button>
         </div>
       </form>
+      </div>
     </section>
 
-    <!-- LISTADO / ACCESO -->
-    <section class="panel" id="listPanel">
-      <div id="guestView">
-        <div class="panel-h"><h2>Captados en este dispositivo</h2></div>
-        <div class="recent">
-          <ul id="recentList"></ul>
-        </div>
-        <hr class="divider" />
-        <form class="loginpanel" id="loginForm" novalidate>
-          <div class="lp-h">Ver y gestionar contactos</div>
-          <p>Para consultar o editar contactos entra con tu usuario.</p>
-          <div class="row"><label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" inputmode="email" autocapitalize="off" /></div>
-          <div class="row"><label for="lPass">Contraseña</label><input type="password" id="lPass" autocomplete="current-password" /></div>
-          <button class="btn primary" type="submit" id="loginBtn" style="width:100%">Entrar</button>
-          <div class="error" id="lErr" role="alert" style="text-align:center;margin-top:10px"></div>
-        </form>
-      </div>
-
-      <div id="userView" hidden>
-        <div class="panel-h"><h2>Contactos captados</h2></div>
-        <div class="filters">
-          <input type="search" id="q" placeholder="Buscar nombre, empresa, email…" aria-label="Buscar" />
-          <select id="fEvento" aria-label="Filtrar por evento"><option value="">Todos los eventos</option></select>
-          <select id="fPrio" aria-label="Filtrar por prioridad">
-            <option value="">Prioridad</option>
-            <option value="caliente">Caliente</option>
-            <option value="templado">Templado</option>
-            <option value="frio">Frío</option>
-          </select>
-          <select id="fEstado" aria-label="Filtrar por estado">
-            <option value="">Estado</option>
-            <option value="pendiente">Pendiente</option>
-            <option value="contactado">Contactado</option>
-            <option value="cerrado">Cerrado</option>
-          </select>
-        </div>
-        <div class="list" id="list"></div>
-        <div class="exportbar">
-          <button class="btn primary" id="csvBtn" type="button" hidden style="padding:11px 18px;font-size:.95rem">⬇ Exportar a Excel</button>
-          <button class="btn" id="refreshBtn" type="button">↻ Actualizar lista</button>
-          <div class="small" id="csvNote" hidden>Solo administración puede exportar. Se exportan los contactos que ves con los filtros actuales.</div>
-        </div>
-      </div>
+    <section class="panel">
+      <div class="panel-h"><h2>Captados hoy en este dispositivo</h2></div>
+      <div class="recent"><ul id="recentList"></ul></div>
+      <hr class="divider" />
+      <form class="loginpanel" id="loginForm" novalidate>
+        <div class="lp-h">Seguimiento comercial</div>
+        <p>Para ver, editar y hacer seguimiento de los contactos entra con tu usuario.</p>
+        <div class="row"><label for="lEmail">Email</label><input type="email" id="lEmail" autocomplete="username" inputmode="email" autocapitalize="off" /></div>
+        <div class="row"><label for="lPass">Contraseña</label><input type="password" id="lPass" autocomplete="current-password" /></div>
+        <button class="btn primary" type="submit" id="loginBtn" style="width:100%">Entrar</button>
+        <div class="error" id="lErr" role="alert" style="text-align:center;margin-top:10px"></div>
+      </form>
     </section>
   </div>
 </div>
+
+<!-- ============ SEGUIMIENTO COMERCIAL (con usuario) ============ -->
+<div class="wrap crm" id="crm" hidden>
+  <div class="kpis">
+    <div class="kpi"><b id="kTotal">0</b><span>Contactos</span></div>
+    <div class="kpi"><b id="kNuevos">0</b><span>Nuevos sin contactar</span></div>
+    <button class="kpi alert" type="button" id="kDueBtn" aria-pressed="false" title="Ver solo acciones para hoy o atrasadas"><b id="kDue">0</b><span>Acciones hoy / atrasadas</span></button>
+    <div class="kpi"><b id="kPipe">0</b><span>En propuesta o negociación</span></div>
+    <div class="kpi money"><b id="kImporte">0 €</b><span>Importe en curso</span></div>
+    <div class="kpi win"><b id="kGanados">0</b><span>Ganados</span></div>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Buscar nombre, empresa, email, notas…" aria-label="Buscar" />
+    <select id="fEvento" aria-label="Evento"><option value="">Todos los eventos</option></select>
+    <select id="fEstado" aria-label="Fase"><option value="">Todas las fases</option></select>
+    <select id="fPrio" aria-label="Prioridad">
+      <option value="">Prioridad</option><option value="caliente">Caliente</option><option value="templado">Templado</option><option value="frio">Frío</option>
+    </select>
+    <div class="viewtoggle" role="group" aria-label="Vista">
+      <button type="button" data-view="lista" aria-pressed="true">☰ Lista</button>
+      <button type="button" data-view="kanban" aria-pressed="false">▦ Embudo</button>
+    </div>
+    <button class="btn" type="button" id="refreshBtn" title="Actualizar">↻</button>
+    <button class="btn" type="button" id="csvBtn" hidden>⬇ Excel</button>
+    <button class="btn primary" type="button" id="newBtn" style="padding:11px 18px">＋ Nuevo contacto</button>
+  </div>
+
+  <div id="viewLista" class="split">
+    <div class="clist">
+      <div class="clist-h"><span id="listCount">0 contactos</span><span>Próxima acción</span></div>
+      <div class="clist-b" id="list"></div>
+    </div>
+    <div class="detail" id="detail"><div class="empty"><div class="big">Elige un contacto</div>Selecciona un contacto de la lista para ver su ficha y su seguimiento.</div></div>
+  </div>
+  <div id="viewKanban" hidden><div class="kanban" id="board"></div></div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="formDrawer" aria-label="Formulario de contacto">
+  <div class="drawer-h"><h2 id="drawerTitle">Nuevo contacto</h2><button class="btn sm" type="button" id="drawerClose">✕ Cerrar</button></div>
+  <div class="drawer-b"><div class="panel" id="drawerHost">
+    <div class="panel-b" id="drawerEvent" style="padding-bottom:0">
+      <label for="drawerEvSel">Evento</label>
+      <select id="drawerEvSel"></select>
+    </div>
+  </div></div>
+</aside>
 
 <div class="toast" id="toast"></div>
 
@@ -379,7 +529,7 @@ textarea{min-height:92px;resize:vertical}
 (function(){
   'use strict';
   var SUPABASE_URL = 'https://moxvzltqkngmmbrwckqf.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_SyilgFxShzFpGSYrbYohIA_CbrBm7n1'; // clave pública: los datos los protege la seguridad por filas de la base de datos
+  var SUPABASE_KEY = 'sb_publishable_SyilgFxShzFpGSYrbYohIA_CbrBm7n1'; // clave pública: los datos los protege la seguridad por filas
   var OUTBOX = 'workshop_outbox_v3';
   var PREF = 'workshop_contactos_prefs_v2';
   var $ = function(id){ return document.getElementById(id); };
@@ -393,18 +543,26 @@ textarea{min-height:92px;resize:vertical}
   var outbox = readJSON(OUTBOX, []); if(!Array.isArray(outbox)) outbox = [];
   var prefs = readJSON(PREF, {}) || {};
   prefs.recientes = Array.isArray(prefs.recientes) ? prefs.recientes : [];
-  prefs.eventNames = prefs.eventNames || {};
+  prefs.atendidoPorEvento = prefs.atendidoPorEvento || {};
   function saveOutbox(){ if(!writeJSON(OUTBOX, outbox)) alert('No se ha podido guardar en este dispositivo. No cierres la página y revisa la conexión.'); }
   function savePrefs(){ writeJSON(PREF, prefs); }
 
   // ---------- estado ----------
   var urlCode = (new URLSearchParams(location.search).get('e') || '').trim();
   var user = null, rol = null;
-  var eventos = [];          // eventos visibles con sesión
-  var remote = [];           // contactos visibles con sesión
-  var editId = null;
-  var currentCode = urlCode || prefs.lastCode || '';
-  var currentName = prefs.eventNames[currentCode] || '';
+  var eventos = [], remote = [], logs = [];
+  var capEvents = Array.isArray(prefs.capEvents) ? prefs.capEvents : [];
+  var currentCode = '', currentName = '';
+  var editId = null, selectedId = null, dueOnly = false;
+  var view = prefs.view === 'kanban' ? 'kanban' : 'lista';
+
+  var FASES = [
+    ['pendiente','Nuevo'], ['contactado','Contactado'], ['propuesta','Propuesta enviada'],
+    ['negociacion','Negociación'], ['ganado','Ganado'], ['perdido','Perdido']
+  ];
+  var faseLabel = {}; FASES.forEach(function(f){ faseLabel[f[0]] = f[1]; });
+  var prioLabel = {caliente:'Caliente', templado:'Templado', frio:'Frío'};
+  var tipoInfo = { llamada:['📞','Llamada'], email:['✉️','Email'], reunion:['🤝','Reunión'], propuesta:['📄','Propuesta'], whatsapp:['💬','WhatsApp'], nota:['📝','Nota'] };
 
   // ---------- utilidades ----------
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -412,47 +570,51 @@ textarea{min-height:92px;resize:vertical}
   function pad(n){ return (n<10?'0':'') + n; }
   function fmtDate(iso){ var d = new Date(iso); if(isNaN(d)) return ''; return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
   function fmtTime(iso){ var d = new Date(iso); return isNaN(d) ? '' : pad(d.getHours())+':'+pad(d.getMinutes()); }
-  function fmtDay(s){ if(!s) return ''; var p = String(s).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : s; }
+  function fmtDay(s){ if(!s) return ''; var p = String(s).slice(0,10).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : s; }
+  function todayStr(){ var d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
   function sameDay(iso){ var d = new Date(iso), n = new Date(); return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate(); }
   function initials(n){ var p = String(n||'').trim().split(/\s+/); return (((p[0]||'')[0]||'') + ((p[1]||'')[0]||'')).toUpperCase(); }
+  function money(n){ return (Number(n)||0).toLocaleString('es-ES', { maximumFractionDigits:0 }) + ' €'; }
   function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400); }
   function intOrNull(v){ var n = parseInt(v, 10); return isNaN(n) || n < 0 ? null : n; }
-  var prioLabel = {caliente:'Caliente', templado:'Templado', frio:'Frío'};
-  var estLabel = {pendiente:'Pendiente', contactado:'Contactado', cerrado:'Cerrado'};
   function eventName(id){ var e = eventos.find(function(x){ return x.id === id; }); return e ? e.nombre : ''; }
+  function isOpen(c){ return c.estado !== 'ganado' && c.estado !== 'perdido'; }
+  function dueState(c){
+    if(!c.proxima_fecha || !isOpen(c)) return '';
+    var t = todayStr(); return c.proxima_fecha < t ? 'late' : (c.proxima_fecha === t ? 'today' : 'future');
+  }
+  function dueBadge(c){
+    var s = dueState(c); if(!s) return '';
+    var txt = s === 'late' ? 'Atrasada · ' + fmtDay(c.proxima_fecha) : s === 'today' ? 'Hoy' : fmtDay(c.proxima_fecha);
+    return '<span class="due ' + s + '">' + esc(txt) + '</span>';
+  }
+  function phoneDigits(t){ var d = String(t||'').replace(/[^\d+]/g,''); if(/^[67]\d{8}$/.test(d)) d = '34' + d; return d.replace(/^\+/, ''); }
 
-  // ---------- evento activo (automático) ----------
-  var capEvents = Array.isArray(prefs.capEvents) ? prefs.capEvents : []; // copia para poder captar sin red
-  prefs.atendidoPorEvento = prefs.atendidoPorEvento || {};
+  // =================== CAPTACIÓN ===================
   function evLabel(e){ return e.nombre + (e.fecha ? ' · ' + fmtDay(e.fecha) : '') + (e.lugar ? ' · ' + e.lugar : ''); }
   function capEvent(code){ return capEvents.find(function(e){ return e.codigo === code; }); }
-
   function setEvent(code){
     var e = capEvent(code);
-    currentCode = e ? e.codigo : '';
-    currentName = e ? evLabel(e) : '';
+    currentCode = e ? e.codigo : ''; currentName = e ? evLabel(e) : '';
     if(currentCode){ prefs.lastCode = currentCode; savePrefs(); }
     renderEvent(); renderAtendido();
   }
   function renderEvent(){
-    var hasCode = !!currentCode;
-    var useSelect = !urlCode && capEvents.length > 1;
+    var hasCode = !!currentCode, useSelect = !urlCode && capEvents.length > 1;
     $('eventoSel').hidden = !useSelect;
     $('evFixed').hidden = useSelect || !hasCode;
     $('evNone').hidden = useSelect || hasCode;
     $('evFixedName').textContent = currentName;
-    $('evBadge').hidden = !hasCode;
+    $('evBadge').hidden = !hasCode || !!user;
     $('evBadgeName').textContent = currentName;
-    if(!editId){ $('f').hidden = !hasCode; $('formBlocked').hidden = hasCode; }
+    if(!user){ $('f').hidden = !hasCode; $('formBlocked').hidden = hasCode; }
     if(useSelect) $('eventoSel').value = currentCode;
   }
   function renderAtendido(){
     var e = capEvent(currentCode), names = e ? (e.azafatas || []) : [];
-    var sel = $('atendidoSel');
-    var saved = prefs.atendidoPorEvento[currentCode] || '';
+    var sel = $('atendidoSel'), saved = prefs.atendidoPorEvento[currentCode] || '';
     sel.innerHTML = (names.length ? '<option value="">Elige azafata…</option>' : '<option value="">Sin azafatas asignadas</option>') +
-      names.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('') +
-      '<option value="__otra">Otra persona…</option>';
+      names.map(function(n){ return '<option>' + esc(n) + '</option>'; }).join('') + '<option value="__otra">Otra persona…</option>';
     if(saved && names.indexOf(saved) > -1){ sel.value = saved; $('atendido').hidden = true; $('atendido').value = saved; }
     else if(saved){ sel.value = '__otra'; $('atendido').hidden = false; $('atendido').value = saved; }
     else if(names.length === 1){ sel.value = names[0]; $('atendido').hidden = true; $('atendido').value = names[0]; }
@@ -460,82 +622,164 @@ textarea{min-height:92px;resize:vertical}
   }
   $('atendidoSel').addEventListener('change', function(){
     var otra = this.value === '__otra';
-    $('atendido').hidden = !otra;
-    $('atendido').value = otra ? '' : this.value;
+    $('atendido').hidden = !otra; $('atendido').value = otra ? '' : this.value;
     if(otra) $('atendido').focus();
     prefs.atendidoPorEvento[currentCode] = otra ? '' : this.value; savePrefs();
   });
   $('atendido').addEventListener('change', function(){ prefs.atendidoPorEvento[currentCode] = this.value.trim(); savePrefs(); });
+  $('eventoSel').addEventListener('change', function(){ setEvent(this.value); });
 
+  function setBlocked(title, text){ $('formBlocked').querySelector('.big').textContent = title; $('formBlocked').querySelector('p').textContent = text; }
   async function loadCaptureEvents(){
     var res = await sb.rpc('eventos_captacion');
     if(!res.error){ capEvents = res.data || []; prefs.capEvents = capEvents; savePrefs(); }
-    var sel = $('eventoSel');
-    sel.innerHTML = '<option value="">Elige el evento…</option>' + capEvents.map(function(e){ return '<option value="' + esc(e.codigo) + '">' + esc(evLabel(e)) + '</option>'; }).join('');
+    $('eventoSel').innerHTML = '<option value="">Elige el evento…</option>' + capEvents.map(function(e){ return '<option value="' + esc(e.codigo) + '">' + esc(evLabel(e)) + '</option>'; }).join('');
+    $('drawerEvSel').innerHTML = capEvents.map(function(e){ return '<option value="' + esc(e.codigo) + '">' + esc(evLabel(e)) + '</option>'; }).join('');
     if(urlCode){
       if(capEvent(urlCode)) setEvent(urlCode);
-      else {
-        currentCode = ''; renderEvent();
-        $('evNone').querySelector('span').textContent = 'Enlace no válido';
-        $('formBlocked').querySelector('.big').textContent = 'Enlace no válido';
-        $('formBlocked').querySelector('p').textContent = 'Este evento no existe o ya está cerrado. Abre la página de captación sin enlace para ver los eventos activos.';
-      }
+      else { currentCode = ''; renderEvent(); $('evNone').querySelector('span').textContent = 'Enlace no válido'; setBlocked('Enlace no válido', 'Este evento no existe o ya está cerrado. Abre la página de captación sin enlace para ver los eventos activos.'); }
       return;
     }
-    if(!capEvents.length){
-      currentCode = ''; renderEvent();
-      $('evNone').querySelector('span').textContent = 'No hay eventos activos';
-      $('formBlocked').querySelector('.big').textContent = 'No hay eventos activos';
-      $('formBlocked').querySelector('p').textContent = 'Administración debe crear o activar un evento para poder captar contactos.';
-      return;
-    }
+    if(!capEvents.length){ currentCode = ''; renderEvent(); $('evNone').querySelector('span').textContent = 'No hay eventos activos'; setBlocked('No hay eventos activos', 'Administración debe crear o activar un evento para poder captar contactos.'); return; }
     var keep = capEvent(prefs.lastCode) || (capEvents.length === 1 ? capEvents[0] : null);
-    if(keep) setEvent(keep.codigo);
-    else {
-      currentCode = ''; renderEvent();
-      $('formBlocked').querySelector('.big').textContent = 'Elige el evento';
-      $('formBlocked').querySelector('p').textContent = 'Hay varios eventos activos: selecciona arriba en cuál estás.';
-    }
+    if(keep) setEvent(keep.codigo); else { currentCode = ''; renderEvent(); setBlocked('Elige el evento', 'Hay varios eventos activos: selecciona arriba en cuál estás.'); }
   }
 
-  $('eventoSel').addEventListener('change', function(){ setEvent(this.value); });
-
-  // ---------- sincronización ----------
+  // ---------- sincronización de la cola ----------
   function setSync(){
-    var el = $('sync'), txt = $('syncText');
-    var stuck = outbox.filter(function(r){ return r.error; }).length;
+    var el = $('sync'), txt = $('syncText'), stuck = outbox.filter(function(r){ return r.error; }).length;
     el.className = 'sync';
     if(stuck){ el.classList.add('offline'); txt.textContent = stuck + ' contacto(s) no se pudieron subir porque el evento ya no está activo. Avisa a administración.'; }
     else if(!navigator.onLine){ el.classList.add('offline'); txt.textContent = 'Sin conexión. ' + (outbox.length ? outbox.length + ' contacto(s) guardados aquí; se subirán al volver la red.' : 'Lo que guardes se subirá al volver la red.'); }
     else if(outbox.length){ el.classList.add('pending'); txt.textContent = 'Subiendo ' + outbox.length + ' contacto(s)…'; }
     else { txt.textContent = 'Conectado. Los contactos se guardan en la base de datos compartida.'; }
   }
-
   var flushing = false;
   async function flush(){
     if(flushing || !outbox.length || !navigator.onLine){ setSync(); return; }
     flushing = true; setSync();
     var sent = 0;
     for(var i = 0; i < outbox.length; i++){
-      var item = outbox[i];
-      if(item.error) continue;
+      var item = outbox[i]; if(item.error) continue;
       var res = await sb.rpc('captar_contacto', { p_codigo: item.codigo, p: item.datos });
-      if(res.error){
-        if(/EVENTO_NO_VALIDO/.test(res.error.message || '')){ item.error = 'evento'; continue; }
-        break; // probablemente sin red: lo intentamos más tarde
-      }
+      if(res.error){ if(/EVENTO_NO_VALIDO/.test(res.error.message || '')){ item.error = 'evento'; continue; } break; }
       item.done = true; sent++;
     }
-    outbox = outbox.filter(function(r){ return !r.done; });
-    saveOutbox();
+    outbox = outbox.filter(function(r){ return !r.done; }); saveOutbox();
     flushing = false; setSync(); renderRecent();
     if(sent && user) load();
   }
   window.addEventListener('online', flush);
   window.addEventListener('offline', setSync);
-  setInterval(function(){ flush(); if(user && !outbox.length) load(); }, 45000);
+  setInterval(function(){ flush(); if(user && !outbox.length && !document.hidden) load(true); }, 60000);
 
-  // ---------- acceso ----------
+  function renderRecent(){
+    var pend = {}; outbox.forEach(function(o){ pend[o.datos.creado] = true; });
+    var items = prefs.recientes.filter(function(r){ return sameDay(r.t); });
+    $('recentList').innerHTML = items.length ? items.map(function(r){
+      return '<li><span class="av" style="width:30px;height:30px;font-size:.75rem;background:var(--green)">' + esc(initials(r.n)) + '</span>' + esc(r.n) +
+        (pend[r.t] ? ' <span class="pill upload">⏳ Sin subir</span>' : ' <span class="pill st-contactado">✓ Subido</span>') + '<span class="t">' + fmtTime(r.t) + '</span></li>';
+    }).join('') : '<li style="color:var(--muted)">Aún no has captado contactos hoy.</li>';
+  }
+
+  // =================== FORMULARIO (captación y edición) ===================
+  var form = $('f');
+  var textFields = ['nombre','empresa','cargo','email','telefono','tipo','fechas','habitaciones','pax','notas'];
+  function radioVal(name){ var r = form.querySelector('input[name='+name+']:checked'); return r ? r.value : ''; }
+  function setRadio(name, val){ form.querySelectorAll('input[name='+name+']').forEach(function(i){ i.checked = (i.value === val); }); }
+  function readForm(){
+    var c = {};
+    textFields.forEach(function(k){ c[k] = $(k).value.trim(); });
+    c.hotel = radioVal('hotel');
+    c.interes = Array.prototype.map.call(form.querySelectorAll('input[name=interes]:checked'), function(i){ return i.value; });
+    c.prioridad = radioVal('prioridad') || 'templado';
+    c.rgpd = $('rgpd').checked; c.comercial = $('comercial').checked;
+    return c;
+  }
+  function validate(c){
+    if(!c.nombre) return { msg:'Falta el nombre.', field:'nombre' };
+    if(!c.email && !c.telefono) return { msg:'Indica al menos un email o un teléfono.', field:'email' };
+    if(c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return { msg:'El email no parece válido.', field:'email' };
+    if(c.telefono && c.telefono.replace(/\D/g,'').length < 6) return { msg:'El teléfono parece incompleto.', field:'telefono' };
+    if(!c.rgpd) return { msg:'Es necesario el consentimiento para poder contactarle.', field:'rgpd' };
+    return null;
+  }
+  function clearErrors(){ $('err').textContent = ''; form.querySelectorAll('.invalid').forEach(function(el){ el.classList.remove('invalid'); }); }
+  function clearForm(){
+    textFields.forEach(function(k){ $(k).value = ''; });
+    setRadio('hotel', ''); form.querySelectorAll('input[name=interes]').forEach(function(i){ i.checked = false; });
+    setRadio('prioridad', 'templado'); $('rgpd').checked = false; $('comercial').checked = false;
+    clearErrors(); editId = null; form.classList.remove('editing');
+    $('saveBtn').textContent = 'Guardar contacto';
+  }
+  function fillForm(c){
+    textFields.forEach(function(k){ $(k).value = c[k] == null ? '' : c[k]; });
+    setRadio('hotel', c.hotel || '');
+    form.querySelectorAll('input[name=interes]').forEach(function(i){ i.checked = (c.interes||[]).indexOf(i.value) > -1; });
+    setRadio('prioridad', c.prioridad || 'templado');
+    $('rgpd').checked = !!c.rgpd; $('comercial').checked = !!c.comercial;
+  }
+  form.addEventListener('input', function(e){ if(e.target.classList) e.target.classList.remove('invalid'); });
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault(); clearErrors();
+    var c = readForm(), v = validate(c);
+    if(v){ $('err').textContent = v.msg; var el = $(v.field); if(el){ el.classList.add('invalid'); el.focus(); } return; }
+    if(editId){
+      var row = { nombre:c.nombre, empresa:c.empresa||null, cargo:c.cargo||null, email:c.email||null, telefono:c.telefono||null,
+        tipo:c.tipo||null, hotel:c.hotel||null, fechas:c.fechas||null, habitaciones:intOrNull(c.habitaciones), pax:intOrNull(c.pax),
+        interes:c.interes, prioridad:c.prioridad, notas:c.notas||null, rgpd:c.rgpd, comercial:c.comercial, modificado:new Date().toISOString() };
+      $('saveBtn').disabled = true;
+      var res = await sb.from('contactos').update(row).eq('id', editId);
+      $('saveBtn').disabled = false;
+      if(res.error){ $('err').textContent = navigator.onLine ? 'No se pudo actualizar. Inténtalo de nuevo.' : 'Sin conexión: para editar hace falta red.'; return; }
+      toast('Contacto actualizado'); closeDrawer(); load();
+      return;
+    }
+    var code = user ? $('drawerEvSel').value : currentCode;
+    if(!code){ $('err').textContent = 'Elige un evento antes de guardar.'; return; }
+    var atendido = user ? (prefs.atendidoPorEvento[code] || (user.email || '').split('@')[0]) : $('atendido').value.trim();
+    var datos = { client_id:uid(), creado:new Date().toISOString(), atendido:atendido, nombre:c.nombre, empresa:c.empresa, cargo:c.cargo,
+      email:c.email, telefono:c.telefono, tipo:c.tipo, hotel:c.hotel, fechas:c.fechas, habitaciones:intOrNull(c.habitaciones), pax:intOrNull(c.pax),
+      interes:c.interes, prioridad:c.prioridad, notas:c.notas, rgpd:c.rgpd, comercial:c.comercial };
+    // primero en el dispositivo: así nunca se pierde aunque falle la red
+    outbox.push({ codigo:code, datos:datos }); saveOutbox();
+    prefs.recientes.unshift({ n:c.nombre, t:datos.creado }); prefs.recientes = prefs.recientes.slice(0, 20); savePrefs();
+    toast('✓ ' + c.nombre + ' guardado');
+    clearForm(); renderRecent(); flush();
+    if(user) closeDrawer(); else { window.scrollTo({top:0, behavior:'smooth'}); $('nombre').focus({preventScroll:true}); }
+  });
+  $('resetBtn').addEventListener('click', clearForm);
+  $('cancelEditLink').addEventListener('click', function(e){ e.preventDefault(); clearForm(); if(user) closeDrawer(); });
+
+  // ---------- panel lateral del formulario ----------
+  function openDrawer(mode, c){
+    $('drawerHost').appendChild(form);
+    clearForm(); form.hidden = false;
+    $('drawerEvent').hidden = mode === 'edit';
+    if(mode === 'edit'){
+      fillForm(c); editId = c.id; form.classList.add('editing');
+      $('drawerTitle').textContent = 'Editar · ' + c.nombre; $('saveBtn').textContent = 'Guardar cambios';
+    } else {
+      $('drawerTitle').textContent = 'Nuevo contacto';
+      if(!capEvents.length){ $('err').textContent = 'No hay eventos activos para asignar el contacto.'; }
+      else if(capEvent(prefs.lastCode)) $('drawerEvSel').value = prefs.lastCode;
+    }
+    $('scrim').hidden = false; $('formDrawer').classList.add('open');
+    setTimeout(function(){ $('nombre').focus(); }, 260);
+  }
+  function closeDrawer(){
+    $('formDrawer').classList.remove('open');
+    if(!$('detail').classList.contains('open')) $('scrim').hidden = true;
+    clearForm();
+  }
+  $('drawerClose').addEventListener('click', closeDrawer);
+  $('newBtn').addEventListener('click', function(){ openDrawer('new'); });
+  $('drawerEvSel').addEventListener('change', function(){ prefs.lastCode = this.value; savePrefs(); });
+  $('scrim').addEventListener('click', function(){ closeDrawer(); closeDetail(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeDrawer(); closeDetail(); } });
+
+  // =================== ACCESO ===================
   $('loginForm').addEventListener('submit', async function(e){
     e.preventDefault();
     $('lErr').textContent = ''; $('loginBtn').disabled = true; $('loginBtn').textContent = 'Entrando…';
@@ -550,260 +794,328 @@ textarea{min-height:92px;resize:vertical}
     var u = session ? session.user : null;
     var changed = (u && u.id) !== (user && user.id);
     user = u;
-    $('userbar').hidden = !user; $('guestView').hidden = !!user; $('userView').hidden = !user; $('stats').hidden = !user;
-    if(user){
-      $('userEmail').textContent = user.email || '';
-      if(changed) afterLogin();
-    } else {
-      rol = null; eventos = []; remote = []; $('adminLink').hidden = true; $('csvBtn').hidden = true; $('csvNote').hidden = true;
-      renderRecent();
+    document.body.classList.toggle('logged', !!user);
+    $('userbar').hidden = !user; $('guestMode').hidden = !!user; $('crm').hidden = !user;
+    $('title').textContent = user ? 'Seguimiento comercial' : 'Captación de contactos';
+    $('eyebrow').textContent = (user ? 'Contactos del workshop' : 'Panel de azafata') + ' · v2.0.0';
+    $('headSub').textContent = user ? 'Fases de venta, próximas acciones e historial de cada contacto.' : 'Registra cada visita al stand.';
+    if(user){ $('userEmail').textContent = user.email || ''; if(changed) afterLogin(); }
+    else {
+      rol = null; eventos = []; remote = []; selectedId = null;
+      $('adminLink').hidden = true; $('csvBtn').hidden = true;
+      $('formHome').appendChild(form); form.hidden = !currentCode; clearForm();
+      renderEvent(); renderRecent();
     }
   });
 
   async function afterLogin(){
     var me = await sb.from('equipo').select('rol, activo').eq('email', String(user.email||'').toLowerCase()).maybeSingle();
     rol = me.data && me.data.activo ? me.data.rol : null;
-    $('adminLink').hidden = rol !== 'admin';
-    $('csvBtn').hidden = rol !== 'admin'; $('csvNote').hidden = rol !== 'admin';
+    $('adminLink').hidden = rol !== 'admin'; $('csvBtn').hidden = rol !== 'admin';
     if(!rol){
       $('list').innerHTML = '<div class="empty"><div class="big">Sin acceso</div>Tu cuenta no tiene permiso para ver contactos. Pide a administración que te dé de alta.</div>';
       return;
     }
-    var ev = await sb.from('eventos').select('id, nombre, fecha, lugar, codigo, activo').order('fecha', { ascending:false, nullsFirst:false });
+    var ev = await sb.from('eventos').select('id, nombre, fecha, codigo, activo').order('creado', { ascending:false });
     eventos = ev.data || [];
     $('fEvento').innerHTML = '<option value="">Todos los eventos</option>' + eventos.map(function(e){ return '<option value="' + esc(e.id) + '">' + esc(e.nombre) + '</option>'; }).join('');
     $('fEvento').hidden = eventos.length < 2;
     load(); flush();
   }
 
-  async function load(){
+  async function load(quiet){
     if(!user || !rol) return;
     var res = await sb.from('contactos').select('*').order('creado', { ascending:false });
-    if(res.error){ if(navigator.onLine) toast('No se pudieron cargar los contactos'); return; }
+    if(res.error){ if(!quiet && navigator.onLine) toast('No se pudieron cargar los contactos'); return; }
     remote = res.data || [];
-    render();
+    renderAll();
   }
 
-  // ---------- formulario ----------
-  var form = $('f');
-  var textFields = ['nombre','empresa','cargo','email','telefono','tipo','fechas','habitaciones','pax','notas'];
+  // =================== SEGUIMIENTO COMERCIAL ===================
+  $('fEstado').innerHTML = '<option value="">Todas las fases</option>' + FASES.map(function(f){ return '<option value="' + f[0] + '">' + f[1] + '</option>'; }).join('');
 
-  function radioVal(name){ var r = form.querySelector('input[name='+name+']:checked'); return r ? r.value : ''; }
-  function setRadio(name, val){ form.querySelectorAll('input[name='+name+']').forEach(function(i){ i.checked = (i.value === val); }); }
-
-  function readForm(){
-    var c = {};
-    textFields.forEach(function(k){ c[k] = $(k).value.trim(); });
-    c.hotel = radioVal('hotel');
-    c.interes = Array.prototype.map.call(form.querySelectorAll('input[name=interes]:checked'), function(i){ return i.value; });
-    c.prioridad = radioVal('prioridad') || 'templado';
-    c.rgpd = $('rgpd').checked;
-    c.comercial = $('comercial').checked;
-    c.atendido = $('atendido').value.trim();
-    return c;
-  }
-  function validate(c){
-    if(!c.nombre) return { msg:'Falta el nombre.', field:'nombre' };
-    if(!c.email && !c.telefono) return { msg:'Indica al menos un email o un teléfono.', field:'email' };
-    if(c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return { msg:'El email no parece válido.', field:'email' };
-    if(c.telefono && c.telefono.replace(/\D/g,'').length < 6) return { msg:'El teléfono parece incompleto.', field:'telefono' };
-    if(!c.rgpd) return { msg:'Es necesario el consentimiento para poder contactarle.', field:'rgpd' };
-    return null;
-  }
-  function clearErrors(){ $('err').textContent = ''; form.querySelectorAll('.invalid').forEach(function(el){ el.classList.remove('invalid'); }); }
-  function clearForm(){
-    textFields.forEach(function(k){ $(k).value = ''; });
-    setRadio('hotel', '');
-    form.querySelectorAll('input[name=interes]').forEach(function(i){ i.checked = false; });
-    setRadio('prioridad', 'templado');
-    $('rgpd').checked = false; $('comercial').checked = false;
-    clearErrors();
-    editId = null;
-    $('formCard').classList.remove('editing');
-    $('formTitle').textContent = 'Nuevo contacto';
-    $('saveBtn').textContent = 'Guardar contacto';
-    renderEvent();
-  }
-  function fillForm(c){
-    textFields.forEach(function(k){ $(k).value = c[k] == null ? '' : c[k]; });
-    setRadio('hotel', c.hotel || '');
-    form.querySelectorAll('input[name=interes]').forEach(function(i){ i.checked = (c.interes||[]).indexOf(i.value) > -1; });
-    setRadio('prioridad', c.prioridad || 'templado');
-    $('rgpd').checked = !!c.rgpd; $('comercial').checked = !!c.comercial;
-  }
-
-  form.addEventListener('input', function(e){ if(e.target.classList) e.target.classList.remove('invalid'); });
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    clearErrors();
-    var c = readForm();
-    var v = validate(c);
-    if(v){ $('err').textContent = v.msg; var el = $(v.field); if(el){ el.classList.add('invalid'); el.focus(); } return; }
-
-    if(editId){
-      var row = {
-        nombre: c.nombre, empresa: c.empresa || null, cargo: c.cargo || null,
-        email: c.email || null, telefono: c.telefono || null, tipo: c.tipo || null, hotel: c.hotel || null,
-        fechas: c.fechas || null, habitaciones: intOrNull(c.habitaciones), pax: intOrNull(c.pax),
-        interes: c.interes, prioridad: c.prioridad, notas: c.notas || null, rgpd: c.rgpd, comercial: c.comercial,
-        modificado: new Date().toISOString()
-      };
-      $('saveBtn').disabled = true;
-      var res = await sb.from('contactos').update(row).eq('id', editId);
-      $('saveBtn').disabled = false;
-      if(res.error){ $('err').textContent = navigator.onLine ? 'No se pudo actualizar. Inténtalo de nuevo.' : 'Sin conexión: para editar hace falta red.'; return; }
-      toast('Contacto actualizado'); clearForm(); load();
-    } else {
-      if(!currentCode){ $('err').textContent = 'Elige un evento antes de guardar.'; return; }
-      var datos = {
-        client_id: uid(), creado: new Date().toISOString(), atendido: c.atendido, nombre: c.nombre,
-        empresa: c.empresa, cargo: c.cargo, email: c.email, telefono: c.telefono, tipo: c.tipo, hotel: c.hotel,
-        fechas: c.fechas, habitaciones: intOrNull(c.habitaciones), pax: intOrNull(c.pax), interes: c.interes,
-        prioridad: c.prioridad, notas: c.notas, rgpd: c.rgpd, comercial: c.comercial
-      };
-      // primero se guarda en el dispositivo: así nunca se pierde aunque falle la red
-      outbox.push({ codigo: currentCode, datos: datos });
-      saveOutbox();
-      prefs.recientes.unshift({ n: c.nombre, t: datos.creado, ev: currentName });
-      prefs.recientes = prefs.recientes.slice(0, 15); savePrefs();
-      toast('✓ ' + c.nombre + ' guardado');
-      clearForm(); renderRecent(); flush();
-    }
-    window.scrollTo({top:0, behavior:'smooth'});
-    $('nombre').focus({preventScroll:true});
-  });
-
-  $('resetBtn').addEventListener('click', clearForm);
-  $('cancelEditLink').addEventListener('click', function(e){ e.preventDefault(); clearForm(); });
-
-  // ---------- lista de invitado (sin datos personales más allá del nombre) ----------
-  function renderRecent(){
-    var pend = {}; outbox.forEach(function(o){ pend[o.datos.creado] = true; });
-    var items = prefs.recientes.filter(function(r){ return sameDay(r.t); });
-    $('recentList').innerHTML = items.length ? items.map(function(r){
-      return '<li><span class="av" style="width:30px;height:30px;font-size:.75rem;background:var(--green)">' + esc(initials(r.n)) + '</span>' + esc(r.n) +
-        (pend[r.t] ? ' <span class="pill upload">⏳ Sin subir</span>' : ' <span class="pill st-contactado">✓ Subido</span>') +
-        '<span class="t">' + fmtTime(r.t) + '</span></li>';
-    }).join('') : '<li style="color:var(--muted)">Aún no has captado contactos hoy.</li>';
-  }
-
-  // ---------- listado con sesión ----------
   function matches(c, q){
     if(!q) return true;
-    var hay = [c.nombre,c.empresa,c.cargo,c.email,c.telefono,c.tipo,c.hotel,c.notas,c.atendido,eventName(c.evento_id)].join(' ').toLowerCase();
-    return hay.indexOf(q) > -1;
+    return [c.nombre,c.empresa,c.cargo,c.email,c.telefono,c.tipo,c.hotel,c.notas,c.atendido,c.proxima_accion,eventName(c.evento_id)].join(' ').toLowerCase().indexOf(q) > -1;
   }
-  function filtered(){
+  function filtered(ignoreEstado){
     var q = $('q').value.trim().toLowerCase(), fp = $('fPrio').value, fe = $('fEstado').value, fv = $('fEvento').value;
-    return remote.filter(function(c){ return matches(c,q) && (!fp || c.prioridad===fp) && (!fe || c.estado===fe) && (!fv || c.evento_id===fv); });
+    return remote.filter(function(c){
+      return matches(c,q) && (!fp || c.prioridad===fp) && (ignoreEstado || !fe || c.estado===fe) && (!fv || c.evento_id===fv) &&
+        (!dueOnly || dueState(c) === 'late' || dueState(c) === 'today');
+    });
   }
-  function followUpMail(c){
-    var ev = eventName(c.evento_id);
-    var subject = 'Hoteles Guadiana & Cumbria · Ciudad Real — su propuesta';
-    var body = 'Hola ' + (String(c.nombre).split(' ')[0] || '') + ',\n\n' +
-      'Gracias por visitarnos' + (ev ? ' en ' + ev : '') + '. ' +
-      'Como hablamos, le preparamos una propuesta coordinada entre Sercotel Guadiana y Cumbria Spa & Hotel' +
-      (c.fechas ? ' para ' + c.fechas : '') + '.\n\n¿Le viene bien que lo comentemos por teléfono esta semana?\n\nUn saludo,\n';
-    return 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  function sortRows(rows){
+    var rank = { late:0, today:1, future:2, '':3 };
+    return rows.slice().sort(function(a,b){
+      var da = rank[dueState(a)], db = rank[dueState(b)];
+      if(da !== db) return da - db;
+      if(da < 3 && a.proxima_fecha !== b.proxima_fecha) return a.proxima_fecha < b.proxima_fecha ? -1 : 1;
+      return String(b.creado).localeCompare(String(a.creado));
+    });
   }
 
-  function render(){
-    var rows = filtered();
-    $('sTotal').textContent = rows.length;
-    $('sHoy').textContent = rows.filter(function(c){ return sameDay(c.creado); }).length;
-    $('sHot').textContent = rows.filter(function(c){ return c.prioridad==='caliente'; }).length;
-    $('sPend').textContent = rows.filter(function(c){ return c.estado==='pendiente'; }).length;
-    var list = $('list');
+  function renderKpis(){
+    var rows = filtered(true);
+    $('kTotal').textContent = rows.length;
+    $('kNuevos').textContent = rows.filter(function(c){ return c.estado === 'pendiente'; }).length;
+    $('kDue').textContent = rows.filter(function(c){ var s = dueState(c); return s === 'late' || s === 'today'; }).length;
+    var pipe = rows.filter(function(c){ return c.estado === 'propuesta' || c.estado === 'negociacion'; });
+    $('kPipe').textContent = pipe.length;
+    $('kImporte').textContent = money(pipe.reduce(function(s,c){ return s + (Number(c.importe_estimado)||0); }, 0));
+    $('kGanados').textContent = rows.filter(function(c){ return c.estado === 'ganado'; }).length;
+  }
+
+  function renderList(){
+    var rows = sortRows(filtered());
+    $('listCount').textContent = rows.length + (rows.length === 1 ? ' contacto' : ' contactos');
     if(!rows.length){
-      list.innerHTML = remote.length
-        ? '<div class="empty"><div class="big">Sin resultados</div>Ningún contacto coincide con el filtro.</div>'
-        : '<div class="empty"><div class="big">Aún no hay contactos</div>' + (rol === 'azafata' ? 'Aquí verás los contactos de tus eventos.' : 'Los que se capten aparecerán aquí.') + '</div>';
+      $('list').innerHTML = '<div class="empty"><div class="big">' + (remote.length ? 'Sin resultados' : 'Aún no hay contactos') + '</div>' +
+        (remote.length ? 'Ningún contacto coincide con los filtros.' : (rol === 'azafata' ? 'Aquí verás los contactos de tus eventos.' : 'Los que se capten aparecerán aquí.')) + '</div>';
       return;
     }
-    list.innerHTML = rows.map(function(c){
-      var est = c.estado || 'pendiente';
-      var co = [c.cargo, c.empresa].filter(Boolean).join(' · ');
-      var det = [c.tipo, c.hotel ? 'Hotel ' + c.hotel : '', c.fechas, c.habitaciones ? c.habitaciones + ' hab.' : '', c.pax ? c.pax + ' pax' : ''].filter(Boolean).join(' · ');
-      return '<article class="item p-' + esc(c.prioridad) + ' st-' + esc(est) + '" data-id="' + esc(c.id) + '">' +
-        '<div class="av" aria-hidden="true">' + esc(initials(c.nombre)) + '</div><div>' +
-          '<div class="top"><span class="name">' + esc(c.nombre) + '</span><span class="pill st-' + esc(est) + '">' + esc(estLabel[est] || est) + '</span>' +
-            (c.comercial ? '<span class="pill">Acepta comunicaciones</span>' : '') + '</div>' +
-          (co ? '<div class="co">' + esc(co) + '</div>' : '') +
-          '<div class="line">' + [c.email, c.telefono].filter(Boolean).map(esc).join(' · ') + '</div>' +
-          (det ? '<div class="line">' + esc(det) + '</div>' : '') +
-          ((c.interes && c.interes.length) ? '<div class="line">Interés: ' + esc(c.interes.join(', ')) + '</div>' : '') +
-          (c.notas ? '<div class="notes">' + esc(c.notas) + '</div>' : '') +
-          '<div class="foot"><span class="when">' + esc(fmtDate(c.creado)) + ' · ' + esc(eventName(c.evento_id)) + (c.atendido ? ' · ' + esc(c.atendido) : '') + '</span>' +
-            (c.email ? '<a class="btn sm" href="' + esc(followUpMail(c)) + '">✉ Email</a>' : '') +
-            (c.telefono ? '<a class="btn sm" href="tel:' + esc(String(c.telefono).replace(/[^\d+]/g,'')) + '">📞 Llamar</a>' : '') +
-            '<select data-act="estado" aria-label="Estado">' + ['pendiente','contactado','cerrado'].map(function(s){ return '<option value="' + s + '"' + (s===est?' selected':'') + '>' + estLabel[s] + '</option>'; }).join('') + '</select>' +
-            '<button class="btn sm icon" data-act="edit" type="button" title="Editar" aria-label="Editar">✎</button>' +
-            (rol === 'admin' ? '<button class="btn sm icon danger" data-act="del" type="button" title="Eliminar" aria-label="Eliminar">🗑</button>' : '') +
-          '</div></div></article>';
+    $('list').innerHTML = rows.map(function(c){
+      return '<div class="row-c p-' + esc(c.prioridad) + '" role="option" tabindex="0" data-id="' + esc(c.id) + '" aria-selected="' + (c.id === selectedId) + '">' +
+        '<div class="av">' + esc(initials(c.nombre)) + '</div>' +
+        '<div style="min-width:0"><div class="nm">' + esc(c.nombre) + '</div><div class="sub">' + esc([c.empresa, eventName(c.evento_id)].filter(Boolean).join(' · ')) + '</div>' +
+          '<div style="margin-top:4px"><span class="st st-' + esc(c.estado) + '">' + esc(faseLabel[c.estado] || c.estado) + '</span></div></div>' +
+        '<div class="rt">' + (dueBadge(c) || '<span>' + esc(fmtDay(c.creado)) + '</span>') + (c.importe_estimado ? '<b style="color:var(--ink)">' + esc(money(c.importe_estimado)) + '</b>' : '') + '</div>' +
+      '</div>';
     }).join('');
   }
 
-  $('list').addEventListener('click', async function(e){
-    var btn = e.target.closest('button[data-act]'); if(!btn) return;
-    var id = btn.closest('.item').getAttribute('data-id');
-    var c = remote.find(function(x){ return x.id === id; }); if(!c) return;
-    if(btn.getAttribute('data-act') === 'edit'){
-      clearForm(); fillForm(c); editId = id;
-      $('f').hidden = false; $('formBlocked').hidden = true;
-      $('formCard').classList.add('editing');
-      $('formTitle').textContent = 'Editar contacto · ' + eventName(c.evento_id);
-      $('saveBtn').textContent = 'Actualizar contacto';
-      $('formCard').scrollIntoView({behavior:'smooth', block:'start'});
-    } else if(btn.getAttribute('data-act') === 'del'){
-      if(!confirm('¿Eliminar a ' + c.nombre + '? Se borrará para todo el equipo y no se puede deshacer.')) return;
-      var res = await sb.from('contactos').delete().eq('id', id);
-      if(res.error){ toast('No se pudo eliminar'); return; }
-      if(editId === id) clearForm();
-      toast('Contacto eliminado'); load();
+  function renderKanban(){
+    var rows = sortRows(filtered(true));
+    $('board').innerHTML = FASES.map(function(f){
+      var cs = rows.filter(function(c){ return c.estado === f[0]; });
+      var sum = cs.reduce(function(s,c){ return s + (Number(c.importe_estimado)||0); }, 0);
+      return '<section class="kcol" data-estado="' + f[0] + '"><div class="kcol-h"><span class="st st-' + f[0] + '">' + f[1] + '</span><span class="n">' + cs.length + '</span>' + (sum ? '<span class="sum">' + money(sum) + '</span>' : '') + '</div>' +
+        '<div class="kcol-b">' + cs.map(function(c){
+          return '<article class="kcard p-' + esc(c.prioridad) + '" draggable="true" data-id="' + esc(c.id) + '" tabindex="0">' +
+            '<div class="nm">' + esc(c.nombre) + '</div><div class="sub">' + esc([c.empresa, eventName(c.evento_id)].filter(Boolean).join(' · ')) + '</div>' +
+            (c.proxima_accion ? '<div class="sub" style="margin-top:6px;color:var(--ink)">→ ' + esc(c.proxima_accion) + '</div>' : '') +
+            '<div class="ft">' + dueBadge(c) + (c.importe_estimado ? '<span class="imp">' + esc(money(c.importe_estimado)) + '</span>' : '') + '</div></article>';
+        }).join('') + '</div></section>';
+    }).join('');
+  }
+
+  function renderAll(){
+    renderKpis();
+    if(view === 'lista') renderList(); else renderKanban();
+    if(selectedId){ if(remote.some(function(c){ return c.id === selectedId; })) renderDetail(); else { selectedId = null; closeDetail(); } }
+  }
+
+  // ---------- ficha del contacto ----------
+  async function selectContact(id){
+    selectedId = id;
+    if(view === 'lista') $('list').querySelectorAll('.row-c').forEach(function(r){ r.setAttribute('aria-selected', r.getAttribute('data-id') === id); });
+    logs = []; renderDetail();
+    $('detail').classList.add('open');
+    if(view === 'kanban' || window.innerWidth < 1000) $('scrim').hidden = false;
+    var res = await sb.from('seguimientos').select('*').eq('contacto_id', id).order('creado', { ascending:false });
+    if(selectedId !== id) return;
+    logs = res.data || []; renderTimeline();
+  }
+  function closeDetail(){
+    $('detail').classList.remove('open');
+    if(!$('formDrawer').classList.contains('open')) $('scrim').hidden = true;
+  }
+
+  function renderDetail(){
+    var c = remote.find(function(x){ return x.id === selectedId; }); if(!c) return;
+    var idx = FASES.findIndex(function(f){ return f[0] === c.estado; });
+    var facts = [
+      ['Evento', eventName(c.evento_id)], ['Atendido por', c.atendido], ['Captado', fmtDate(c.creado)],
+      ['Tipo de grupo', c.tipo], ['Hotel de interés', c.hotel], ['Fechas previstas', c.fechas],
+      ['Habitaciones', c.habitaciones], ['Personas', c.pax], ['Prioridad', prioLabel[c.prioridad]],
+      ['Intereses', (c.interes||[]).join(', ')], ['Comunicaciones', c.comercial ? 'Acepta' : 'No acepta'],
+      ['Último contacto', c.ultimo_contacto ? fmtDate(c.ultimo_contacto) : 'Todavía no']
+    ].filter(function(f){ return f[1] !== null && f[1] !== undefined && f[1] !== ''; });
+    $('detail').innerHTML =
+      '<div class="d-head p-' + esc(c.prioridad) + '"><div class="av">' + esc(initials(c.nombre)) + '</div>' +
+        '<div class="t"><h2>' + esc(c.nombre) + '</h2><div class="co">' + esc([c.cargo, c.empresa].filter(Boolean).join(' · ') || '—') + '</div>' +
+        '<div class="meta">' + esc([c.email, c.telefono].filter(Boolean).join(' · ')) + '</div></div>' +
+        '<div class="d-actions">' +
+          (c.email ? '<a class="btn sm" href="' + esc(followUpMail(c)) + '">✉ Email</a>' : '') +
+          (c.telefono ? '<a class="btn sm" href="tel:' + esc(String(c.telefono).replace(/[^\d+]/g,'')) + '">📞 Llamar</a>' : '') +
+          (c.telefono ? '<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/' + esc(phoneDigits(c.telefono)) + '">💬 WhatsApp</a>' : '') +
+          '<button class="btn sm" type="button" data-act="edit">✎ Editar datos</button>' +
+          (rol === 'admin' ? '<button class="btn sm icon danger" type="button" data-act="del" title="Eliminar contacto" aria-label="Eliminar contacto">🗑</button>' : '') +
+          '<button class="btn sm d-close" type="button" data-act="close">✕</button>' +
+        '</div></div>' +
+      '<div class="d-body"><div class="d-col">' +
+        '<div class="d-sec"><h3>Fase comercial</h3><div class="pipe">' + FASES.map(function(f, i){
+          var cls = f[0] === c.estado ? 'cur ' + f[0] : (i < idx && idx < 4 && i < 4 ? 'done' : '');
+          return '<button type="button" data-fase="' + f[0] + '" class="' + cls + '">' + (i < idx && idx < 4 && i < 4 ? '✓ ' : '') + f[1] + '</button>';
+        }).join('') + '</div></div>' +
+        '<div class="d-sec"><h3>Próxima acción</h3><form class="next" id="nextForm">' +
+          '<div class="full"><label for="nAccion">Qué hay que hacer</label><input type="text" id="nAccion" maxlength="300" placeholder="Ej.: Llamar para enviar propuesta" value="' + esc(c.proxima_accion || '') + '" /></div>' +
+          '<div><label for="nFecha">Fecha</label><input type="date" id="nFecha" value="' + esc(c.proxima_fecha || '') + '" /></div>' +
+          '<div><label for="nImporte">Importe estimado (€)</label><input type="number" id="nImporte" min="0" step="50" inputmode="decimal" value="' + esc(c.importe_estimado == null ? '' : c.importe_estimado) + '" /></div>' +
+          '<div class="act">' + dueBadge(c) + '<button class="btn primary" type="submit" style="padding:11px 18px">Guardar próxima acción</button></div>' +
+        '</form></div>' +
+        '<div class="d-sec"><h3>Datos del contacto</h3><div class="facts">' + facts.map(function(f){ return '<div><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>' +
+          (c.notas ? '<div class="d-notes">' + esc(c.notas) + '</div>' : '') + '</div>' +
+      '</div><div class="d-col">' +
+        '<div class="d-sec" style="border-bottom:0"><h3>Historial de seguimiento</h3>' +
+          '<form class="addlog" id="logForm"><div class="types">' + Object.keys(tipoInfo).map(function(t, i){
+            return '<input type="radio" name="logTipo" id="lt_' + t + '" value="' + t + '"' + (i === 0 ? ' checked' : '') + '><label for="lt_' + t + '">' + tipoInfo[t][0] + ' ' + tipoInfo[t][1] + '</label>';
+          }).join('') + '</div>' +
+          '<textarea id="logText" maxlength="4000" placeholder="¿Qué se habló? Acuerdos, objeciones, próximos pasos…"></textarea>' +
+          '<div class="btnrow"><button class="btn primary" type="submit" style="padding:10px 16px">Añadir al historial</button></div></form>' +
+          '<ul class="timeline" id="timeline"><li class="sys"><div class="ic">⏳</div><div class="tx">Cargando historial…</div></li></ul>' +
+        '</div>' +
+      '</div></div>';
+    renderTimeline();
+  }
+
+  function renderTimeline(){
+    var ul = $('timeline'); if(!ul) return;
+    var c = remote.find(function(x){ return x.id === selectedId; }); if(!c) return;
+    var me = String(user && user.email || '').toLowerCase();
+    var items = logs.map(function(l){
+      var t = tipoInfo[l.tipo] || tipoInfo.nota;
+      var canDel = rol === 'admin' || l.autor === me;
+      return '<li><div class="ic">' + t[0] + '</div><div class="tx"><div class="h"><b>' + esc(t[1]) + '</b><span>' + esc(fmtDate(l.creado)) + ' · ' + esc(String(l.autor).split('@')[0]) + '</span>' +
+        (canDel ? '<button type="button" data-del-log="' + esc(l.id) + '" title="Borrar anotación" aria-label="Borrar anotación">✕</button>' : '') + '</div><p>' + esc(l.texto) + '</p></div></li>';
+    }).join('');
+    items += '<li class="sys"><div class="ic">📍</div><div class="tx">Captado en ' + esc(eventName(c.evento_id) || 'el evento') + (c.atendido ? ' por ' + esc(c.atendido) : '') + ' · ' + esc(fmtDate(c.creado)) + '</div></li>';
+    ul.innerHTML = items;
+  }
+
+  function followUpMail(c){
+    var ev = eventName(c.evento_id);
+    var subject = 'Hoteles Guadiana & Cumbria · Ciudad Real — su propuesta';
+    var body = 'Hola ' + (String(c.nombre).split(' ')[0] || '') + ',\n\nGracias por visitarnos' + (ev ? ' en ' + ev : '') + '. ' +
+      'Como hablamos, le preparamos una propuesta coordinada entre Sercotel Guadiana y Cumbria Spa & Hotel' + (c.fechas ? ' para ' + c.fechas : '') +
+      '.\n\n¿Le viene bien que lo comentemos por teléfono esta semana?\n\nUn saludo,\n';
+    return 'mailto:' + encodeURIComponent(c.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  async function updateContact(id, patch, okMsg){
+    patch.modificado = new Date().toISOString();
+    var res = await sb.from('contactos').update(patch).eq('id', id);
+    if(res.error){ toast(navigator.onLine ? 'No se pudo guardar' : 'Sin conexión'); return false; }
+    var c = remote.find(function(x){ return x.id === id; }); if(c) Object.assign(c, patch);
+    if(okMsg) toast(okMsg);
+    renderAll(); return true;
+  }
+
+  $('detail').addEventListener('click', async function(e){
+    var c = remote.find(function(x){ return x.id === selectedId; }); if(!c) return;
+    var fase = e.target.closest('[data-fase]');
+    if(fase){
+      var nf = fase.getAttribute('data-fase'); if(nf === c.estado) return;
+      if(await updateContact(c.id, { estado:nf }, 'Fase: ' + faseLabel[nf])){
+        await sb.from('seguimientos').insert({ contacto_id:c.id, tipo:'nota', texto:'Cambio de fase: ' + faseLabel[nf] });
+        selectContact(c.id);
+      }
+      return;
+    }
+    var del = e.target.closest('[data-del-log]');
+    if(del){
+      if(!confirm('¿Borrar esta anotación del historial?')) return;
+      var r = await sb.from('seguimientos').delete().eq('id', del.getAttribute('data-del-log'));
+      if(r.error) toast('No se pudo borrar'); else { logs = logs.filter(function(l){ return l.id !== del.getAttribute('data-del-log'); }); renderTimeline(); }
+      return;
+    }
+    var btn = e.target.closest('[data-act]'); if(!btn) return;
+    var act = btn.getAttribute('data-act');
+    if(act === 'edit') openDrawer('edit', c);
+    else if(act === 'close') closeDetail();
+    else if(act === 'del'){
+      if(!confirm('¿Eliminar a ' + c.nombre + ' y todo su historial? No se puede deshacer.')) return;
+      var rd = await sb.from('contactos').delete().eq('id', c.id);
+      if(rd.error){ toast('No se pudo eliminar'); return; }
+      toast('Contacto eliminado'); selectedId = null; closeDetail();
+      $('detail').innerHTML = '<div class="empty"><div class="big">Elige un contacto</div>Selecciona un contacto de la lista para ver su ficha y su seguimiento.</div>';
+      load();
     }
   });
-  $('list').addEventListener('change', async function(e){
-    var sel = e.target.closest('select[data-act=estado]'); if(!sel) return;
-    var id = sel.closest('.item').getAttribute('data-id');
-    var res = await sb.from('contactos').update({ estado: sel.value, modificado: new Date().toISOString() }).eq('id', id);
-    if(res.error) toast(navigator.onLine ? 'No se pudo cambiar el estado' : 'Sin conexión');
-    load();
-  });
-  ['q','fPrio','fEstado','fEvento'].forEach(function(id){ $(id).addEventListener('input', render); });
-  $('refreshBtn').addEventListener('click', function(){ flush(); load().then(function(){ toast('Lista actualizada'); }); });
 
-  // ---------- exportar ----------
+  $('detail').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var c = remote.find(function(x){ return x.id === selectedId; }); if(!c) return;
+    if(e.target.id === 'nextForm'){
+      var imp = $('nImporte').value.trim();
+      await updateContact(c.id, { proxima_fecha: $('nFecha').value || null, proxima_accion: $('nAccion').value.trim() || null,
+        importe_estimado: imp === '' ? null : Math.max(0, Number(imp)) }, 'Próxima acción guardada');
+    } else if(e.target.id === 'logForm'){
+      var txt = $('logText').value.trim(); if(!txt){ $('logText').focus(); return; }
+      var tipo = (e.target.querySelector('input[name=logTipo]:checked') || {}).value || 'nota';
+      var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+      var r = await sb.from('seguimientos').insert({ contacto_id:c.id, tipo:tipo, texto:txt }).select().single();
+      btn.disabled = false;
+      if(r.error){ toast(navigator.onLine ? 'No se pudo añadir' : 'Sin conexión'); return; }
+      logs.unshift(r.data); $('logText').value = ''; renderTimeline(); toast('Añadido al historial');
+      if(tipo !== 'nota') load(true); // actualiza último contacto y fase
+    }
+  });
+
+  // lista y embudo
+  $('list').addEventListener('click', function(e){ var r = e.target.closest('.row-c'); if(r) selectContact(r.getAttribute('data-id')); });
+  $('list').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ var r = e.target.closest('.row-c'); if(r) selectContact(r.getAttribute('data-id')); } });
+  $('board').addEventListener('click', function(e){ var k = e.target.closest('.kcard'); if(k) selectContact(k.getAttribute('data-id')); });
+  $('board').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ var k = e.target.closest('.kcard'); if(k) selectContact(k.getAttribute('data-id')); } });
+  var dragId = null;
+  $('board').addEventListener('dragstart', function(e){ var k = e.target.closest('.kcard'); if(!k) return; dragId = k.getAttribute('data-id'); k.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', dragId); }catch(x){} });
+  $('board').addEventListener('dragend', function(e){ var k = e.target.closest('.kcard'); if(k) k.classList.remove('dragging'); document.querySelectorAll('.kcol.over').forEach(function(c){ c.classList.remove('over'); }); });
+  $('board').addEventListener('dragover', function(e){ var col = e.target.closest('.kcol'); if(!col || !dragId) return; e.preventDefault(); document.querySelectorAll('.kcol.over').forEach(function(c){ if(c !== col) c.classList.remove('over'); }); col.classList.add('over'); });
+  $('board').addEventListener('drop', async function(e){
+    var col = e.target.closest('.kcol'); if(!col || !dragId) return; e.preventDefault(); col.classList.remove('over');
+    var nf = col.getAttribute('data-estado'), id = dragId; dragId = null;
+    var c = remote.find(function(x){ return x.id === id; }); if(!c || c.estado === nf) return;
+    if(await updateContact(id, { estado:nf }, c.nombre + ' → ' + faseLabel[nf])) sb.from('seguimientos').insert({ contacto_id:id, tipo:'nota', texto:'Cambio de fase: ' + faseLabel[nf] });
+  });
+
+  function setView(v){
+    view = v; prefs.view = v; savePrefs();
+    document.body.classList.toggle('v-kanban', v === 'kanban');
+    $('viewLista').hidden = v !== 'lista'; $('viewKanban').hidden = v !== 'kanban';
+    $('fEstado').hidden = v === 'kanban';
+    document.querySelectorAll('.viewtoggle button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view') === v); });
+    if(v === 'kanban'){ $('viewKanban').appendChild($('detail')); closeDetail(); }
+    else { $('viewLista').appendChild($('detail')); $('scrim').hidden = !$('formDrawer').classList.contains('open'); }
+    renderAll();
+  }
+  document.querySelectorAll('.viewtoggle button').forEach(function(b){ b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); }); });
+  ['q','fPrio','fEstado','fEvento'].forEach(function(id){ $(id).addEventListener('input', renderAll); });
+  $('kDueBtn').addEventListener('click', function(){ dueOnly = !dueOnly; this.setAttribute('aria-pressed', dueOnly); renderAll(); });
+  $('refreshBtn').addEventListener('click', function(){ flush(); load().then(function(){ toast('Actualizado'); }); });
+
+  // ---------- exportar (solo administración) ----------
   function csvCell(v){
     v = v == null ? '' : String(v);
     if(/^[=+\-@]/.test(v)) v = '\t' + v; // evita que Excel lo interprete como fórmula
     return /[;"\n\r\t]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
   }
-  function stamp(){ var d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
   $('csvBtn').addEventListener('click', function(){
     if(rol !== 'admin') return;
-    var rows = filtered().slice().reverse();
+    var rows = sortRows(filtered());
     if(!rows.length){ toast('No hay contactos que exportar'); return; }
     var cols = [
-      ['Fecha captación', function(c){ return fmtDate(c.creado); }], ['Evento', function(c){ return eventName(c.evento_id); }],
-      ['Atendido por','atendido'], ['Nombre','nombre'], ['Empresa','empresa'], ['Cargo','cargo'], ['Email','email'], ['Teléfono','telefono'],
+      ['Fecha captación', function(c){ return fmtDate(c.creado); }], ['Evento', function(c){ return eventName(c.evento_id); }], ['Atendido por','atendido'],
+      ['Nombre','nombre'], ['Empresa','empresa'], ['Cargo','cargo'], ['Email','email'], ['Teléfono','telefono'],
       ['Tipo de grupo','tipo'], ['Hotel','hotel'], ['Fechas previstas','fechas'], ['Habitaciones','habitaciones'], ['Personas','pax'],
       ['Intereses', function(c){ return (c.interes||[]).join(', '); }], ['Prioridad', function(c){ return prioLabel[c.prioridad] || c.prioridad; }],
-      ['Estado', function(c){ return estLabel[c.estado] || c.estado; }], ['Notas','notas'],
+      ['Fase', function(c){ return faseLabel[c.estado] || c.estado; }], ['Próxima acción','proxima_accion'], ['Fecha próxima acción', function(c){ return fmtDay(c.proxima_fecha); }],
+      ['Importe estimado', function(c){ return c.importe_estimado == null ? '' : String(c.importe_estimado).replace('.', ','); }],
+      ['Último contacto', function(c){ return c.ultimo_contacto ? fmtDate(c.ultimo_contacto) : ''; }], ['Notas','notas'],
       ['Consentimiento contacto', function(c){ return c.rgpd ? 'Sí' : 'No'; }], ['Acepta comunicaciones', function(c){ return c.comercial ? 'Sí' : 'No'; }]
     ];
     var lines = [cols.map(function(c){ return csvCell(c[0]); }).join(';')];
     rows.forEach(function(c){ lines.push(cols.map(function(col){ return csvCell(typeof col[1] === 'function' ? col[1](c) : c[col[1]]); }).join(';')); });
     var blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'contactos-workshop-' + stamp() + '.csv';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'seguimiento-contactos-' + todayStr() + '.csv';
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast('Exportados ' + rows.length + ' contactos');
   });
 
   window.addEventListener('beforeunload', function(e){
-    if($('nombre').value.trim() || $('email').value.trim() || $('telefono').value.trim() || outbox.length){ e.preventDefault(); e.returnValue = ''; }
+    if((!user && ($('nombre').value.trim() || $('email').value.trim())) || outbox.length){ e.preventDefault(); e.returnValue = ''; }
   });
 
+  setView(view);
   renderEvent(); renderRecent(); setSync();
   loadCaptureEvents().then(flush);
 })();
