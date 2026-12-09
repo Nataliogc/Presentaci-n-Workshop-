@@ -250,6 +250,10 @@ textarea{min-height:92px;resize:vertical}
 .modal h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 6px}
 .modal p{margin:0 0 14px;color:var(--muted);font-size:.9rem}
 .modal .btnrow{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.fichaDialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);border:0;border-radius:18px;padding:24px;color:inherit}
+.fichaDialog::backdrop{background:rgba(20,24,20,.45)}
+.fichaDialog h3{margin:0;font:1.3rem var(--serif)}
+.fichaCampos label :is(input,textarea){margin-top:5px}
 </style>
 </head>
 <body>
@@ -296,6 +300,7 @@ textarea{min-height:92px;resize:vertical}
             <tbody id="equipoBody"><tr><td colspan="5" class="small">Cargando…</td></tr></tbody>
           </table>
         </div>
+        <p class="error" id="fichasErr" role="status"></p>
       </div>
       <aside class="side">
         <h3>Añadir persona</h3>
@@ -303,6 +308,7 @@ textarea{min-height:92px;resize:vertical}
         <form id="addForm" novalidate autocomplete="off">
           <div class="row"><div><label for="aNombre">Nombre</label><input type="text" id="aNombre" /></div></div>
           <div class="row"><div><label for="aEmail">Email <span class="req">*</span></label><input type="email" id="aEmail" inputmode="email" autocapitalize="off" /></div></div>
+          <div class="fichaCampos" id="aFicha" hidden></div>
           <div class="row"><div>
             <span class="lbl">Rol</span>
             <div class="seg hotel" role="radiogroup" aria-label="Rol">
@@ -352,6 +358,24 @@ textarea{min-height:92px;resize:vertical}
   </div>
 </div>
 
+<template id="fichaCampos">
+  <div class="row"><div><label>Teléfono<input type="tel" name="telefono" maxlength="40" autocomplete="tel" /></label></div></div>
+  <div class="row"><div><label>Puesto<input type="text" name="puesto" maxlength="100" /></label></div></div>
+  <div class="row"><div><label>Departamento<input type="text" name="departamento" maxlength="100" /></label></div></div>
+  <div class="row"><div><label>Observaciones<textarea name="observaciones" maxlength="1000"></textarea></label></div></div>
+</template>
+<dialog class="fichaDialog" id="fichaDialog" aria-labelledby="fichaTitulo">
+  <h3 id="fichaTitulo">Editar ficha</h3>
+  <p class="small" id="fichaPersona"></p>
+  <form id="fichaForm">
+    <div class="fichaCampos" id="eFicha"></div>
+    <div class="error" id="fichaErr" role="alert"></div>
+    <div class="acts">
+      <button class="btn" type="button" id="fichaCancel">Cancelar</button>
+      <button class="btn primary" type="submit" id="fichaSave">Guardar ficha</button>
+    </div>
+  </form>
+</dialog>
 <div class="modal" id="pwModal" hidden>
   <form class="box" id="pwForm" novalidate>
     <h3>Nueva contraseña</h3>
@@ -391,6 +415,7 @@ textarea{min-height:92px;resize:vertical}
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true } });
 
   var user = null, equipo = [], yo = '', eventos = [], asignaciones = [], contactosStats = [];
+  var fichas = new Map(), fichasDisponibles = false;
   var rolLabel = {admin:'Admin', oficina:'Oficina', azafata:'Azafata'};
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -441,6 +466,11 @@ textarea{min-height:92px;resize:vertical}
       var data = await call({ action:'listar' });
       yo = data.yo; equipo = data.equipo || []; contactosStats = data.contactos || [];
       $('denied').hidden = true; $('app').hidden = false;
+      var fichasRes = await sb.from('equipo_fichas').select('email,telefono,puesto,departamento,observaciones');
+      fichasDisponibles = !fichasRes.error;
+      if(fichasDisponibles) fichas = new Map(fichasRes.data.map(function(f){ return [f.email, f]; }));
+      $('fichasErr').textContent = fichasDisponibles ? '' : 'No se pudieron cargar las fichas del personal.';
+      $('aFicha').hidden = !fichasDisponibles;
       await loadEventos();
       renderEquipo(); renderResumen(contactosStats); renderEventos();
     }catch(e){
@@ -463,19 +493,69 @@ textarea{min-height:92px;resize:vertical}
   selectTab(location.hash.slice(1));
 
   // ---------- equipo ----------
+  var camposFicha = ['telefono', 'puesto', 'departamento', 'observaciones'];
+  var fichaDialog = $('fichaDialog'), fichaEmail = '';
+  ['aFicha', 'eFicha'].forEach(function(id){
+    $(id).appendChild($('fichaCampos').content.cloneNode(true));
+  });
+
+  function leerFicha(id){
+    var datos = {};
+    camposFicha.forEach(function(campo){
+      datos[campo] = $(id).querySelector('[name="' + campo + '"]').value.trim();
+    });
+    return datos;
+  }
+
+  function abrirFicha(persona, datos, error){
+    fichaEmail = persona.email;
+    $('fichaPersona').textContent = persona.nombre ? persona.nombre + ' · ' + persona.email : persona.email;
+    camposFicha.forEach(function(campo){
+      $('eFicha').querySelector('[name="' + campo + '"]').value = datos[campo] || '';
+    });
+    $('fichaErr').textContent = error || '';
+    fichaDialog.showModal();
+  }
+
+  async function guardarFicha(email, datos){
+    var res = await sb.from('equipo_fichas').upsert(Object.assign({ email: email }, datos));
+    if(res.error) throw new Error('No se pudo guardar la ficha. Inténtalo de nuevo.');
+    fichas.set(email, datos);
+  }
+
+  $('fichaCancel').addEventListener('click', function(){ fichaDialog.close(); });
+  fichaDialog.addEventListener('cancel', function(e){ if($('fichaSave').disabled) e.preventDefault(); });
+  $('fichaForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    $('fichaErr').textContent = '';
+    $('fichaSave').disabled = $('fichaCancel').disabled = true;
+    try{
+      await guardarFicha(fichaEmail, leerFicha('eFicha'));
+      fichaDialog.close();
+      renderEquipo();
+      toast('Ficha actualizada');
+    }catch(err){ $('fichaErr').textContent = err.message; }
+    finally{ $('fichaSave').disabled = $('fichaCancel').disabled = false; }
+  });
+
   function renderEquipo(){
     var body = $('equipoBody');
     if(!equipo.length){ body.innerHTML = '<tr><td colspan="5" class="small">Aún no hay nadie en el equipo.</td></tr>'; return; }
     body.innerHTML = equipo.map(function(p){
       var self = p.email === yo;
+      var ficha = fichasDisponibles ? fichas.get(p.email) || {} : {};
+      var puesto = [ficha.puesto, ficha.departamento].filter(Boolean).join(' · ');
       return '<tr class="' + (p.activo ? '' : 'off') + '" data-email="' + esc(p.email) + '">' +
-        '<td><div class="who"><div class="av">' + esc(initials(p.nombre || p.email)) + '</div><div><div class="n">' + esc(p.nombre || '—') + (self ? ' <span class="pill">Tú</span>' : '') + '</div><div class="e">' + esc(p.email) + '</div></div></div></td>' +
+        '<td><div class="who"><div class="av">' + esc(initials(p.nombre || p.email)) + '</div><div><div class="n">' + esc(p.nombre || '—') + (self ? ' <span class="pill">Tú</span>' : '') + '</div><div class="e">' + esc(p.email) + '</div>' +
+          (ficha.telefono ? '<div class="e">Tel. ' + esc(ficha.telefono) + '</div>' : '') +
+          (puesto ? '<div class="e">' + esc(puesto) + '</div>' : '') + '</div></div></td>' +
         '<td><select data-act="rol" aria-label="Rol"' + (self ? ' disabled' : '') + '>' +
           ['azafata','oficina','admin'].map(function(r){ return '<option value="' + r + '"' + (r===p.rol?' selected':'') + '>' + rolLabel[r] + '</option>'; }).join('') +
         '</select></td>' +
         '<td><label class="switch" title="' + (p.activo ? 'Activo' : 'Desactivado') + '"><input type="checkbox" data-act="activo"' + (p.activo ? ' checked' : '') + (self ? ' disabled' : '') + ' aria-label="Activo" /><span></span></label></td>' +
         '<td class="small">' + (p.tiene_cuenta ? (p.ultimo_acceso ? esc(fmtDate(p.ultimo_acceso)) : 'Nunca ha entrado') : '<span class="pill st-pendiente">Sin cuenta</span>') + '</td>' +
         '<td><div class="acts">' +
+          (fichasDisponibles ? '<button class="btn sm" type="button" data-act="ficha">Editar ficha</button>' : '') +
           '<button class="btn sm icon" type="button" data-act="pw" title="' + (p.tiene_cuenta ? 'Cambiar contraseña' : 'Crear acceso') + '" aria-label="' + (p.tiene_cuenta ? 'Cambiar contraseña' : 'Crear acceso') + '">🔑</button>' +
           (self ? '' : '<button class="btn sm icon danger" type="button" data-act="del" title="Eliminar" aria-label="Eliminar">🗑</button>') +
         '</div></td></tr>';
@@ -501,7 +581,9 @@ textarea{min-height:92px;resize:vertical}
     var btn = e.target.closest('button[data-act]'); if(!btn) return;
     var email = btn.closest('tr').getAttribute('data-email');
     var p = equipo.find(function(x){ return x.email === email; }); if(!p) return;
-    if(btn.getAttribute('data-act') === 'del'){
+    if(btn.getAttribute('data-act') === 'ficha'){
+      abrirFicha(p, fichas.get(email) || {});
+    } else if(btn.getAttribute('data-act') === 'del'){
       if(!confirm('¿Eliminar a ' + (p.nombre || p.email) + ' del equipo y borrar su cuenta? Sus contactos captados se conservan.')) return;
       try{ await call({ action:'borrar', email: email }); toast('Persona eliminada'); }catch(err){ toast(err.message); }
       refresh();
@@ -546,16 +628,22 @@ textarea{min-height:92px;resize:vertical}
     e.preventDefault(); $('aErr').textContent = '';
     var email = $('aEmail').value.trim().toLowerCase();
     var pw = $('aPass').value.trim();
+    var nombre = $('aNombre').value.trim();
+    var datos = leerFicha('aFicha');
     var rolEl = document.querySelector('input[name=aRol]:checked');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('aErr').textContent = 'El email no parece válido.'; $('aEmail').focus(); return; }
     if(pw.length < 8){ $('aErr').textContent = 'La contraseña debe tener al menos 8 caracteres.'; return; }
     if(equipo.some(function(x){ return x.email === email; })){ $('aErr').textContent = 'Esta persona ya está en el equipo.'; return; }
     $('addBtn').disabled = true; $('addBtn').textContent = 'Creando…';
     try{
-      var r = await call({ action:'crear', email: email, nombre: $('aNombre').value.trim(), rol: rolEl ? rolEl.value : 'azafata', password: pw });
+      var r = await call({ action:'crear', email: email, nombre: nombre, rol: rolEl ? rolEl.value : 'azafata', password: pw });
       if(r && r.cuenta_existente) { $('newpw').innerHTML = '<b>Añadida al equipo.</b> Ya tenía cuenta, así que entra con su contraseña de siempre.'; $('newpw').classList.add('show'); }
       else showNewPw(email, pw);
-      $('aNombre').value = ''; $('aEmail').value = ''; $('aPass').value = genPass(); $('r1').checked = true;
+      $('addForm').reset(); $('aPass').value = genPass();
+      if(fichasDisponibles && camposFicha.some(function(campo){ return datos[campo]; })){
+        try{ await guardarFicha(email, datos); }
+        catch(err){ abrirFicha({ email: email, nombre: nombre }, datos, 'La cuenta está lista. ' + err.message); }
+      }
       toast('Cuenta creada');
       refresh();
     }catch(err){ $('aErr').textContent = err.message; }
